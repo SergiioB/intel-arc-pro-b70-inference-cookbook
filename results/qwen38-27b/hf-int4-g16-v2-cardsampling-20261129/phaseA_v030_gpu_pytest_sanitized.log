@@ -1,0 +1,76 @@
+utc_start=2026-11-29T15:44:25Z host=<measurement-host>
+repo=<plugin-checkout> commit=8b6c4b78183af6f2041c046245554d861e82c4b8
+devices=<card-node>,<render-node> render_group=<render-group> selector=level_zero:0 affinity=0
+command=docker run --rm --name wave2-a-pytest --label b70.owner=wave2-gpu --device <card-node> --device <render-node> --group-add <render-group> --ipc=host --network none -e ONEAPI_DEVICE_SELECTOR=level_zero:0 -e ZE_AFFINITY_MASK=0 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -v <plugin-checkout>:/workspace -w /workspace --entrypoint bash vllm/vllm-openai-xpu:v0.31.0 -lc "pip install --no-deps --no-build-isolation -e . && python3 -m pytest tests -q"
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/xpu
+Obtaining file:///workspace
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: hf-int4-g16-xpu
+  Building editable for hf-int4-g16-xpu (pyproject.toml): started
+  Building editable for hf-int4-g16-xpu (pyproject.toml): finished with status 'done'
+  Created wheel for hf-int4-g16-xpu: filename=hf_int4_g16_xpu-0.2.0-0.editable-py3-none-any.whl size=7335 sha256=6b5525994ced364e6cf22ce4ecd7eac489202d3dc2f3b2b789983495b752bd4d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-7b08b71j/wheels/b0/41/ab/4e04a8678980f3355548f1261923479fbf2a713a7393a7dea8
+Successfully built hf-int4-g16-xpu
+Installing collected packages: hf-int4-g16-xpu
+Successfully installed hf-int4-g16-xpu-0.2.0
+Running 787 items in this shard
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 64%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+...................................................................      [100%]
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_converter_streaming.py::test_streaming_biascorr_conversion_tiny_llama
+tests/test_converter_streaming.py::test_streaming_calibration_is_causal_bit_identical_prefix
+tests/test_hf_int4_g16_wave9f.py::test_cli_records_cal_chat_template_in_config_and_report
+  /workspace/hf_int4_g16_xpu/calibration.py:489: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `LlamaRotaryEmbedding.__init__`.
+    rotary = rotary_cls(config=cfg, device=dev)
+
+tests/test_converter_streaming.py::test_streaming_biascorr_conversion_tiny_qwen35_conditional
+  /workspace/hf_int4_g16_xpu/calibration.py:489: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `Qwen3_5TextRotaryEmbedding.__init__`.
+    rotary = rotary_cls(config=cfg, device=dev)
+
+tests/test_gptq_family_cpu.py::test_llama_quantize_then_export_with_packed_from
+tests/test_gptq_family_cpu.py::test_tiny_llama_scoreboard_is_pinned
+tests/test_gptq_family_cpu.py::test_resume_file_loads_and_gives_the_same_scoreboard
+tests/test_gptq_family_cpu.py::test_corpus_builder_to_quantizer_to_export
+  /workspace/hf_int4_g16_xpu/gptq_family.py:345: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `LlamaRotaryEmbedding.__init__`.
+    rotary_emb = type(shell.rotary_emb)(config=full_cfg, device=DEV)
+
+tests/test_gptq_family_cpu.py::test_qwen35_gdn_hybrid_quantizes_all_three_layer_kinds
+  /workspace/hf_int4_g16_xpu/gptq_family.py:345: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `Qwen3_5TextRotaryEmbedding.__init__`.
+    rotary_emb = type(shell.rotary_emb)(config=full_cfg, device=DEV)
+
+tests/test_hf_int4_g16_moe.py::test_biascorr_scopes_on_real_transformers_moe[qwen3_moe]
+  /workspace/hf_int4_g16_xpu/calibration.py:489: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `Qwen3MoeRotaryEmbedding.__init__`.
+    rotary = rotary_cls(config=cfg, device=dev)
+
+tests/test_hf_int4_g16_moe.py::test_biascorr_scopes_on_real_transformers_moe[olmoe]
+tests/test_hf_int4_g16_wave9d.py::test_calibration_discovers_a_skipped_off_grid_bank
+  /workspace/hf_int4_g16_xpu/calibration.py:489: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `OlmoeRotaryEmbedding.__init__`.
+    rotary = rotary_cls(config=cfg, device=dev)
+
+tests/test_hf_int4_g16_moe.py::test_biascorr_scopes_on_real_transformers_moe[gemma4]
+  /workspace/hf_int4_g16_xpu/calibration.py:489: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `Gemma4TextRotaryEmbedding.__init__`.
+    rotary = rotary_cls(config=cfg, device=dev)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+787 passed, 15 warnings in 339.83s (0:05:39)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+utc_end=2026-11-29T15:50:17Z exit_code=0
+docker_ps_after=
