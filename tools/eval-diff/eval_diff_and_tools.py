@@ -10,10 +10,14 @@ closed on regressions or logit drift.
 import argparse
 import ast
 import difflib
+import hashlib
 import json
 import math
 import os
+import re
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
 import urllib.error
@@ -21,8 +25,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-SCHEMA_VERSION = "eval-diff-and-tools/1"
-EPSILON = 1e-12
+SCHEMA_VERSION = "eval-diff-and-tools/2"
 
 SAMPLING_MODES = {
     "greedy": {
@@ -432,7 +435,7 @@ MULTITURN_ITEMS = [
             "Update the state in memory: passed becomes 19 and failed becomes 1. Do not output it yet.",
             "Now reply with only the updated JSON object, keys in the original order, no markdown.",
         ],
-        "checker": "json_exact",
+        "checker": "json_exact_ordered",
         "expected": {"job": "kernel", "passed": 19, "failed": 1},
         "max_tokens": 96,
     },
@@ -537,16 +540,84 @@ def normalize_exact(text):
     return text.strip()
 
 
+def _reject_json_constant(value):
+    raise ValueError(f"non-finite JSON constant {value} is not strict JSON")
+
+
+def _object_without_duplicate_keys(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate JSON object key {key!r}")
+        out[key] = value
+    return out
+
+
+def validate_strict_json_value(value, path="$"):
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError(f"non-finite JSON number at {path}")
+    if isinstance(value, list):
+        for idx, item in enumerate(value):
+            validate_strict_json_value(item, f"{path}[{idx}]")
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            validate_strict_json_value(item, f"{path}.{key}")
+    return value
+
+
+def strict_json_loads(text):
+    value = json.loads(
+        text,
+        parse_constant=_reject_json_constant,
+        object_pairs_hook=_object_without_duplicate_keys,
+    )
+    return validate_strict_json_value(value)
+
+
+def strict_json_equal(a, b):
+    """JSON equality with bools distinct from numbers and recursive containers.
+
+    Python's ``True == 1`` and ``False == 0`` must never make a tool argument or
+    strict-JSON response pass.  ints and floats are both JSON numbers, so those
+    two numeric types may compare numerically; bools may not.
+    """
+    a_bool = isinstance(a, bool)
+    b_bool = isinstance(b, bool)
+    if a_bool or b_bool:
+        return a_bool and b_bool and a == b
+    a_num = isinstance(a, (int, float))
+    b_num = isinstance(b, (int, float))
+    if a_num or b_num:
+        return a_num and b_num and a == b
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        if set(a) != set(b):
+            return False
+        return all(strict_json_equal(a[key], b[key]) for key in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_json_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def check_exact_or_json(text, checker, expected):
     if checker == "exact_text":
         ok = normalize_exact(text) == str(expected)
         return ok, "exact string comparison after outer whitespace strip"
-    if checker == "json_exact":
+    if checker in {"json_exact", "json_exact_ordered"}:
         try:
-            got = json.loads(normalize_exact(text))
+            got = strict_json_loads(normalize_exact(text))
         except Exception as exc:
             return False, f"response is not strict JSON: {exc}"
-        return got == expected, "strict parsed JSON equality"
+        if not strict_json_equal(got, expected):
+            return False, "type-strict parsed JSON equality failed"
+        if checker == "json_exact_ordered":
+            got_keys = list(got) if isinstance(got, dict) else []
+            expected_keys = list(expected) if isinstance(expected, dict) else []
+            if got_keys != expected_keys:
+                return False, f"JSON key order mismatch: expected {expected_keys!r}, got {got_keys!r}"
+            return True, "type-strict parsed JSON equality with key order"
+        return True, "type-strict parsed JSON equality"
     raise ValueError("unknown checker " + checker)
 
 
@@ -615,20 +686,50 @@ def extract_python_code(text):
     return stripped
 
 
-def safe_execute_python(code, function_name, tests):
-    try:
-        tree = ast.parse(code, mode="exec")
-    except SyntaxError as exc:
-        return False, [f"AST parse failed: {exc}"]
-    forbidden = (ast.Import, ast.ImportFrom, ast.AsyncFunctionDef, ast.Await, ast.With, ast.AsyncWith, ast.Global, ast.Nonlocal)
-    errors = []
-    for node in ast.walk(tree):
-        if isinstance(node, forbidden):
-            errors.append(f"forbidden AST node: {type(node).__name__}")
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec", "open", "input", "__import__"}:
-            errors.append(f"forbidden call: {node.func.id}")
-    if errors:
-        return False, errors
+SANDBOX_WORKER = r"""
+import json
+import os
+import sys
+
+try:
+    import resource
+    resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
+    resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
+except Exception:
+    pass
+
+
+def strict_equal(a, b):
+    a_bool = isinstance(a, bool)
+    b_bool = isinstance(b, bool)
+    if a_bool or b_bool:
+        return a_bool and b_bool and a == b
+    a_num = isinstance(a, (int, float))
+    b_num = isinstance(b, (int, float))
+    if a_num or b_num:
+        return a_num and b_num and a == b
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        if set(a) != set(b):
+            return False
+        return all(strict_equal(a[key], b[key]) for key in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(strict_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def write_result(result):
+    result_path = sys.argv[2]
+    tmp_path = result_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(result, f)
+    os.replace(tmp_path, result_path)
+
+
+try:
+    with open(sys.argv[1], "r", encoding="utf-8") as f:
+        payload = json.load(f)
     safe_builtins = {
         "abs": abs, "all": all, "any": any, "bool": bool, "dict": dict, "enumerate": enumerate,
         "float": float, "int": int, "isinstance": isinstance, "len": len, "list": list, "max": max, "min": min,
@@ -636,22 +737,75 @@ def safe_execute_python(code, function_name, tests):
         "tuple": tuple, "zip": zip, "ValueError": ValueError, "TypeError": TypeError,
     }
     namespace = {"__builtins__": safe_builtins}
-    try:
-        exec(compile(tree, "<candidate>", "exec"), namespace, namespace)
-    except Exception as exc:
-        return False, [f"module execution failed: {type(exc).__name__}: {exc}"]
-    fn = namespace.get(function_name)
+    exec(compile(payload["code"], "<candidate>", "exec"), namespace, namespace)
+    fn = namespace.get(payload["function_name"])
     if not callable(fn):
-        return False, [f"required callable {function_name} not defined"]
-    for idx, test in enumerate(tests):
+        write_result({"ok": False, "errors": ["required callable " + payload["function_name"] + " not defined"]})
+        raise SystemExit(0)
+    errors = []
+    for idx, test in enumerate(payload["tests"]):
         try:
             got = fn(*test.get("args", []), **test.get("kwargs", {}))
         except Exception as exc:
-            errors.append(f"test {idx} raised {type(exc).__name__}: {exc}")
+            errors.append("test %d raised %s: %s" % (idx, type(exc).__name__, exc))
             continue
-        if got != test["expected"]:
-            errors.append(f"test {idx}: expected {test['expected']!r}, got {got!r}")
-    return not errors, errors
+        if not strict_equal(got, test["expected"]):
+            errors.append("test %d: expected %r, got %r" % (idx, test["expected"], got))
+    write_result({"ok": not errors, "errors": errors})
+except BaseException as exc:
+    write_result({"ok": False, "errors": ["sandbox worker failure: %s: %s" % (type(exc).__name__, exc)]})
+"""
+
+
+def validate_candidate_python_ast(tree):
+    forbidden = (ast.Import, ast.ImportFrom, ast.AsyncFunctionDef, ast.Await, ast.With, ast.AsyncWith, ast.Global, ast.Nonlocal)
+    errors = []
+    for node in ast.walk(tree):
+        if isinstance(node, forbidden):
+            errors.append(f"forbidden AST node: {type(node).__name__}")
+        if isinstance(node, ast.Attribute) and node.attr.startswith("_"):
+            errors.append(f"forbidden private/dunder attribute access: {node.attr}")
+        if isinstance(node, ast.Name) and node.id.startswith("__"):
+            errors.append(f"forbidden dunder name: {node.id}")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec", "open", "input", "__import__"}:
+            errors.append(f"forbidden call: {node.func.id}")
+    return errors
+
+
+def safe_execute_python(code, function_name, tests, timeout_s=5.0):
+    """Execute candidate code in an isolated subprocess with hard timeouts.
+
+    The AST policy is fail-closed for imports and private/dunder attribute
+    traversal. The subprocess runs with ``python -I``, CPU/address-space
+    rlimits, captured output, and a wall-clock timeout, so candidate code can
+    neither hang the harness nor use the harness process as a confused deputy.
+    """
+    try:
+        tree = ast.parse(code, mode="exec")
+    except SyntaxError as exc:
+        return False, [f"AST parse failed: {exc}"]
+    errors = validate_candidate_python_ast(tree)
+    if errors:
+        return False, errors
+
+    payload = {"code": code, "function_name": function_name, "tests": tests}
+    with tempfile.TemporaryDirectory(prefix="eval-diff-sandbox-") as td:
+        root = Path(td)
+        payload_path = root / "payload.json"
+        result_path = root / "result.json"
+        payload_path.write_text(json.dumps(payload), encoding="utf-8")
+        cmd = [sys.executable, "-I", "-c", SANDBOX_WORKER, str(payload_path), str(result_path)]
+        try:
+            proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout_s, check=False)
+        except subprocess.TimeoutExpired:
+            return False, [f"sandbox wall-clock timeout after {timeout_s:.1f}s"]
+        if not result_path.is_file():
+            return False, [f"sandbox exited rc={proc.returncode} without a result; resource limit or worker crash suspected"]
+        try:
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            return False, [f"sandbox result was unreadable: {exc}"]
+    return bool(result.get("ok")), [str(x) for x in result.get("errors", [])]
 
 
 def run_code_item(client, item):
@@ -681,7 +835,8 @@ def parse_tool_call(call):
     fn = call.get("function") or {}
     raw = fn.get("arguments", "")
     try:
-        args = json.loads(raw) if isinstance(raw, str) else raw
+        args = strict_json_loads(raw) if isinstance(raw, str) else raw
+        validate_strict_json_value(args)
     except Exception as exc:
         return fn.get("name"), None, f"arguments are not strict JSON: {exc}"
     return fn.get("name"), args, None
@@ -699,10 +854,22 @@ def validate_tool_calls(calls, expected_calls):
             errors.append(f"call {idx}: {err}")
         if name != expected["name"]:
             errors.append(f"call {idx}: expected function {expected['name']}, got {name}")
-        if args != expected["arguments"]:
+        if args is None or not strict_json_equal(args, expected["arguments"]):
             errors.append(f"call {idx}: argument mismatch; expected {json.dumps(expected['arguments'], sort_keys=True)}, got {json.dumps(args, sort_keys=True)}")
         parsed.append({"call": call, "name": name, "arguments": args})
     return errors, parsed
+
+
+def contains_word_needle(text, needle):
+    """Case-insensitive needle match without alphanumeric substring false positives."""
+    if not needle:
+        return True
+    pattern = re.escape(needle)
+    if needle[0].isalnum():
+        pattern = r"(?<![A-Za-z0-9_])" + pattern
+    if needle[-1].isalnum():
+        pattern = pattern + r"(?![A-Za-z0-9_])"
+    return re.search(pattern, text, flags=re.IGNORECASE) is not None
 
 
 def tool_result_for(scenario, name):
@@ -744,9 +911,8 @@ def run_tool_item(client, item):
             transcript.append({"phase": "tool_synthesis", "response": second})
             if second_message.get("tool_calls"):
                 errors.append("synthesis turn unexpectedly requested more tool calls")
-            haystack = final_text.lower()
             for needle in item.get("synthesis_contains", []):
-                if needle.lower() not in haystack:
+                if not contains_word_needle(final_text, needle):
                     errors.append(f"synthesis missing required value {needle!r}")
         else:
             expected_refusal = item.get("expected_refusal", "")
@@ -861,6 +1027,23 @@ def run_logprob_item(client, item):
     return rec
 
 
+def battery_definitions():
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "exact_items": EXACT_ITEMS,
+        "code_items": CODE_ITEMS,
+        "tool_defs": TOOL_DEFS,
+        "tool_scenarios": TOOL_SCENARIOS,
+        "multiturn_items": MULTITURN_ITEMS,
+        "logprob_probes": LOGPROB_PROBES,
+    }
+
+
+def battery_sha256():
+    canonical = json.dumps(battery_definitions(), sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def run_battery(base_url, model, out_path, seed=4242, sampling_mode="greedy", timeout=120, api_key=None):
     client = {
         "base_url": base_url,
@@ -895,6 +1078,8 @@ def run_battery(base_url, model, out_path, seed=4242, sampling_mode="greedy", ti
         "seed": seed,
         "sampling_mode": sampling_mode,
         "sampling_params": client["sampling"],
+        "battery_sha256": battery_sha256(),
+        "repetition_count": 1,
         "summary": {"total": len(records), "passed": passed, "failed": len(records) - passed, "categories": categories},
         "items": records,
     }
@@ -923,21 +1108,77 @@ def distribution_top1(top_map):
     return max(top_map.items(), key=lambda kv: kv[1])[0]
 
 
-def normalized_probs(top_map, union):
-    vals = {tok: math.exp(top_map.get(tok, math.log(EPSILON))) for tok in union}
-    total = sum(vals.values())
-    if total <= 0:
-        return {tok: 1.0 / len(union) for tok in union}
-    return {tok: vals[tok] / total for tok in union}
+OTHER_BUCKET = "\x00<tail-other>"
 
 
-def topk_kl(base_map, cand_map):
+def _captured_probabilities(top_map):
+    probs = {}
+    for token, logprob in (top_map or {}).items():
+        lp = float(logprob)
+        if not math.isfinite(lp):
+            raise ValueError(f"non-finite logprob for token {token!r}")
+        probs[str(token)] = math.exp(lp)
+    return probs
+
+
+def topk_kl_detail(base_map, cand_map):
+    """Exact KL over shared captured support, with tail/TV disclosure.
+
+    The captured top-k lists are truncated measurements, not full vocabularies.
+    This function therefore does not invent a 1e-12 floor or synthetic mass for
+    tokens absent from one side.  It computes KL exactly after renormalizing over
+    the intersection of captured tokens and separately discloses uncaptured tail
+    mass plus visible total variation across the union and tails.
+    """
     union = sorted(set(base_map) | set(cand_map))
     if not union:
         return None
-    p = normalized_probs(base_map, union)
-    q = normalized_probs(cand_map, union)
-    return sum(p[tok] * math.log(max(p[tok], EPSILON) / max(q[tok], EPSILON)) for tok in union)
+    base_exact = _captured_probabilities(base_map)
+    cand_exact = _captured_probabilities(cand_map)
+    base_captured = sum(base_exact.values())
+    cand_captured = sum(cand_exact.values())
+    if base_captured > 1.0 + 1e-9 or cand_captured > 1.0 + 1e-9:
+        raise ValueError(f"captured top-k probabilities sum above 1: baseline={base_captured:.12g} candidate={cand_captured:.12g}")
+    base_tail = max(0.0, 1.0 - base_captured)
+    cand_tail = max(0.0, 1.0 - cand_captured)
+
+    shared = sorted(set(base_exact) & set(cand_exact))
+    base_shared_mass = sum(base_exact[token] for token in shared)
+    cand_shared_mass = sum(cand_exact[token] for token in shared)
+    kl = None
+    if shared and base_shared_mass > 0.0 and cand_shared_mass > 0.0:
+        kl = 0.0
+        for token in shared:
+            p = base_exact[token] / base_shared_mass
+            q = cand_exact[token] / cand_shared_mass
+            kl += p * math.log(p / q)
+
+    visible_tv = 0.5 * abs(base_tail - cand_tail)
+    for token in union:
+        visible_tv += 0.5 * abs(base_exact.get(token, 0.0) - cand_exact.get(token, 0.0))
+
+    base_only = sorted(set(base_exact) - set(cand_exact))
+    cand_only = sorted(set(cand_exact) - set(base_exact))
+    return {
+        "kl": kl,
+        "infinite": False,
+        "infinite_tokens": [],
+        "total_variation": visible_tv,
+        "shared_tokens": shared,
+        "shared_support_baseline_mass": base_shared_mass,
+        "shared_support_candidate_mass": cand_shared_mass,
+        "baseline_tail_mass": base_tail,
+        "candidate_tail_mass": cand_tail,
+        "baseline_only_tokens": base_only,
+        "candidate_only_tokens": cand_only,
+        "baseline_only_captured_mass": sum(base_exact[token] for token in base_only),
+        "candidate_only_captured_mass": sum(cand_exact[token] for token in cand_only),
+    }
+
+
+def topk_kl(base_map, cand_map):
+    detail = topk_kl_detail(base_map, cand_map)
+    return None if detail is None else detail["kl"]
 
 
 def compare_logprobs(baseline_items, candidate_items):
@@ -945,6 +1186,9 @@ def compare_logprobs(baseline_items, candidate_items):
     total_positions = 0
     agree = 0
     kls = []
+    infinite_kl_positions = 0
+    undefined_kl_positions = 0
+    invalid_rows = []
     missing_pairs = []
     for item_id in sorted(set(baseline_items) & set(candidate_items)):
         b = baseline_items[item_id]
@@ -957,22 +1201,78 @@ def compare_logprobs(baseline_items, candidate_items):
             missing_pairs.append(item_id)
             continue
         positions = min(len(rows_b), len(rows_c))
-        probe = {"id": item_id, "positions_compared": positions, "positions_baseline": len(rows_b), "positions_candidate": len(rows_c), "top1_agreement": 0, "mean_topk_kl": 0.0, "position_details": []}
+        probe = {
+            "id": item_id,
+            "positions_compared": 0,
+            "positions_baseline": len(rows_b),
+            "positions_candidate": len(rows_c),
+            "top1_agreement": 0,
+            "mean_topk_kl": 0.0,
+            "infinite_kl_positions": 0,
+            "undefined_kl_positions": 0,
+            "stopped_at_first_sampled_token_divergence": False,
+            "stop_position": None,
+            "position_details": [],
+        }
         local_kls = []
         for pos in range(positions):
             rb, rc = rows_b[pos], rows_c[pos]
             tb = distribution_top1(rb.get("top_logprobs") or {}) or rb.get("token")
             tc = distribution_top1(rc.get("top_logprobs") or {}) or rc.get("token")
             same = tb == tc
-            kl = topk_kl(rb.get("top_logprobs") or {}, rc.get("top_logprobs") or {})
+            detail = None
+            kl = None
+            kl_infinite = False
+            error = None
+            try:
+                detail = topk_kl_detail(rb.get("top_logprobs") or {}, rc.get("top_logprobs") or {})
+                if detail is not None:
+                    kl_infinite = bool(detail["infinite"])
+                    kl = None if kl_infinite else detail["kl"]
+            except ValueError as exc:
+                error = str(exc)
+                invalid_rows.append({"id": item_id, "position": pos, "error": error})
             if same:
                 agree += 1
                 probe["top1_agreement"] += 1
-            if kl is not None:
+            if kl_infinite:
+                infinite_kl_positions += 1
+                probe["infinite_kl_positions"] += 1
+            elif detail is not None and kl is None and error is None:
+                undefined_kl_positions += 1
+                probe["undefined_kl_positions"] += 1
+            elif kl is not None:
                 kls.append(kl)
                 local_kls.append(kl)
-            probe["position_details"].append({"position": pos, "baseline_top1": tb, "candidate_top1": tc, "top1_same": same, "topk_kl": kl})
-        total_positions += positions
+            row = {
+                "position": pos,
+                "baseline_top1": tb,
+                "candidate_top1": tc,
+                "top1_same": same,
+                "topk_kl": kl,
+                "topk_kl_infinite": kl_infinite,
+                "topk_kl_undefined": detail is not None and kl is None and error is None,
+                "error": error,
+            }
+            if detail is not None:
+                row.update({
+                    "coarse_total_variation": detail["total_variation"],
+                    "baseline_tail_mass": detail["baseline_tail_mass"],
+                    "candidate_tail_mass": detail["candidate_tail_mass"],
+                    "shared_support_baseline_mass": detail["shared_support_baseline_mass"],
+                    "shared_support_candidate_mass": detail["shared_support_candidate_mass"],
+                    "baseline_only_tokens": detail["baseline_only_tokens"],
+                    "candidate_only_tokens": detail["candidate_only_tokens"],
+                    "baseline_only_captured_mass": detail["baseline_only_captured_mass"],
+                    "candidate_only_captured_mass": detail["candidate_only_captured_mass"],
+                })
+            probe["position_details"].append(row)
+            probe["positions_compared"] += 1
+            total_positions += 1
+            if rb.get("token") != rc.get("token"):
+                probe["stopped_at_first_sampled_token_divergence"] = True
+                probe["stop_position"] = pos
+                break
         probe["mean_topk_kl"] = sum(local_kls) / len(local_kls) if local_kls else None
         probes.append(probe)
     return {
@@ -981,9 +1281,12 @@ def compare_logprobs(baseline_items, candidate_items):
         "top1_agreement": (agree / total_positions) if total_positions else None,
         "mean_topk_kl": (sum(kls) / len(kls)) if kls else None,
         "max_topk_kl": max(kls) if kls else None,
+        "infinite_kl_positions": infinite_kl_positions,
+        "undefined_kl_positions": undefined_kl_positions,
+        "invalid_logprob_rows": invalid_rows,
         "missing_probe_ids": missing_pairs,
         "probes": probes,
-        "method_note": "KL is a top-k renormalized surrogate computed only over the union of captured top_logprobs; missing tails use epsilon flooring. It is a drift detector, not a full-vocabulary KL measurement.",
+        "method_note": "Top-k KL is exact after renormalizing over the intersection of captured tokens. No epsilon floor or synthetic mass is invented for absent tokens. Uncaptured tail mass, one-sided captured mass, and visible total variation are disclosed separately. Per-probe comparison includes the first sampled-token divergence position and stops before later positions whose prefixes differ.",
     }
 
 
@@ -1008,7 +1311,26 @@ def side_by_side_diff(base_text, cand_text):
     return "\n".join(lines)
 
 
+def validate_run_pairing(baseline, candidate):
+    """Fail closed unless two runs are repetitions of the same frozen battery."""
+    errors = []
+    for field in ("schema_version", "seed", "sampling_mode", "sampling_params", "battery_sha256"):
+        bv = baseline.get(field)
+        cv = candidate.get(field)
+        if bv is None or cv is None:
+            errors.append(f"missing pairing field {field!r} in one or both runs")
+        elif bv != cv:
+            errors.append(f"pairing field {field!r} differs: baseline={bv!r} candidate={cv!r}")
+    for label, run in (("baseline", baseline), ("candidate", candidate)):
+        mode = run.get("sampling_mode")
+        if mode != "greedy" and int(run.get("repetition_count") or 1) < 3:
+            errors.append(f"{label} uses stochastic sampling mode {mode!r} with fewer than 3 repetitions; aggregate at least 3 runs per arm before diffing")
+    if errors:
+        raise ValueError("unpaired eval runs refused: " + "; ".join(errors))
+
+
 def compare_runs(baseline, candidate, baseline_path=None, candidate_path=None):
+    validate_run_pairing(baseline, candidate)
     b_items = indexed_items(baseline)
     c_items = indexed_items(candidate)
     ordered_ids = [item["id"] for item in baseline.get("items", [])]
@@ -1179,17 +1501,28 @@ def command_run(args):
 def command_diff(args):
     baseline = load_json(args.baseline)
     candidate = load_json(args.candidate)
-    diff = compare_runs(baseline, candidate, args.baseline, args.candidate)
+    try:
+        diff = compare_runs(baseline, candidate, args.baseline, args.candidate)
+    except ValueError as exc:
+        print(json.dumps({"error": str(exc), "verdict_pass": False}, sort_keys=True), file=sys.stderr)
+        return 2
     regression_fail = bool(diff["broken_ids"])
     kl = diff["logit_drift"].get("mean_topk_kl")
     kl_fail = args.max_mean_kl is not None and kl is not None and kl > args.max_mean_kl
     missing_probe_fail = bool(diff["logit_drift"].get("missing_probe_ids"))
+    infinite_kl_fail = bool(diff["logit_drift"].get("infinite_kl_positions"))
+    invalid_logprob_fail = bool(diff["logit_drift"].get("invalid_logprob_rows"))
+    undefined_kl_fail = bool(diff["logit_drift"].get("undefined_kl_positions"))
     diff["verdict"] = {
-        "pass": not (regression_fail or kl_fail or missing_probe_fail),
+        "pass": not (regression_fail or kl_fail or missing_probe_fail or infinite_kl_fail or invalid_logprob_fail or undefined_kl_fail),
         "broken_regression": regression_fail,
+        "kl_gate": "enabled" if args.max_mean_kl is not None else "disabled",
         "mean_kl_threshold": args.max_mean_kl,
         "mean_kl_threshold_exceeded": kl_fail,
         "missing_logprob_probes": missing_probe_fail,
+        "infinite_kl_positions": infinite_kl_fail,
+        "invalid_logprob_rows": invalid_logprob_fail,
+        "undefined_kl_positions": undefined_kl_fail,
     }
     out_json = Path(args.out_json)
     out_md = Path(args.out_md)
@@ -1220,7 +1553,7 @@ def build_parser():
     d.add_argument("--candidate", required=True)
     d.add_argument("--out-json", default="diff_report.json")
     d.add_argument("--out-md", default="diff_report.md")
-    d.add_argument("--max-mean-kl", type=float, default=None, help="fail closed if mean top-k KL surrogate exceeds this threshold")
+    d.add_argument("--max-mean-kl", type=float, default=None, help="fail closed if mean shared-support top-k KL exceeds this threshold")
     d.add_argument("--no-fail", action="store_true", help="always exit zero after writing reports")
     d.set_defaults(func=command_diff)
     return parser

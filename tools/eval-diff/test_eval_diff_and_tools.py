@@ -32,25 +32,25 @@ def canonical_code(prompt):
 
 
 def logprob_rows(token, shifted=False):
+    wrong = "5" if token == "4" else "no"
     if shifted:
-        wrong = "5" if token == "4" else "no"
         top = [
-            {"token": wrong, "logprob": -0.02},
-            {"token": token, "logprob": -3.50},
-            {"token": "x", "logprob": -6.0},
-            {"token": "y", "logprob": -7.0},
-            {"token": "z", "logprob": -8.0},
+            {"token": wrong, "logprob": -0.20},
+            {"token": token, "logprob": -2.00},
+            {"token": "x", "logprob": -4.0},
+            {"token": "y", "logprob": -5.0},
+            {"token": "z", "logprob": -6.0},
         ]
     else:
-        wrong = "5" if token == "4" else "no"
         top = [
-            {"token": token, "logprob": -0.01},
-            {"token": wrong, "logprob": -4.50},
-            {"token": "x", "logprob": -6.0},
-            {"token": "y", "logprob": -7.0},
-            {"token": "z", "logprob": -8.0},
+            {"token": token, "logprob": -0.20},
+            {"token": wrong, "logprob": -3.00},
+            {"token": "x", "logprob": -4.0},
+            {"token": "y", "logprob": -5.0},
+            {"token": "z", "logprob": -6.0},
         ]
-    return [{"token": token, "logprob": top[0]["logprob"] if not shifted else -3.50, "top_logprobs": top}]
+    sampled_logprob = -2.00 if shifted else -0.20
+    return [{"token": token, "logprob": sampled_logprob, "top_logprobs": top}]
 
 
 def completion(content="", tool_calls=None, logprobs=None, finish="stop"):
@@ -139,7 +139,7 @@ class MockOpenAIHandler(BaseHTTPRequestHandler):
 
         multi = next((x for x in edt.MULTITURN_ITEMS if x["turns"][-1] == current_user), None)
         if multi is not None:
-            if multi["checker"] == "json_exact":
+            if multi["checker"] in {"json_exact", "json_exact_ordered"}:
                 return completion(json.dumps(multi["expected"], separators=(",", ":")))
             return completion(str(multi["expected"]))
         if current_user in {"Remember this exact state: codeword ORANGE-739, mode silent. Do not repeat it yet.",
@@ -273,6 +273,89 @@ class EvalDiffEndToEndTest(unittest.TestCase):
         kl = edt.topk_kl({"a": -0.1, "b": -3.0}, {"a": -3.0, "b": -0.1})
         self.assertTrue(math.isfinite(kl))
         self.assertGreater(kl, 1.0)
+
+    def test_strict_json_bool_does_not_equal_int(self):
+        self.assertFalse(edt.strict_json_equal(True, 1))
+        self.assertFalse(edt.strict_json_equal(False, 0))
+        self.assertFalse(edt.strict_json_equal({"active": True}, {"active": 1}))
+        self.assertFalse(edt.strict_json_equal([True], [1]))
+        self.assertTrue(edt.strict_json_equal(True, True))
+        self.assertTrue(edt.strict_json_equal(1, 1.0))
+
+        expected = {"name": "tensor-node", "count": 17, "price": 42.5, "active": True}
+        ok, detail = edt.check_exact_or_json('{"name":"tensor-node","count":17,"price":42.5,"active":1}', "json_exact", expected)
+        self.assertFalse(ok, detail)
+
+        call = {
+            "function": {
+                "name": "get_weather",
+                "arguments": '{"location":"Berlin","units":"celsius","include_hourly":1,"details":{"day":"2026-03-14","precision":1}}',
+            }
+        }
+        scenario = next(x for x in edt.TOOL_SCENARIOS if x["id"] == "tool.weather.hourly_nested")
+        errors, _parsed = edt.validate_tool_calls([call], scenario["expected_calls"])
+        self.assertTrue(any("argument mismatch" in err for err in errors), errors)
+
+    def test_strict_json_rejects_duplicate_keys_and_nonfinite_values(self):
+        expected = {"a": 1}
+        ok, detail = edt.check_exact_or_json('{"a":0,"a":1}', "json_exact", expected)
+        self.assertFalse(ok, detail)
+        self.assertIn("duplicate", detail)
+        ok, detail = edt.check_exact_or_json('{"a":NaN}', "json_exact", {"a": 1})
+        self.assertFalse(ok, detail)
+        self.assertIn("strict JSON", detail)
+        ok, detail = edt.check_exact_or_json('{"a":1e999}', "json_exact", {"a": 1})
+        self.assertFalse(ok, detail)
+        self.assertIn("non-finite", detail)
+
+    def test_json_exact_ordered_checks_key_order(self):
+        expected = {"job": "kernel", "passed": 19, "failed": 1}
+        ok, _detail = edt.check_exact_or_json('{"job":"kernel","passed":19,"failed":1}', "json_exact_ordered", expected)
+        self.assertTrue(ok)
+        ok, detail = edt.check_exact_or_json('{"passed":19,"job":"kernel","failed":1}', "json_exact_ordered", expected)
+        self.assertFalse(ok, detail)
+        self.assertIn("key order", detail)
+
+    def test_topk_kl_boundary_churn_does_not_false_fail(self):
+        def logs(probs):
+            return {token: math.log(prob) for token, prob in probs.items()}
+
+        base = logs({"a": 0.70, "b": 0.15, "c": 0.08, "d": 0.06, "e": 0.005})
+        cand = logs({"a": 0.70, "b": 0.15, "c": 0.08, "d": 0.06, "f": 0.005})
+        detail = edt.topk_kl_detail(base, cand)
+        self.assertIsNotNone(detail)
+        self.assertLess(detail["kl"], 0.01)
+        self.assertAlmostEqual(detail["baseline_tail_mass"], 0.005, places=12)
+        self.assertAlmostEqual(detail["candidate_tail_mass"], 0.005, places=12)
+        self.assertAlmostEqual(detail["baseline_only_captured_mass"], 0.005, places=12)
+        self.assertAlmostEqual(detail["candidate_only_captured_mass"], 0.005, places=12)
+        self.assertGreater(detail["total_variation"], 0.0)
+
+    def test_compare_runs_refuses_unpaired_seed_or_battery(self):
+        def doc(seed, battery):
+            return {
+                "schema_version": edt.SCHEMA_VERSION,
+                "seed": seed,
+                "sampling_mode": "greedy",
+                "sampling_params": edt.SAMPLING_MODES["greedy"],
+                "battery_sha256": battery,
+                "repetition_count": 1,
+                "items": [],
+            }
+
+        battery = edt.battery_sha256()
+        edt.compare_runs(doc(4242, battery), doc(4242, battery))
+        with self.assertRaisesRegex(ValueError, "seed"):
+            edt.compare_runs(doc(4242, battery), doc(4243, battery))
+        with self.assertRaisesRegex(ValueError, "battery_sha256"):
+            edt.compare_runs(doc(4242, battery), doc(4242, "0" * 64))
+
+    def test_sandbox_rejects_dunder_escape_and_word_needles_are_boundaried(self):
+        ok, errors = edt.safe_execute_python("def f():\n    return ().__class__.__base__.__subclasses__()\n", "f", [])
+        self.assertFalse(ok)
+        self.assertTrue(any("dunder" in err or "private" in err for err in errors), errors)
+        self.assertTrue(edt.contains_word_needle("Carrier IB flight 3164", "ib"))
+        self.assertFalse(edt.contains_word_needle("This is possible", "ib"))
 
 
 if __name__ == "__main__":
