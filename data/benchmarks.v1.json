@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-29",
   "source": {
     "repository": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook",
     "branch": "master"
@@ -1230,7 +1230,7 @@
       },
       "engine": {
         "name": "llama.cpp SYCL",
-        "version": "qwen4exp-capable icx/icpx 2026.1.1 build (sha256 7c2d6adc\u2026)"
+        "version": "qwen4exp-capable icx/icpx 2026.1.1 build (sha256 7c2d6adc…)"
       },
       "model": {
         "id": "Signal-3.8-Flash-Next",
@@ -4892,7 +4892,7 @@
       "id": "inkling2-mini-vllm-xpu-fp8kv-ppl-512k-20261122",
       "kind": "capability",
       "title": "Inkling 2 Mini FP8 E4M3 KV 4K-496K perplexity stability (+0.07% @ 245K, 3.58 @ 496K) & 496K dual-needle recall (one B70, 230 W)",
-      "summary": "Matched BF16 vs FP8 E4M3 KV held-out natural technical prose perplexity (256-token window, no-spec, mbt=1024, u=0.95) shows -0.48% to +0.41% delta across 4K-245K (+0.07% at 245,760 tokens: 3.4536 vs 3.4512, logprob MAE 0.066 nats \u2014 noise does not grow with depth). Beyond the 277K BF16 VRAM limit, FP8 KV stays 3.4557 at 384K (+0.06% vs 245K) and 3.5833 at 496K (+3.7% vs 245K, zero collapse), passing 2/2 dual-needle exact recall (15% oldest + 55% mid KV) at both 245,726 tokens (181.8 s) and 495,964 tokens (542.7 s). Chunked-LSE 256 MiB BF16 prefill scratch runs 11x faster than inline FP8 at 128K-512K (1,822 / 1,378 / 1,055 / 905 tok/s at 128K / 245K / 384K / 496K).",
+      "summary": "Matched BF16 vs FP8 E4M3 KV held-out natural technical prose perplexity (256-token window, no-spec, mbt=1024, u=0.95) shows -0.48% to +0.41% delta across 4K-245K (+0.07% at 245,760 tokens: 3.4536 vs 3.4512, logprob MAE 0.066 nats — noise does not grow with depth). Beyond the 277K BF16 VRAM limit, FP8 KV stays 3.4557 at 384K (+0.06% vs 245K) and 3.5833 at 496K (+3.7% vs 245K, zero collapse), passing 2/2 dual-needle exact recall (15% oldest + 55% mid KV) at both 245,726 tokens (181.8 s) and 495,964 tokens (542.7 s). Chunked-LSE 256 MiB BF16 prefill scratch runs 11x faster than inline FP8 at 128K-512K (1,822 / 1,378 / 1,055 / 905 tok/s at 128K / 245K / 384K / 496K).",
       "evidence_status": "validated",
       "measured_at": "2026-11-22",
       "hardware": {
@@ -5080,7 +5080,7 @@
     {
       "id": "qwen38-27b-vllm-hf-int4-g16-gptq-v2-depth-20261127",
       "kind": "benchmark",
-      "title": "Qwen3.8-27B HF-INT4-G16-GPTQ v2 (vLLM XPU + native OpenCL/DPAS), decode and cold prefill across 109\u201316K context (one B70, 230 W)",
+      "title": "Qwen3.8-27B HF-INT4-G16-GPTQ v2 (vLLM XPU + native OpenCL/DPAS), decode and cold prefill across 109–16K context (one B70, 230 W)",
       "summary": "Full-H closed-loop GPTQ checkpoint in native hf_int4_g16/1 format (496/496 linears, 0 bias_corr, 0 Triton fallbacks). Steady c=1 decode 29.86 tok/s at 109 tok -> 28.00 tok/s at 16K; cold prefill peaks at 2,541.8 tok/s (4K). 329-item graded battery 284/329 (p=0.581 vs v1 287/329; p=1.000 vs GPTQ-G128 283/329), 40-item canary same 33/40 pass set, 24-item Lab 14 works / 2 partial / 8 broken.",
       "evidence_status": "provisional",
       "measured_at": "2026-11-27",
@@ -5172,6 +5172,163 @@
       "evidence": {
         "commit": "10e4950ba3fd36f85be423cc68f3a42c1af06ac6",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/10e4950ba3fd36f85be423cc68f3a42c1af06ac6/docs/qwen38-27b/quantization-study-v12-202611/README.md"
+      }
+    },
+    {
+      "id": "qwen38-27b-vllm-hf-int4-g16-v2-serial-think-128k-20261129",
+      "kind": "benchmark",
+      "title": "Qwen3.8-27B HF-INT4-G16 v2 serial 128K depth ladder",
+      "summary": "Wave-2 2026-11-29 serial decode at model-card thinking sampling on one B70 at 230 W: 30.86/29.64/27.66/22.15 tok/s at 0/8K/32K/128K depth, n=3 medians, output 512 tokens, fp8 KV, pinned image/model/plugin. Absolute measurement only; not a speedup claim over an incumbent.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-11-29",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@8b6c4b78183af6f2041c046245554d861e82c4b8"
+      },
+      "model": {
+        "id": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ",
+        "revision": "e7565b005d3e994f5068192848e1d5939428e6ca",
+        "quantization": "HF-INT4-G16-GPTQ (4-bit symmetric g16 + Had128NoPerm)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 130896,
+        "output_tokens": 512,
+        "context_limit_tokens": 131584,
+        "cache": "disabled",
+        "note": "fixed depth ladder 0/8K/32K/128K; prompt_tokens is the 128K cell and metric names carry each depth; max_num_seqs 4; max_num_batched_tokens 8192; fp8 KV cache; gpu_memory_utilization 0.95; chunked prefill enabled"
+      },
+      "sampling": {
+        "mode": "model-card thinking",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "enable_thinking": true
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 30.86,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 29.64,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 27.66,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_128k",
+          "value": 22.15,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3/results/qwen38-27b/hf-int4-g16-v2-cardsampling-20261129/README.md"
+      }
+    },
+    {
+      "id": "qwen38-27b-vllm-hf-int4-g16-v2-mtp2prob-think-128k-20261129",
+      "kind": "benchmark",
+      "title": "Qwen3.8-27B HF-INT4-G16 v2 MTP2 probabilistic 128K depth ladder",
+      "summary": "Wave-2 2026-11-29 MTP2 probabilistic decode at model-card thinking sampling on one B70 at 230 W: 45.98/43.04/39.91/30.94 tok/s at 0/8K/32K/128K depth, n=3 medians, output 512 tokens, fp8 KV, pinned image/model/plugin. Explicitly lossy at >=8K: greedy drafted==serial passed at 0K and failed at 8K/32K/128K; deterministic canaries were 33/40 == 33/40.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-11-29",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@8b6c4b78183af6f2041c046245554d861e82c4b8"
+      },
+      "model": {
+        "id": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ",
+        "revision": "e7565b005d3e994f5068192848e1d5939428e6ca",
+        "quantization": "HF-INT4-G16-GPTQ (4-bit symmetric g16 + Had128NoPerm)",
+        "speculation": "MTP2 probabilistic"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 130896,
+        "output_tokens": 512,
+        "context_limit_tokens": 131584,
+        "cache": "disabled",
+        "note": "fixed depth ladder 0/8K/32K/128K; prompt_tokens is the 128K cell and metric names carry each depth; max_num_seqs 4; max_num_batched_tokens 8192; fp8 KV cache; gpu_memory_utilization 0.95; chunked prefill enabled"
+      },
+      "sampling": {
+        "mode": "model-card thinking",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "enable_thinking": true
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 45.98,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 43.04,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 39.91,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_128k",
+          "value": 30.94,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "spec_parity": {
+        "status": "lossy",
+        "items": 4,
+        "identity": "1/4",
+        "check": "greedy drafted==serial visible-output and reasoning SHA-256 pairs at depths 0/8K/32K/128K; visible output passed at 0K and failed at 8K/32K/128K; reasoning hashes matched in all four pairs; deterministic canaries 33/40 == 33/40",
+        "note": "lossy at >=8K (greedy drafted==serial passed at 0K, failed at 8K/32K/128K; canaries 33/40 == 33/40)",
+        "evidence": {
+          "commit": "7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3",
+          "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3/results/qwen38-27b/hf-int4-g16-v2-cardsampling-20261129/phaseB_v2_128k_cardsampling_sanitized.json"
+        }
+      },
+      "evidence": {
+        "commit": "7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3/results/qwen38-27b/hf-int4-g16-v2-cardsampling-20261129/README.md"
       }
     }
   ]
