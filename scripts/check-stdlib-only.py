@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Verify every import in scripts/, tests/, and benchmarks/ is stdlib or repo-local.
+"""Verify every import in the scanned dev directories is stdlib or repo-local.
 
+Scanned: scripts/, tests/, benchmarks/, tools/eval-diff/.
 The runtime contract is Python 3.11+ standard library only (pyproject.toml,
 AGENTS.md). Genuine exceptions belong in THIRD_PARTY_ALLOWED with a written
 reason; the allowlist is intentionally empty today.
@@ -13,7 +14,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCAN_DIRS = ("scripts", "tests", "benchmarks")
+SCAN_DIRS = ("scripts", "tests", "benchmarks", "tools/eval-diff")
 SKIP_DIRS = {"__pycache__"}
 # name -> written reason. Keep this empty unless a dependency is unavoidable.
 THIRD_PARTY_ALLOWED: dict[str, str] = {
@@ -77,7 +78,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print("OK: scripts/, tests/, benchmarks/ import stdlib or repo-local modules only")
+    print("OK: dev directories import stdlib or repo-local modules only")
     return 0
 
 
