@@ -223,6 +223,8 @@ These gates apply to a new quantization format, a kernel optimization, or a serv
 | R7 Stranger reproduction | (a) Conversion: converter script in a public repository, exact base-model revision, calibration-set builder and its SHA-256, per-tensor SHA-256 manifest of the output. (b) Serving: image pinned by `@sha256:` digest, pinned model and plugin revisions, launch flags identical to the measured shape, public harness and grader with private paths removed. | Any step needs a private path, an unpublished image, a local-only build, or an unstated flag. |
 | R8 Claim boundary | Name every model family, quantization, and SKU tested. A format is called general only after a second, non-Qwen dense family and one MoE model pass R4. Portable quantization math (rate-distortion, KLD, task diff) is reported apart from SKU-specific kernel speed, which covers B60/B70 Xe2 only unless another device was measured live. | One dense model stands in for a format, or a B70 speedup is worded as a cross-hardware result. |
 
+Public tools for R4 and R7 live in [`tools/eval-diff/`](../tools/eval-diff/README.md): the endpoint diff (exactness, tool calling, logprob drift) and the per-tensor checkpoint verifier. `scripts/check-release-gates.py` machine-checks the table above, the tools, and every benchmark record measured on or after 2026-11-29 that publishes a tok/s rate (declared sampling, greedy labeled `sampling.use = "exactness-only"`, engine pinned by `@sha256:` digest or source commit, no private path).
+
 ## 12. Cookbook publication checklist
 
 - Update README with current stack, the six stable views, workload-based mode choice, one matrix command, evidence links, dashboard SVG, and correctness limitation.
