@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -356,6 +357,19 @@ class EvalDiffEndToEndTest(unittest.TestCase):
         self.assertTrue(any("dunder" in err or "private" in err for err in errors), errors)
         self.assertTrue(edt.contains_word_needle("Carrier IB flight 3164", "ib"))
         self.assertFalse(edt.contains_word_needle("This is possible", "ib"))
+
+    def test_sandbox_wallclock_timeout_does_not_hang_harness(self):
+        started = time.monotonic()
+        ok, errors = edt.safe_execute_python(
+            "def f():\n    while True:\n        pass\n",
+            "f",
+            [{"args": [], "expected": None}],
+            timeout_s=0.2,
+        )
+        elapsed = time.monotonic() - started
+        self.assertFalse(ok)
+        self.assertTrue(any("timeout" in err for err in errors), errors)
+        self.assertLess(elapsed, 2.0)
 
 
 if __name__ == "__main__":
