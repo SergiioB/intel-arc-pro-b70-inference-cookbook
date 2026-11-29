@@ -78,6 +78,7 @@ Against GPTQ-G128 the broken ID was `multiturn.state.counter`; the fixed ID was 
 ## Files in this bundle
 
 - `phaseA_v030_summary_sanitized.json` — compact machine-readable Phase A summary.
+- `phaseA_v030_gpu_pytest_sanitized.log` — sanitized full 787/787 GPU pytest receipt.
 - `phaseB_v2_128k_cardsampling_sanitized.json` — complete sanitized raw depth-ladder cells and greedy equality pairs.
 - `diff_v2_vs_gptq_sanitized.md` — human-readable v2/GPTQ-G128 paired output diff.
 - `diff_v2_vs_exl3_sanitized.md` — human-readable v2/EXL3 paired output diff.
