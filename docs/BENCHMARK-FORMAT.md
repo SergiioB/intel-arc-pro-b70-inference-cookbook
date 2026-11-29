@@ -204,8 +204,24 @@ A result may enter README, portfolio, recommendation, social, or leaderboard cop
 3. Image digest, observed package versions, model revision, patch order/hashes, runtime settings, power provenance, and raw evidence are present.
 4. C1 input, C1 post-first output, cache/resident, and concurrency results remain separate.
 5. Proposed wording labels medians, units, timing source, cache state, configured cap, evidence tier, exclusions, and correctness scope.
+6. A new quantization format, kernel optimization, or serving recipe also passes every [release gate](#release-gates).
 
 Speed is not correctness evidence. State output parity, token/logit/KL parity, or task-quality evidence only when directly tested.
+
+### Release gates
+
+These gates apply to a new quantization format, a kernel optimization, or a serving recipe before any public speed or quality claim. A missing gate blocks publication; it is not a footnote. Record each gate's result in the route's results `README.md` and link it from the catalog record.
+
+| Gate | Requirement | Fails when |
+|---|---|---|
+| R1 Delivery | Out-of-tree plugin on a stock upstream engine (`vllm.general_plugins` entry point, or the SGLang / llama.cpp extension point), or a minimal ordered patch set rebased on a named upstream commit and listed in `IMAGE-AND-PATCH-MATRIX.md`. New paths are opt-in; the stock path stays reproducible. | The route needs a standalone engine fork, changes model routing outside the new path, or drops an engine feature (graph replay, prefix cache, tool parser, speculation) without saying so. |
+| R2 Fail-closed loading | Unknown tensor types, unmatched or unused sidecar keys, and kernel argument-count mismatches raise an error before memory is allocated. A negative test proves each refusal. | A missing or unused tensor is skipped silently. |
+| R3 Bit-exact controls | Every path that claims identity proves it by SHA-256: a `-0.0f` zero-bias run matches the feature-off run, and drafted greedy output equals serial greedy output at the same server config (`spec_parity`, §5). | Identity rests on a passing unit test or a smoke prompt. |
+| R4 Quality diff | (a) Task battery with exact-answer items, a structured tool-call round trip (request, parsed call, tool result, final answer), and long-context and multi-turn items. (b) Same prompts, same seeds, per-item diff against the reference or incumbent route: fixed IDs, broken IDs, and the verbatim failing outputs. (c) Logit drift against the reference on a fixed token set: mean and tail KLD plus top-1 agreement. | Only an aggregate score, only KLD, or only a speed table is published. |
+| R5 Incumbent first | The incumbent route runs with no silent slow fallback (Triton or eager path, CPU graph split, per-step FP32 weight cast) at the measured shape. Single-stream decode is compared with the incumbent at that shape. Speculation is lossless under R3. | The candidate is measured against a degraded incumbent, or micro-tuning starts before these gaps are closed. |
+| R6 Measurement | Quiet host (§6), interleaved A/B (`base -> candidate -> base`) in one session, per-cell telemetry (`act_mhz`, temperature, card power and energy). Public rates use the model card's default sampling and thinking mode; greedy is for exactness checks only. | Arms ran in different sessions, telemetry is missing, or a greedy rate is published as the speed. |
+| R7 Stranger reproduction | (a) Conversion: converter script in a public repository, exact base-model revision, calibration-set builder and its SHA-256, per-tensor SHA-256 manifest of the output. (b) Serving: image pinned by `@sha256:` digest, pinned model and plugin revisions, launch flags identical to the measured shape, public harness and grader with private paths removed. | Any step needs a private path, an unpublished image, a local-only build, or an unstated flag. |
+| R8 Claim boundary | Name every model family, quantization, and SKU tested. A format is called general only after a second, non-Qwen dense family and one MoE model pass R4. Portable quantization math (rate-distortion, KLD, task diff) is reported apart from SKU-specific kernel speed, which covers B60/B70 Xe2 only unless another device was measured live. | One dense model stands in for a format, or a B70 speedup is worded as a cross-hardware result. |
 
 ## 12. Cookbook publication checklist
 

@@ -22,6 +22,8 @@ This repository is the public recipe and evidence catalog. Private lab campaigns
 - Any changed image, model revision, tokenizer, patch, runtime, workload, or timing definition starts a new result generation.
 - Historical evidence stays immutable and labeled. Supersede by adding a new generation and linking the old one.
 - A GPU-free patch apply test proves source compatibility only. It does not prove runtime correctness, stability, or speed.
+- New quantization formats and kernels ship as out-of-tree plugins on stock upstream engines (`vllm.general_plugins` or the engine's equivalent) or as a minimal patch set rebased on a named upstream commit. A standalone engine fork is not a publishable route.
+- A format, kernel optimization, or serving recipe goes public only after the release gates in `docs/BENCHMARK-FORMAT.md` §11 pass: fail-closed loading, bit-exact controls, per-item quality diff with logit drift, incumbent gaps closed, stranger reproduction, explicit claim boundary.
 
 ## Ledger discipline (required)
 
@@ -30,7 +32,7 @@ This repository is the public recipe and evidence catalog. Private lab campaigns
 Read `docs/DO-NOT-REPEAT.md` **before** starting any optimisation, engine port, image bump, or quantisation swap. If an arm is closed and your situation does not match its **Revisit when** condition, do not run it.
 
 - **No speed number without its shape.** Model revision, quantisation, engine image/commit, patch stack, card count and placement, context depth, concurrency, power cap, timing observer, cold/warm state. A rate without a shape is not a result.
-- **Parity gate before a promotion.** Compare outputs against the reference artifact on a fixed prompt set and record matched *and* unmatched positions. A canary smoke proves the engine runs; it proves nothing about quality. Faster and unverified stays unpromoted.
+- **Parity gate before a promotion.** Compare outputs against the reference artifact on a fixed prompt set and record matched *and* unmatched positions, plus the per-item diff (fixed IDs, broken IDs, verbatim failures). A canary smoke proves the engine runs; it proves nothing about quality. Faster and unverified stays unpromoted.
 - **Unknown tensor formats fail closed.** Read the per-tensor type census; never infer a storage type from a filename or a friendly label (`DNR-014`).
 - **One variable per arm, same-session control.** Two simultaneous changes make attribution impossible and the record must say so.
 - **Record the cause, or write `unexplained`.** A guessed cause closes a door that may be open.

@@ -30,6 +30,12 @@ Canonical engineering method distilled from measured B70 campaigns across vLLM X
     In vLLM's `SlidingWindowManager`, SWA KV reservation scales with `max_num_batched_tokens` across every local-attention layer visit (40 visits in Inkling 2 Mini). Raising `mbt` to `4096`/`8192` collapses Inkling's single-B70 context from 200K down to ~7K, while lowering `mbt` from `2048` to `1024` unlocks **163K with DSpark** (vs 106K) and **256K no-spec** (vs 200K; `308.7K` KV pool at `mbt=512`). Always report `mbt=1024`/`512` capacity profiles separately from `mbt=2048` speed ladders.
 12. **Prefer AOT `bmg_g31` CUTLASS Xe2 grouped GEMM over generic Triton for packed MoE prefill and speculative verification (`M=8`–`2048`).**
     Writing a native NVFP4 (`e2m1`+`e4m3`/16) CUTLASS Xe2 grouped GEMM (`sycl-tla` + `icpx -device bmg_g31 -ze-opt-large-register-file`) with a 1-WG SLM route-sort and fused SwiGLU — paired with `vllm-xpu-kernels` MXFP8 CUTLASS Xe2 — lifted Inkling 2 Mini + DSpark `k=7` by **+40% decode (`57.2 -> 80.4 tok/s` card sampling, `71.6 -> 95.1` greedy)** and **+24% cold prefill (`3,172 -> 3,920 tok/s`)** with `rel_l2 <= 5e-5` vs FP32 and **8/8 quality/retrieval scenarios PASS**. Always gate custom kernels behind an opt-in env flag (`INK2_CUTLASS_MOE=1`, default `0`) so the stock path remains reproducible.
+13. **Ship a new format or kernel as a plugin on a stock engine.**
+    Package it as an out-of-tree plugin (`vllm.general_plugins` entry point, or the SGLang / llama.cpp extension point) or as a short patch set rebased on a named upstream commit. A fork that rewrites model routing cannot take upstream fixes and hides the features it drops. Item 12's opt-in flag is the same rule at kernel scope.
+14. **Close incumbent gaps before micro-tuning.**
+    Check the incumbent route for silent slow fallbacks (Triton or eager paths, CPU graph splits, the FP32 casts from item 4), match its single-stream decode at the same shape, and prove speculation lossless (drafted == serial greedy at the same server config). A gain over a degraded incumbent is not a gain.
+15. **Separate portable math from chip-specific speed.**
+    Rate-distortion, KLD, and per-item task diffs carry across hardware. An Xe2 kernel speedup covers B60/B70 only until another device is measured live. Label each claim with its kind.
 
 ## 2. DON'Ts: Closed Traps (See [DO-NOT-REPEAT.md](DO-NOT-REPEAT.md))
 
@@ -39,6 +45,8 @@ Canonical engineering method distilled from measured B70 campaigns across vLLM X
 - **DON'T enable prefix caching blindly on vLLM XPU W4A16/speculative stacks:** keep `--no-enable-prefix-caching` until multi-turn corruption checks pass.
 - **DON'T disable `GGML_SYCL_ENABLE_OPT` (`=0`) or enable `SYCL_CACHE_PERSISTENT=1` on DPC++ 2026.1 llama.cpp SYCL** (`DNR-031`, `DNR-037`).
 - **DON'T treat an unverified third-party headline or single diagnostic pair as an adopted recipe.**
+- **DON'T build a standalone engine fork or a stack of hundreds of patches for a new format:** it cannot be rebased, and a reviewer cannot see which features it dropped.
+- **DON'T publish a quantized artifact or a speed or quality claim that a stranger with the same GPU cannot reproduce:** conversion and serving both pass the [release gates](BENCHMARK-FORMAT.md#release-gates).
 
 ## 3. Repository Structure Rule (No Mixed Information)
 
