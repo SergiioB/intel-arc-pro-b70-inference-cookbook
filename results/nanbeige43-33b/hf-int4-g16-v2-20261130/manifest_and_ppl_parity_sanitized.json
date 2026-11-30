@@ -1,0 +1,685 @@
+{
+  "schema": "nanbeige43-33b-hf-int4-g16-v2-manifest-ppl-parity/1",
+  "created_utc": "2026-11-30T01:58:00Z",
+  "model": {
+    "source_repo": "Nanbeige/Nanbeige4.3-33B",
+    "source_revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+    "export_name": "Nanbeige4.3-33B-HF-INT4-G16-GPTQ",
+    "architecture": "LlamaForCausalLM",
+    "decoder_layers": 52,
+    "decoder_linear_modules": 364
+  },
+  "engine": {
+    "image": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7",
+    "plugin": "vllm-hf-int4-g16-xpu",
+    "plugin_commit": "f55e5472436e37b31b75999d81ead02e6737783c"
+  },
+  "quantization": {
+    "format_version": "hf_int4_g16/1 (xe2_dpas_native_v1)",
+    "quantizer": "full_h_uncentered_gptq_v1",
+    "telemetry": {
+      "phase": "quantize_gptq",
+      "start_utc": "2026-11-29T22:02:42Z",
+      "end_utc": "2026-11-30T00:07:57Z",
+      "wall_s_external": 7515,
+      "container_exit_rc": 0,
+      "log_follow_rc": 0,
+      "gpu_energy_start_uj": 5137746108642,
+      "gpu_energy_end_uj": 5924837040466,
+      "gpu_energy_j": 787090.932,
+      "gpu_energy_kwh": 0.218636,
+      "gpu_avg_w_external": 104.736,
+      "elapsed_s_in_receipt": 7509.0,
+      "peak_rss_gib_in_receipt": 28.426,
+      "quantized_modules_count_in_receipt": 364
+    }
+  },
+  "corpus_verification": {
+    "source_path": "<redacted-private-path>",
+    "stage_path": "<redacted-private-path>",
+    "reference_sha256_file": "<redacted-private-path>",
+    "expected_sha256": "5261e747c3db8491ab5f59ff3de4027663b04353a0f07c276a41065932748b75",
+    "source_sha256": "5261e747c3db8491ab5f59ff3de4027663b04353a0f07c276a41065932748b75",
+    "stage_sha256": "5261e747c3db8491ab5f59ff3de4027663b04353a0f07c276a41065932748b75",
+    "sha256_matches_reference": true,
+    "sha256_matches_source": true,
+    "meta": {
+      "tokenizer_dir": "bf16",
+      "tokenizer_class": "LlamaTokenizer",
+      "seq_len": 512,
+      "n_seqs_total": 512,
+      "non_pos0_tokens_total": 261632,
+      "cal_sha256": "3249386aa2b812341b6ee89163e03a8f01a39451cbe4d0910238332138c18a90",
+      "wt_eval_sha256": "0570e8947e05d0d292f70a498b258e14bac76b57bcdfe3f2901b7e81dfab91e9",
+      "code_eval_sha256": "f905ad47b04189e10704f153343cb0df0a7dfeeaa72f3fc02535e33e3efeca70",
+      "overlap_wt2_eval_6gram": 0,
+      "overlap_code_eval_6gram": 0,
+      "stdlib_code_files_used": 136,
+      "python": "3.12.3",
+      "build_sec": 11.3
+    },
+    "cal_rows": 512,
+    "wt_eval_rows": 4,
+    "code_eval_rows": 4,
+    "row_lengths_sorted": [
+      512
+    ],
+    "zero_6gram_overlap_wt2": true,
+    "zero_6gram_overlap_code": true,
+    "pass": true
+  },
+  "guard": {
+    "created_utc": "2026-11-30T00:58:21Z",
+    "guard_log_line_count": 0,
+    "guard_log_lines": [],
+    "l19_mlp_down_proj": {
+      "attempts": [
+        {
+          "finite": true,
+          "loss_ratio_vs_rtn": 0.579925,
+          "mode": "gptq_default",
+          "passed": true,
+          "w_sqnr_db": 21.511
+        }
+      ],
+      "final_loss_ratio_vs_rtn": 0.579925,
+      "final_w_sqnr_db": 21.511,
+      "gptq_w_sqnr_db": 21.511,
+      "layer_index_zero_based": 19,
+      "layer_key": "L019",
+      "loss_ratio_vs_rtn": 0.579925,
+      "projection": "mlp.down_proj",
+      "rtn_w_sqnr_db": 22.114,
+      "solver_mode": "gptq_default",
+      "tensor": "model.layers.19.mlp.down_proj.weight"
+    },
+    "nondefault_count": 0,
+    "nondefault_projections": [],
+    "schema": "nanbeige-v2-guard-summary/1",
+    "solver_mode_counts": {
+      "gptq_default": 364
+    }
+  },
+  "layer19_prior_guarded_artifact_comparison": {
+    "created_utc": "2026-11-29T23:09:23Z",
+    "guarded_current": {
+      "down_proj_absq_ge7_count": 14000767,
+      "down_proj_absq_ge7_pct": 8.871875,
+      "down_proj_d_row_sha256": "faaff779ff90f631c955be578853422a0b8dc5e92eec91819157188371130825",
+      "down_proj_packed_sha256_metadata": "af57e9e2c9d9287586c5e5f5c7bc91974fe2761fbf40ab09fc920f50715571a7",
+      "down_proj_q_nibble_histogram_q_minus8_to_7": [
+        4012013,
+        3311806,
+        4365353,
+        6310868,
+        8891018,
+        11855288,
+        14735139,
+        16744689,
+        17348432,
+        16760473,
+        14737242,
+        11851657,
+        8883184,
+        6377162,
+        4949416,
+        6676948
+      ],
+      "down_proj_q_pack_sha256": "d75eb664b204df17ed347cded1b8bc7dfd49b7f06845b2f0f4672848070fc7db",
+      "down_proj_q_total": 157810688,
+      "down_proj_solver_mode_metadata": "gptq_default",
+      "down_proj_u_pack_sha256": "da5d0872e3ab7c92961d350721097037a11d6f174289725792f3bf73a7853ced",
+      "file_sha256": "07db90e7945916fead9112c5d9af1fe9df1367e4f744dc41198cb2081168206b",
+      "header_bytes": 4744,
+      "path": "<redacted-private-path>",
+      "tensor_count": 21
+    },
+    "note": "Ancillary forensic comparison of retained prior-unguarded and current guarded layer_019 packed artifacts. It establishes artifact facts only; it does not identify the cause of the prior runaway.",
+    "prior_unguarded": {
+      "down_proj_absq_ge7_count": 156422496,
+      "down_proj_absq_ge7_pct": 99.120343,
+      "down_proj_d_row_sha256": "faaff779ff90f631c955be578853422a0b8dc5e92eec91819157188371130825",
+      "down_proj_packed_sha256_metadata": "d96594332f57b3f0b476f34a5ef5d6f39a710724dea209a4a905207891111311",
+      "down_proj_q_nibble_histogram_q_minus8_to_7": [
+        78123066,
+        91050,
+        95091,
+        99723,
+        104716,
+        109190,
+        112298,
+        114587,
+        115370,
+        114995,
+        112580,
+        109132,
+        104628,
+        99902,
+        95980,
+        78208380
+      ],
+      "down_proj_q_pack_sha256": "19978183a67b7d3f8bc1a10e8719335b253e0acefa93405682911681c8c8634e",
+      "down_proj_q_total": 157810688,
+      "down_proj_solver_mode_metadata": null,
+      "down_proj_u_pack_sha256": "a2de905da3c8cb48c5941b868fa674c4ed0a2d5f1752a1866bb74a17f28bc6b2",
+      "file_sha256": "d4052fddbc2ae39fd84cf25527365f6a676746740bf14603ada200f268b4b206",
+      "header_bytes": 4320,
+      "path": "<redacted-private-path>",
+      "tensor_count": 21
+    },
+    "schema": "nanbeige-layer19-prior-guarded-saturation/1",
+    "tensor_comparison": {
+      "common_count": 21,
+      "different_count": 2,
+      "different_tensors": [
+        {
+          "guarded": [
+            "I32",
+            [
+              2752,
+              7168
+            ],
+            "d75eb664b204df17ed347cded1b8bc7dfd49b7f06845b2f0f4672848070fc7db"
+          ],
+          "prior": [
+            "I32",
+            [
+              2752,
+              7168
+            ],
+            "19978183a67b7d3f8bc1a10e8719335b253e0acefa93405682911681c8c8634e"
+          ],
+          "same": false,
+          "tensor": "model.layers.19.mlp.down_proj.q_pack"
+        },
+        {
+          "guarded": [
+            "I16",
+            [
+              344,
+              7168
+            ],
+            "da5d0872e3ab7c92961d350721097037a11d6f174289725792f3bf73a7853ced"
+          ],
+          "prior": [
+            "I16",
+            [
+              344,
+              7168
+            ],
+            "a2de905da3c8cb48c5941b868fa674c4ed0a2d5f1752a1866bb74a17f28bc6b2"
+          ],
+          "same": false,
+          "tensor": "model.layers.19.mlp.down_proj.u_pack"
+        }
+      ],
+      "same_count": 19
+    }
+  },
+  "export_manifest": {
+    "format_version": "hf_int4_g16/1",
+    "quantizer": "full_h_uncentered_gptq_v1",
+    "quantized_modules": 364,
+    "manifest_schema": "hf_int4_g16_tensor_sha256/1",
+    "manifest_tensor_count": 1199,
+    "manifest_file_count": 11,
+    "bias_corr_manifest_flags": 0,
+    "bias_corr_tensor_names": 0,
+    "verification": {
+      "pack_unpack_pairs_checked": 364,
+      "pack_unpack_roundtrip_exact": true,
+      "reference_decoder_agrees": true,
+      "d_row_tensors_finite_positive": 364,
+      "bias_corr_tensors_finite": 0
+    },
+    "pass": true
+  },
+  "conversion_report": {
+    "input": "/bf16",
+    "output": "/w/export/Nanbeige4.3-33B-HF-INT4-G16-GPTQ",
+    "device": "cpu",
+    "elapsed_s": 1007.258,
+    "stats": {
+      "quantized_linears": 364,
+      "copied_tensors": 107,
+      "skipped_linears": 0,
+      "biascorr_linears": 0,
+      "had64_linears": 0,
+      "expert_namespaces": 0,
+      "quantized_expert_matrices": 0,
+      "had64_expert_matrices": 0,
+      "biascorr_expert_matrices": 0
+    },
+    "skipped": {
+      "lm_head.weight": "skip-pattern-or-not-linear",
+      "model.embed_tokens.weight": "skip-pattern-or-not-linear",
+      "model.layers.0.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.0.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.1.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.1.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.10.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.10.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.11.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.11.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.12.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.12.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.13.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.13.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.14.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.14.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.15.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.15.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.16.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.16.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.17.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.17.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.18.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.18.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.19.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.19.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.2.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.2.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.20.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.20.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.21.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.21.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.22.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.22.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.23.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.23.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.24.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.24.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.25.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.25.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.26.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.26.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.27.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.27.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.28.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.28.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.29.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.29.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.3.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.3.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.30.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.30.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.31.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.31.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.32.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.32.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.33.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.33.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.34.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.34.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.35.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.35.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.36.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.36.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.37.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.37.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.38.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.38.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.39.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.39.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.4.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.4.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.40.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.40.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.41.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.41.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.42.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.42.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.43.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.43.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.44.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.44.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.45.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.45.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.46.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.46.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.47.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.47.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.48.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.48.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.49.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.49.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.5.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.5.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.50.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.50.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.51.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.51.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.6.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.6.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.7.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.7.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.8.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.8.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.9.input_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.layers.9.post_attention_layernorm.weight": "skip-pattern-or-not-linear",
+      "model.norm.weight": "skip-pattern-or-not-linear"
+    },
+    "quantized_modules": 364,
+    "shards": [
+      "model-00001.safetensors",
+      "model-00002.safetensors",
+      "model-00003.safetensors",
+      "model-00004.safetensors",
+      "model-00005.safetensors",
+      "model-00006.safetensors",
+      "model-00007.safetensors"
+    ],
+    "reload_verified_tensors": 1199,
+    "tensor_sha256_manifest": {
+      "file": "tensor_sha256_manifest.json",
+      "tensor_count": 1199,
+      "verification": {
+        "pack_unpack_pairs_checked": 364,
+        "pack_unpack_roundtrip_exact": true,
+        "reference_decoder_agrees": true,
+        "d_row_tensors_finite_positive": 364,
+        "bias_corr_tensors_finite": 0
+      }
+    },
+    "total_bytes": 21124118528,
+    "calibration": null,
+    "cal_chat_template": false,
+    "format_version": "hf_int4_g16/1",
+    "biascorr_scope": "none",
+    "expert_routing_calibration": {},
+    "atomic_publish": "verified-staging-os.replace"
+  },
+  "public_checkpoint_verification": {
+    "tensor_payloads_verified": 1199,
+    "tensor_payloads_total": 1199,
+    "non_weight_files_verified": 11,
+    "non_weight_files_total": 11,
+    "bit_for_bit_match": true,
+    "pass": true,
+    "log_lines": [
+      "verified 256/1199 tensors",
+      "verified 512/1199 tensors",
+      "verified 768/1199 tensors",
+      "verified 1024/1199 tensors",
+      "verified 1199/1199 tensors",
+      "PASS: 1199/1199 tensor payloads and 11/11 non-weight files match bit-for-bit"
+    ]
+  },
+  "intermediate_layer_cleanup": {
+    "utc": "2026-11-30T00:40:35Z",
+    "directory": "<redacted-private-path>",
+    "deleted_count": 52,
+    "deleted_bytes": 16337158928,
+    "deleted_names": [
+      "layer_000.safetensors",
+      "layer_001.safetensors",
+      "layer_002.safetensors",
+      "layer_003.safetensors",
+      "layer_004.safetensors",
+      "layer_005.safetensors",
+      "layer_006.safetensors",
+      "layer_007.safetensors",
+      "layer_008.safetensors",
+      "layer_009.safetensors",
+      "layer_010.safetensors",
+      "layer_011.safetensors",
+      "layer_012.safetensors",
+      "layer_013.safetensors",
+      "layer_014.safetensors",
+      "layer_015.safetensors",
+      "layer_016.safetensors",
+      "layer_017.safetensors",
+      "layer_018.safetensors",
+      "layer_019.safetensors",
+      "layer_020.safetensors",
+      "layer_021.safetensors",
+      "layer_022.safetensors",
+      "layer_023.safetensors",
+      "layer_024.safetensors",
+      "layer_025.safetensors",
+      "layer_026.safetensors",
+      "layer_027.safetensors",
+      "layer_028.safetensors",
+      "layer_029.safetensors",
+      "layer_030.safetensors",
+      "layer_031.safetensors",
+      "layer_032.safetensors",
+      "layer_033.safetensors",
+      "layer_034.safetensors",
+      "layer_035.safetensors",
+      "layer_036.safetensors",
+      "layer_037.safetensors",
+      "layer_038.safetensors",
+      "layer_039.safetensors",
+      "layer_040.safetensors",
+      "layer_041.safetensors",
+      "layer_042.safetensors",
+      "layer_043.safetensors",
+      "layer_044.safetensors",
+      "layer_045.safetensors",
+      "layer_046.safetensors",
+      "layer_047.safetensors",
+      "layer_048.safetensors",
+      "layer_049.safetensors",
+      "layer_050.safetensors",
+      "layer_051.safetensors"
+    ],
+    "pass": true
+  },
+  "server_startup": {
+    "startup_s": 121,
+    "port": 8096
+  },
+  "server_log_gate": {
+    "module_line": "hf_int4_g16: 364 quantized linear modules (0 with bias_corr); biascorr_mode=default mode=auto backend=native",
+    "quantized_linear_modules": 364,
+    "biascorr_modules": 0,
+    "backend": "native",
+    "triton_fallback_log_count": 0,
+    "wide_k_down_proj_covered_by_zero_fallback": true,
+    "pass": true
+  },
+  "tool_parser_smoke": {
+    "base": "http://127.0.0.1:8096",
+    "errors": [],
+    "finished_utc": "2026-11-30T00:42:38Z",
+    "model": "nanbeige43-33b-hfg16",
+    "parsed_calls": [
+      {
+        "arguments": {
+          "location": "Berlin",
+          "precision": 1,
+          "unit": "celsius"
+        },
+        "id": "chatcmpl-tool-aa3d779d5fa836b6",
+        "name": "get_weather",
+        "type": "function"
+      }
+    ],
+    "parser": "qwen3_coder",
+    "pass": true,
+    "payload": {
+      "max_tokens": 192,
+      "messages": [
+        {
+          "content": "Use the weather tool for Berlin in celsius with precision 1. Do not answer in prose first.",
+          "role": "user"
+        }
+      ],
+      "model": "nanbeige43-33b-hfg16",
+      "seed": 4242,
+      "stream": false,
+      "temperature": 0.0,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "function": {
+            "description": "Get weather for a city.",
+            "name": "get_weather",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "location": {
+                  "type": "string"
+                },
+                "precision": {
+                  "type": "integer"
+                },
+                "unit": {
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "location",
+                "unit",
+                "precision"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        }
+      ],
+      "top_p": 1.0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "annotations": null,
+            "audio": null,
+            "content": null,
+            "function_call": null,
+            "reasoning": null,
+            "refusal": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"location\": \"Berlin\", \"unit\": \"celsius\", \"precision\": 1}",
+                  "name": "get_weather"
+                },
+                "id": "chatcmpl-tool-aa3d779d5fa836b6",
+                "type": "function"
+              }
+            ]
+          },
+          "routed_experts": null,
+          "stop_reason": null,
+          "token_ids": null
+        }
+      ],
+      "created": 1795999356,
+      "ec_transfer_params": null,
+      "id": "chatcmpl-8aef7f9e2678cdc2",
+      "kv_transfer_params": null,
+      "metrics": null,
+      "model": "nanbeige43-33b-hfg16",
+      "object": "chat.completion",
+      "prompt_logprobs": null,
+      "prompt_text": null,
+      "prompt_token_ids": null,
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.31.0-25ae337f",
+      "usage": {
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 351,
+        "prompt_tokens_details": null,
+        "total_tokens": 404
+      }
+    },
+    "schema": "tool-parser-smoke/1",
+    "started_utc": "2026-11-30T00:42:36Z"
+  },
+  "served_ppl_parity": {
+    "arm": "V2_GPTQ_W4A8",
+    "tol": 0.01,
+    "wt2": {
+      "served_ppl": 34.42264,
+      "offline_ppl": 34.62249,
+      "rel_diff": 0.005772,
+      "n_tokens": 2044
+    },
+    "code": {
+      "served_ppl": 6.79728,
+      "offline_ppl": 6.77954,
+      "rel_diff": 0.002617,
+      "n_tokens": 2044
+    },
+    "pass": true
+  },
+  "depth_input_verification": {
+    "generation_config": {
+      "_from_model_config": true,
+      "bos_token_id": 166100,
+      "eos_token_id": 166101,
+      "pad_token_id": 0,
+      "transformers_version": "4.51.1",
+      "use_cache": false
+    },
+    "generation_config_sha256": "fa8b09c0d2ab1db7a2736a780586df21b1602f8e02e29fa9feee325bb57d18ee",
+    "model_card_sampling": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "temperature": 0.6,
+      "top_p": 0.95
+    },
+    "pass": true,
+    "prompt_keys": [
+      "chat-0",
+      "chat-32k",
+      "chat-8k",
+      "code-0",
+      "code-32k",
+      "code-8k"
+    ],
+    "prompts_copy_sha256": "b41d985655c72f261e7516b81d303576e55340d70463ecbfe15b8cbf38faa278",
+    "prompts_exact_copy": true,
+    "prompts_source_sha256": "b41d985655c72f261e7516b81d303576e55340d70463ecbfe15b8cbf38faa278",
+    "sampling_matches_expected": true,
+    "sampling_preset_sha256": "0162760b8990a6ba24db25ce50d7b78a8f7b64c5a1dd8b0eaa0280ddf8329e8e"
+  },
+  "plugin_git_state": {
+    "schema": "plugin-git-state/1",
+    "utc": "2026-11-29T23:19:33Z",
+    "path": "<redacted-private-path>",
+    "head": "f55e5472436e37b31b75999d81ead02e6737783c",
+    "parent": "68be5a2c4629f5a53d40a487926df77fcd7c4660",
+    "subject": "gptq: per-projection stability guard with damping ladder and RTN fallback",
+    "branch": "feat/v030-gptq-widek-mrows",
+    "status_short": "",
+    "clean": true
+  },
+  "source_receipt_sha256": {
+    "REPORT.md": "98ac120364c9b4db27b8bca543bb4f5a21e6951052aa420545874d75031fc167",
+    "v2_gptq_kl.json": "907fa9100dc9a2d137eaff3521e2544b94459632e132df9bbfef81d49d1f709b",
+    "nanbeige_v2_depth_cardsampling.json": "84a55d92d1e870bce5e966422a8a784efd125b8751429160907b444d517f2a08",
+    "eval_nanbeige_v2.json": "243105af3b705c964f9ff99e0a91d103d501d3754c74a0f68745cbf771764f3a",
+    "export_manifest_check.json": "34c11087dd8fbd42df328adc5adf5cad20a4bdb48f4692f6764c4c9c4c9c98ef",
+    "served_ppl.json": "3a682d9aa27cf81b547fcf0da40c4fb3049748c4d52e2c6d113982df92b720eb",
+    "server_log_gate.json": "f09daaf32ea5debe3fdb5233004cf340a923e23c66688064fe1364d24769e5d0",
+    "guard_summary.json": "1b27699b51f1674bd98ace99647d8bcc41bb65447df0e180ee5e2dcaef3cab38",
+    "quant_telemetry.json": "a63e80525c174dd31dd51a7ed973e52077d8a1ff9b46e2e1cb50e05beca73928",
+    "plugin_git_state.json": "63931b698446c27747512dfcbaf954e819f1f19bf6ee2fa2a50bc7cbe89c3273",
+    "corpus_verify.json": "e5dace76a8864c91184c5121feeffe0fc6449df7a33d3989507f061be97ba8ee",
+    "depth_input_verify.json": "4d2df894c677ffc63d8be561280f2ed7597cda25edd448b97d93b4198dafb005",
+    "layer19_prior_guarded_saturation.json": "80fb3e55f2a9cb4a65ccdfdb27d17dc635e1083daec855c3b94b5b8559ae841b",
+    "hf_int4_g16_conversion_report.json": "89266494630e41a8c50798a35e0149f132bc2841719c45a7c67b9840fb18d856",
+    "server_startup.json": "b1730cdafc7b1dae1642be70f1468c2d760313e06c66e1e10bd9d2ae8974d049",
+    "tool_parser_smoke.json": "d3a6308bb573b107dba73ff8cc693d926f46cf8c33e349c754506102800e9eca",
+    "stage_layer_cleanup.json": "432229847c9c333af15b520d619067b6b6f18ba5457134b03be5bfa7dda70443",
+    "verify_public_hf_checkpoint.log": "ca754ce5bb0fad6fdf100249b9c5871765a8524c4bdd09579c9aeab16c23923c"
+  },
+  "sanitization": "Hostnames, private absolute paths, PCI addresses, device-node names, hardware-monitor node names, render-group numeric IDs, and private IP addresses are redacted. Measurements are unchanged."
+}

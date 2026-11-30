@@ -13,6 +13,13 @@ tokens, and the two-card rows when one card's capacity or latency binds.
 | [llama.cpp, two cards, `-sm layer`](NANBEIGE43-33B-B70.md#10-two-b70-cards--three-topologies-pick-by-what-binds) | same Q4_K_M GGUF | **measured, provisional**: capacity route, 262,144-token context served a 131,029-token prompt at 3.87 tok/s decode; decode is 3–4 % below one card |
 | [vLLM TP2 + ngram speculation](NANBEIGE43-33B-B70.md#18-speed-levers-what-works-what-does-not-exist) | same W4A16 pack, `--speculative-config` ngram | **measured, provisional**: 30.31 tok/s at a 98K prompt (+27 % over TP2), 53.84 on copy-heavy output (+41 %), battery unchanged |
 
+## HF-INT4-G16 v2 evidence generation
+
+The 2026-11-30 guarded HF-INT4-G16 v2 export has a [sanitized receipt bundle](../../results/nanbeige43-33b/hf-int4-g16-v2-20261130/SUMMARY.md)
+and catalog record `nanbeige43-33b-vllm-hf-int4-g16-v2-think-32k-20261130`. Treat it as a
+separate generation under evaluation, not as a drop-in replacement for the compressed-tensors
+W4A16 rows above.
+
 ## Quality
 
 Deterministic suite v2 (40 items: math, executed coding, JSON, instruction following,
