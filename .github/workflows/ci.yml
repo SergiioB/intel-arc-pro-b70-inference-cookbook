@@ -82,6 +82,13 @@ jobs:
               core.info("Not a pull request; skipping summary.");
               return;
             }
+            // A pull_request run from a fork gets a read-only GITHUB_TOKEN, so the
+            // comment cannot be posted. Each job's result stays in the checks tab.
+            const pr = context.payload.pull_request;
+            if (pr && pr.head && pr.head.repo && pr.head.repo.fork) {
+              core.info("Pull request from a fork: GITHUB_TOKEN is read-only, skipping the summary comment.");
+              return;
+            }
             const { data: run } = await github.rest.actions.listJobsForWorkflowRun({
               owner: context.repo.owner,
               repo: context.repo.repo,
