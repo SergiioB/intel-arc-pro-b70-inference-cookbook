@@ -3,6 +3,17 @@ name: release-please
 on:
   push:
     branches: [master]
+  # Start the bot by hand, for example after correcting the manifest.
+  workflow_dispatch:
+
+# A run reads the manifest and the changelog when it starts and rewrites both when it
+# finishes. Two pushes to master close together start two runs, and the older one can
+# finish last with files it read before the newer push. On 2026-11-30 such a run turned
+# the release PR into a revert of the newer push. One run at a time; the queued run is
+# replaced, never the running one cancelled, so a run that is tagging a release finishes.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
 
 permissions:
   contents: write
