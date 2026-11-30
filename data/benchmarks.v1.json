@@ -1230,7 +1230,7 @@
       },
       "engine": {
         "name": "llama.cpp SYCL",
-        "version": "qwen4exp-capable icx/icpx 2026.1.1 build (sha256 7c2d6adc…)"
+        "version": "qwen4exp-capable icx/icpx 2026.1.1 build (sha256 7c2d6adc\u2026)"
       },
       "model": {
         "id": "Signal-3.8-Flash-Next",
@@ -4892,7 +4892,7 @@
       "id": "inkling2-mini-vllm-xpu-fp8kv-ppl-512k-20261122",
       "kind": "capability",
       "title": "Inkling 2 Mini FP8 E4M3 KV 4K-496K perplexity stability (+0.07% @ 245K, 3.58 @ 496K) & 496K dual-needle recall (one B70, 230 W)",
-      "summary": "Matched BF16 vs FP8 E4M3 KV held-out natural technical prose perplexity (256-token window, no-spec, mbt=1024, u=0.95) shows -0.48% to +0.41% delta across 4K-245K (+0.07% at 245,760 tokens: 3.4536 vs 3.4512, logprob MAE 0.066 nats — noise does not grow with depth). Beyond the 277K BF16 VRAM limit, FP8 KV stays 3.4557 at 384K (+0.06% vs 245K) and 3.5833 at 496K (+3.7% vs 245K, zero collapse), passing 2/2 dual-needle exact recall (15% oldest + 55% mid KV) at both 245,726 tokens (181.8 s) and 495,964 tokens (542.7 s). Chunked-LSE 256 MiB BF16 prefill scratch runs 11x faster than inline FP8 at 128K-512K (1,822 / 1,378 / 1,055 / 905 tok/s at 128K / 245K / 384K / 496K).",
+      "summary": "Matched BF16 vs FP8 E4M3 KV held-out natural technical prose perplexity (256-token window, no-spec, mbt=1024, u=0.95) shows -0.48% to +0.41% delta across 4K-245K (+0.07% at 245,760 tokens: 3.4536 vs 3.4512, logprob MAE 0.066 nats \u2014 noise does not grow with depth). Beyond the 277K BF16 VRAM limit, FP8 KV stays 3.4557 at 384K (+0.06% vs 245K) and 3.5833 at 496K (+3.7% vs 245K, zero collapse), passing 2/2 dual-needle exact recall (15% oldest + 55% mid KV) at both 245,726 tokens (181.8 s) and 495,964 tokens (542.7 s). Chunked-LSE 256 MiB BF16 prefill scratch runs 11x faster than inline FP8 at 128K-512K (1,822 / 1,378 / 1,055 / 905 tok/s at 128K / 245K / 384K / 496K).",
       "evidence_status": "validated",
       "measured_at": "2026-11-22",
       "hardware": {
@@ -5080,7 +5080,7 @@
     {
       "id": "qwen38-27b-vllm-hf-int4-g16-gptq-v2-depth-20261127",
       "kind": "benchmark",
-      "title": "Qwen3.8-27B HF-INT4-G16-GPTQ v2 (vLLM XPU + native OpenCL/DPAS), decode and cold prefill across 109–16K context (one B70, 230 W)",
+      "title": "Qwen3.8-27B HF-INT4-G16-GPTQ v2 (vLLM XPU + native OpenCL/DPAS), decode and cold prefill across 109\u201316K context (one B70, 230 W)",
       "summary": "Full-H closed-loop GPTQ checkpoint in native hf_int4_g16/1 format (496/496 linears, 0 bias_corr, 0 Triton fallbacks). Steady c=1 decode 29.86 tok/s at 109 tok -> 28.00 tok/s at 16K; cold prefill peaks at 2,541.8 tok/s (4K). 329-item graded battery 284/329 (p=0.581 vs v1 287/329; p=1.000 vs GPTQ-G128 283/329), 40-item canary same 33/40 pass set, 24-item Lab 14 works / 2 partial / 8 broken.",
       "evidence_status": "provisional",
       "measured_at": "2026-11-27",
@@ -5545,7 +5545,8 @@
       "evidence": {
         "commit": "0b80e9884bdeb878cca8407bfb64d8a865a3b611",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0b80e9884bdeb878cca8407bfb64d8a865a3b611/results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/README.md"
-      }
+      },
+      "notes": " Paired thinking-off eval_diff_and_tools.py vs serial baseline: 22/26 vs 22/26 (tool 11/12, logprob 4/4, 0 fixed, 0 broken, McNemar p=1.0, top-k KL 4.27e-5)."
     },
     {
       "id": "qwen38-27b-vllm-hf-int4-g16-v2-cint4mtp3-think-32k-20261130",
@@ -5709,13 +5710,21 @@
         "samples": 3
       },
       "spec_parity": {
-        "status": "unmeasured",
-        "note": "no drafted-versus-serial pair was run for any DFlash2 arm"
+        "status": "lossy",
+        "items": 2,
+        "identity": "0/2",
+        "check": "greedy drafted == serial at 0K (first diff char 264) and 8K (first diff char 410)",
+        "evidence": {
+          "commit": "ef69961745dcfec2fc8d28dbc1fb0ba64381abcc",
+          "path": "results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/df2hfg_k3_exactness_sanitized.json",
+          "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/ef69961745dcfec2fc8d28dbc1fb0ba64381abcc/results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/df2hfg_k3_exactness_sanitized.json"
+        }
       },
       "evidence": {
         "commit": "0b80e9884bdeb878cca8407bfb64d8a865a3b611",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0b80e9884bdeb878cca8407bfb64d8a865a3b611/results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/drafter_build_receipts_sanitized.json"
-      }
+      },
+      "notes": " Greedy exactness vs serial: lossy (0/2 exact; first content diff char 264 at 0K, char 410 at 8K)."
     },
     {
       "id": "qwen38-27b-tensorfold-routea-quality-diff-20261130",
