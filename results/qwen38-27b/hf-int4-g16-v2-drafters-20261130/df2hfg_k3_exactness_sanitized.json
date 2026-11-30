@@ -1,0 +1,72 @@
+{
+  "all_exact": false,
+  "candidate_arm": [
+    "wave10-v040-df2hfg-k3-c4"
+  ],
+  "candidate_file": "<local-artifact>",
+  "cells": [
+    {
+      "candidate_completion_tokens": 512,
+      "candidate_content_excerpt": "ead-safe fixed-capacity ring buffer for KV-cache block IDs.\n *\n * RingKV stores integer block identifiers in a circular buffer with a fixed\n * maximum capacity. When the buffer is full, pushing a new element evicts the\n * oldest element (FI",
+      "candidate_content_sha256": "4ec852c066879209f800c944b726b1678a6cd5ef7fff0e70b4b630bf6a293e6e",
+      "candidate_error": null,
+      "candidate_prompt_tokens": 68,
+      "candidate_reasoning_sha256": null,
+      "content_exact": false,
+      "content_first_diff_char": 264,
+      "depth": "0",
+      "kind": "code",
+      "present_in_candidate": true,
+      "prompt_sha256_candidate": "813534c3409d8643bb15ebec629c1daca23528841f9cfa7fec82859b053db826",
+      "prompt_sha256_exact": true,
+      "prompt_sha256_serial": "813534c3409d8643bb15ebec629c1daca23528841f9cfa7fec82859b053db826",
+      "reasoning_exact": true,
+      "rep": 0,
+      "serial_completion_tokens": 512,
+      "serial_content_excerpt": "ead-safe fixed-capacity ring buffer for KV-cache block IDs.\n *\n * RingKV stores unsigned integer block identifiers in a circular buffer of\n * fixed maximum capacity. When the buffer is full, the oldest entry is\n * evicted upon insertion. Al",
+      "serial_content_sha256": "d955760826b20f155ccefb3e53ae1ea5c4e9c0c63418eecee95b0450c8de8298",
+      "serial_error": null,
+      "serial_prompt_tokens": 68,
+      "serial_reasoning_sha256": null
+    },
+    {
+      "candidate_completion_tokens": 512,
+      "candidate_content_excerpt": "pically uint32_t or similar integer types). It supports push, pop, peek,\n * and resize operations while maintaining thread safety via a mutex.\n *\n * The buffer has a fixed maximum capacity. When the buffer is full, pushing\n * a new element ",
+      "candidate_content_sha256": "30e84441aba55f067a615df2a7cfa63768908cf036ac2417ad1eb23beedceb1c",
+      "candidate_error": null,
+      "candidate_prompt_tokens": 7976,
+      "candidate_reasoning_sha256": null,
+      "content_exact": false,
+      "content_first_diff_char": 410,
+      "depth": "8k",
+      "kind": "code",
+      "present_in_candidate": true,
+      "prompt_sha256_candidate": "ee775807c8f26f131e1fd92039eead95a8e242fed617da5f4bb1db6ae6918343",
+      "prompt_sha256_exact": true,
+      "prompt_sha256_serial": "ee775807c8f26f131e1fd92039eead95a8e242fed617da5f4bb1db6ae6918343",
+      "reasoning_exact": true,
+      "rep": 0,
+      "serial_completion_tokens": 512,
+      "serial_content_excerpt": "pically uint32_t or similar integer types). It supports push, pop, peek,\n * and a resize operation that preserves the logical order of elements.\n *\n * Thread Safety:\n * - All public methods are thread-safe.\n * - Multiple producers and consu",
+      "serial_content_sha256": "44af64d7537812159f59b57d603e71443cacf9807d9ccfbb7009d1b7da61f911",
+      "serial_error": null,
+      "serial_prompt_tokens": 7976,
+      "serial_reasoning_sha256": null
+    }
+  ],
+  "extra_candidate_cells": [],
+  "note": "Exactness comparison only; any tok/s values in sidecar JSONL are diagnostic, not a public speed figure.",
+  "sampling": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 4242,
+    "temperature": 0,
+    "top_p": 1
+  },
+  "schema": "wave10-greedy-exactness/1",
+  "serial_arm": [
+    "wave10-v040-serial"
+  ],
+  "serial_file": "<local-artifact>"
+}
