@@ -50,6 +50,18 @@ describe("hang evidence", () => {
   });
 });
 
+describe("isForkPullRequest", () => {
+  it("is true when the head repository is a fork", () => {
+    assert.equal(lib.isForkPullRequest({ head: { repo: { fork: true } } }), true);
+  });
+  it("is false for a branch of this repository", () => {
+    assert.equal(lib.isForkPullRequest({ head: { repo: { fork: false } } }), false);
+  });
+  it("is false without a pull request", () => {
+    assert.equal(lib.isForkPullRequest(undefined), false);
+  });
+});
+
 describe("classifyIssue", () => {
   it("marks ready only with digest + launch", () => {
     const r = lib.classifyIssue(

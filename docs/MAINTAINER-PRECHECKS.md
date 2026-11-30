@@ -26,6 +26,8 @@ The PR template asks for: family, image digest, the command you ran and its last
 
 On open, a bot comments once: which `patches/*.py` files changed, whether a verify script is in the diff, whether the body has a digest and a run.
 
+A PR from a fork gets no bot comments, neither that one nor the CI summary: GitHub gives those runs a read-only token. The checks still run; read their result in the checks tab.
+
 For text patches, GPU-free apply on the image you named is enough:
 
 ```

@@ -191,6 +191,13 @@ function classifyPull({ body, patchFiles, hasVerifier }, policy) {
   };
 }
 
+// A pull_request run from a fork gets a read-only GITHUB_TOKEN. Posting a
+// comment there fails with 403 and turns the whole check red (#115).
+function isForkPullRequest(pullRequest) {
+  const repo = pullRequest && pullRequest.head && pullRequest.head.repo;
+  return Boolean(repo && repo.fork);
+}
+
 module.exports = {
   DEFAULT_POLICY,
   loadPolicy,
@@ -207,5 +214,6 @@ module.exports = {
   userCorpus,
   classifyIssue,
   classifyPull,
+  isForkPullRequest,
   policyPath: path.join(__dirname, "..", "triage-policy.json"),
 };

@@ -13,6 +13,10 @@ module.exports = async function prPrecheck({ github, context, core }) {
     core.info(`skip comment on ${context.payload.action}`);
     return;
   }
+  if (lib.isForkPullRequest(context.payload.pull_request)) {
+    core.info("skip comment: pull request from a fork (read-only token)");
+    return;
+  }
 
   const files = await github.paginate(github.rest.pulls.listFiles, {
     owner, repo, pull_number: num, per_page: 100,
