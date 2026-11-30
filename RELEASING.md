@@ -50,6 +50,29 @@ Release PRs are merged as merge commits, matching the v1.3.0 - v1.4.1 history.
 Hands-off option: enable **Settings -> General -> Allow auto-merge**. The workflow then arms
 auto-merge for the release PR, and the merge happens as soon as the checks pass.
 
+## Cutting a release by hand
+
+The bot reads `.release-please-manifest.json` from the tip of `master` and takes as the last
+release the GitHub release whose tag has exactly that version. It gathers the commits after that
+release's tag and bumps from it. A tag and a release created by hand are invisible to it until
+the manifest names that version: v1.18.0 to v1.24.1 were tagged by hand from 2026-11-23 to
+2026-11-26 while the manifest stayed at `1.17.0`, so the release PR kept proposing
+`release 1.18.0`, a version already published.
+
+To publish without merging the release PR:
+
+1. Tag the merge commit on `master` and publish the release.
+2. Set the manifest to that version on `master` in the same change.
+3. Copy the notes into `CHANGELOG.md` yourself. Only the bot writes the generated section.
+4. Expect the open release PR to retitle to the next version on the next push to `master`.
+
+The newest published tag and the manifest must always name the same version:
+
+```bash
+gh release list --repo "$REPO" --limit 1
+python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])'
+```
+
 ## After the merge
 
 ```bash
