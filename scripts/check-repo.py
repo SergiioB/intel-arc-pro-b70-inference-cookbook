@@ -23,6 +23,7 @@ CHECKS = [
     ("stdlib-only", [sys.executable, "scripts/check-stdlib-only.py"]),
     ("file-sizes", [sys.executable, "scripts/check-file-sizes.py"]),
     ("ledgers", [sys.executable, "scripts/check-ledgers.py"]),
+    ("release-gates", [sys.executable, "scripts/check-release-gates.py"]),
     ("generated-catalog", [sys.executable, "scripts/render-benchmark-catalog.py", "--check"]),
     ("python-syntax", [sys.executable, "-m", "compileall", "-q", "scripts", "tests"]),
     ("unit-tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]),

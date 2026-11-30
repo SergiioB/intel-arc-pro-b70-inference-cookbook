@@ -9,6 +9,8 @@ Write down:
 - family slug and route;
 - user-visible capability being added or changed;
 - compatibility boundary: image, engine, model artifact, topology, patches;
+- delivery form: out-of-tree plugin or rebased patch set, and the upstream commit it targets;
+- claim kind: portable quantization math, SKU-specific kernel speed, or both;
 - evidence tier and claims explicitly out of scope;
 - which existing route this supersedes, if any.
 
@@ -71,6 +73,8 @@ Use `python3 scripts/check-repo.py --format json` for machine-readable handoff.
 
 For executable recipes, also run the narrowest applicable text-patch verifier or live smoke test and state whether it used a GPU. A GPU-free apply test proves source compatibility only; it does not prove runtime correctness or performance.
 
+A new quantization format, kernel optimization, or serving recipe also passes the [release gates](BENCHMARK-FORMAT.md#release-gates) R1-R8. Record each gate's result in the route's results `README.md`.
+
 ## 7. Publish a bounded claim
 
 The final change note states:
@@ -79,6 +83,7 @@ The final change note states:
 2. exact route and generation;
 3. validation commands and real results;
 4. evidence tier;
-5. what remains untested.
+5. what remains untested;
+6. release-gate results R1-R8 with the reproduction pins: image digest, model and plugin revisions, converter and calibration hashes.
 
 The contribution is incomplete if a future agent must infer patch order, choose between duplicated numbers, depend on a private path, or read an entire campaign narrative to find the current route.

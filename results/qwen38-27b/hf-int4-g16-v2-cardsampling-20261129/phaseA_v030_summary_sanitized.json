@@ -1,0 +1,296 @@
+{
+  "schema_version": "wave2-phasea-summary/1",
+  "measured_at": "2026-11-29",
+  "model": {
+    "id": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ",
+    "revision": "e7565b005d3e994f5068192848e1d5939428e6ca"
+  },
+  "engine": {
+    "image": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7",
+    "torch": "2.14.0+xpu"
+  },
+  "plugin": {
+    "repo": "https://github.com/SergiioB/vllm-hf-int4-g16-xpu",
+    "candidate_commit": "8b6c4b78183af6f2041c046245554d861e82c4b8",
+    "base_commit": "d0e9b266130a21baf5d723ba69d72f8347a0be6a",
+    "candidate_label": "v0.3.0 candidate"
+  },
+  "hardware": {
+    "gpu_model": "Intel Arc Pro B70",
+    "gpu_count": 1,
+    "power_cap_w": 230
+  },
+  "pytest": {
+    "exit_code": 0,
+    "collected": 787,
+    "passed": 787,
+    "failed": 0,
+    "warnings": 15,
+    "duration_s": 339.83,
+    "result_line": "787 passed, 15 warnings in 339.83s (0:05:39)"
+  },
+  "targeted_v030_tests": {
+    "passed": 39,
+    "deselected": 64,
+    "duration_s": 16.07,
+    "exit_code": 0
+  },
+  "named_mrow_widek_tests": {
+    "passed": 15,
+    "deselected": 88,
+    "duration_s": 1.51
+  },
+  "bit_exactness": {
+    "comparison": "a1_kernel_bit_exactness",
+    "pass": true,
+    "cells_passed": "9/9",
+    "rows": [
+      {
+        "shape": "attn_q",
+        "m": 1,
+        "v020_sha256": "2270e7302e4a6302b513720904e513f964d07204728a2e1a444c330ca7507ba3",
+        "v030_sha256": "2270e7302e4a6302b513720904e513f964d07204728a2e1a444c330ca7507ba3",
+        "bit_exact": true
+      },
+      {
+        "shape": "attn_q",
+        "m": 2,
+        "v020_sha256": "19b12febef55d524ebfc561f3c0aa77f3790d89aa92b13eb6c02501b09ba407c",
+        "v030_sha256": "19b12febef55d524ebfc561f3c0aa77f3790d89aa92b13eb6c02501b09ba407c",
+        "bit_exact": true
+      },
+      {
+        "shape": "attn_q",
+        "m": 4,
+        "v020_sha256": "479d5ae9e3075d4909b371976055342f69f4d8047ef4a4e20a3a04ff29e3588e",
+        "v030_sha256": "479d5ae9e3075d4909b371976055342f69f4d8047ef4a4e20a3a04ff29e3588e",
+        "bit_exact": true
+      },
+      {
+        "shape": "mlp_down",
+        "m": 1,
+        "v020_sha256": "068adbb7bf1b7158337a004dc7dd4ed912a93eb58a6f88a3d77b7b2742da9bd2",
+        "v030_sha256": "068adbb7bf1b7158337a004dc7dd4ed912a93eb58a6f88a3d77b7b2742da9bd2",
+        "bit_exact": true
+      },
+      {
+        "shape": "mlp_down",
+        "m": 2,
+        "v020_sha256": "c84e99839c912aea5700c2bfce84bf9a8fe8637ecac0a16a7aec0aa8c02818d4",
+        "v030_sha256": "c84e99839c912aea5700c2bfce84bf9a8fe8637ecac0a16a7aec0aa8c02818d4",
+        "bit_exact": true
+      },
+      {
+        "shape": "mlp_down",
+        "m": 4,
+        "v020_sha256": "d8f78d8a2ea6b9541e02b4d85759db55123f4554ab0dfc9845ba4de6daa469d8",
+        "v030_sha256": "d8f78d8a2ea6b9541e02b4d85759db55123f4554ab0dfc9845ba4de6daa469d8",
+        "bit_exact": true
+      },
+      {
+        "shape": "mlp_up",
+        "m": 1,
+        "v020_sha256": "6ed1f865befc5877f2b34fe8ea240dd3a8e14e0b7129c5d7de589df38a68d7f6",
+        "v030_sha256": "6ed1f865befc5877f2b34fe8ea240dd3a8e14e0b7129c5d7de589df38a68d7f6",
+        "bit_exact": true
+      },
+      {
+        "shape": "mlp_up",
+        "m": 2,
+        "v020_sha256": "4a60adb64b58537903d37ba43abef0d9106cb465738039273268c030499c30aa",
+        "v030_sha256": "4a60adb64b58537903d37ba43abef0d9106cb465738039273268c030499c30aa",
+        "bit_exact": true
+      },
+      {
+        "shape": "mlp_up",
+        "m": 4,
+        "v020_sha256": "330d2e45b6b4d84d7f2614c1e22cbbaca8182ca31ee1475e5183e7539621bb68",
+        "v030_sha256": "330d2e45b6b4d84d7f2614c1e22cbbaca8182ca31ee1475e5183e7539621bb68",
+        "bit_exact": true
+      }
+    ]
+  },
+  "native_kernel_latency_probe": {
+    "meaning": "same-session kernel microbenchmark; positive time delta means v0.3.0 is slower; not a serving throughput claim",
+    "rows": [
+      {
+        "shape": "attn_q",
+        "m": 1,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 95.38,
+        "v030_steady_us": 95.12,
+        "time_delta_percent": -0.3,
+        "v020_gbps": 351.3,
+        "v030_gbps": 352.3
+      },
+      {
+        "shape": "attn_q",
+        "m": 2,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 96.77,
+        "v030_steady_us": 96.45,
+        "time_delta_percent": -0.3,
+        "v020_gbps": 346.6,
+        "v030_gbps": 347.8
+      },
+      {
+        "shape": "attn_q",
+        "m": 4,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 96.93,
+        "v030_steady_us": 97.14,
+        "time_delta_percent": 0.2,
+        "v020_gbps": 346.8,
+        "v030_gbps": 346.0
+      },
+      {
+        "shape": "attn_q",
+        "m": 8,
+        "v020_mode": "w4a8",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 129.27,
+        "v030_steady_us": 144.46,
+        "time_delta_percent": 11.7,
+        "v020_gbps": 261.1,
+        "v030_gbps": 233.6
+      },
+      {
+        "shape": "mlp_down",
+        "m": 1,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 107.61,
+        "v030_steady_us": 100.57,
+        "time_delta_percent": -6.5,
+        "v020_gbps": 440.6,
+        "v030_gbps": 471.5
+      },
+      {
+        "shape": "mlp_down",
+        "m": 2,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 136.17,
+        "v030_steady_us": 100.22,
+        "time_delta_percent": -26.4,
+        "v020_gbps": 348.5,
+        "v030_gbps": 473.6
+      },
+      {
+        "shape": "mlp_down",
+        "m": 4,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 171.77,
+        "v030_steady_us": 115.54,
+        "time_delta_percent": -32.7,
+        "v020_gbps": 276.8,
+        "v030_gbps": 411.6
+      },
+      {
+        "shape": "mlp_down",
+        "m": 8,
+        "v020_mode": "w4a8",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 164.06,
+        "v030_steady_us": 253.16,
+        "time_delta_percent": 54.3,
+        "v020_gbps": 290.9,
+        "v030_gbps": 188.5
+      },
+      {
+        "shape": "mlp_up",
+        "m": 1,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 97.59,
+        "v030_steady_us": 98.23,
+        "time_delta_percent": 0.7,
+        "v020_gbps": 486.4,
+        "v030_gbps": 483.2
+      },
+      {
+        "shape": "mlp_up",
+        "m": 2,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 115.58,
+        "v030_steady_us": 102.45,
+        "time_delta_percent": -11.4,
+        "v020_gbps": 411.1,
+        "v030_gbps": 463.8
+      },
+      {
+        "shape": "mlp_up",
+        "m": 4,
+        "v020_mode": "w4a16",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 135.12,
+        "v030_steady_us": 118.33,
+        "time_delta_percent": -12.4,
+        "v020_gbps": 352.3,
+        "v030_gbps": 402.3
+      },
+      {
+        "shape": "mlp_up",
+        "m": 8,
+        "v020_mode": "w4a8",
+        "v030_mode": "w4a16",
+        "v020_steady_us": 133.65,
+        "v030_steady_us": 204.67,
+        "time_delta_percent": 53.1,
+        "v020_gbps": 357.5,
+        "v030_gbps": 233.4
+      }
+    ],
+    "m8_w4a16_regression_finding": {
+      "summary": "v0.3.0 M=8 W4A16 rows are materially slower than the recorded v0.2.0 M=8 comparator rows",
+      "rows": [
+        {
+          "shape": "attn_q",
+          "m": 8,
+          "v020_mode": "w4a8",
+          "v030_mode": "w4a16",
+          "v020_steady_us": 129.27,
+          "v030_steady_us": 144.46,
+          "time_delta_percent": 11.7,
+          "v020_gbps": 261.1,
+          "v030_gbps": 233.6
+        },
+        {
+          "shape": "mlp_down",
+          "m": 8,
+          "v020_mode": "w4a8",
+          "v030_mode": "w4a16",
+          "v020_steady_us": 164.06,
+          "v030_steady_us": 253.16,
+          "time_delta_percent": 54.3,
+          "v020_gbps": 290.9,
+          "v030_gbps": 188.5
+        },
+        {
+          "shape": "mlp_up",
+          "m": 8,
+          "v020_mode": "w4a8",
+          "v030_mode": "w4a16",
+          "v020_steady_us": 133.65,
+          "v030_steady_us": 204.67,
+          "time_delta_percent": 53.1,
+          "v020_gbps": 357.5,
+          "v030_gbps": 233.4
+        }
+      ],
+      "mode_caveat": "the v0.2.0 M=8 comparator rows are labeled w4a8 in the raw receipts, while v0.3.0 M=8 rows are labeled w4a16; treat this as a coverage/regression finding, not a same-mode kernel comparison"
+    }
+  },
+  "source_receipts_sha256": {
+    "phaseA_a1_bitexact.json": "aadd534526992bb76e85f417341dd9d48f05a5a9ab628b832374acd6f05913a7",
+    "phaseA_a1_v020_bench.json": "cfc68c30cffe81e65118f7034128613b5e0a16489170fb2a106c751232206722",
+    "phaseA_a1_v030_bench.json": "2beca8e3b534e5e0a65a2df9e6b7d4af1b6c04d051c54c8f06e524e20925eaa5",
+    "phaseA_v030_gpu_pytest.log": "f59b3582babebc6bfba09ee4e12f2452fb50faf8e7e9c1fbe032a54dce86d270"
+  },
+  "sanitization": "hostnames, private absolute paths, PCI addresses, device node names, hardware-monitor node names, render-group numeric IDs, and private IP addresses removed"
+}

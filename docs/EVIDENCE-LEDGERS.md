@@ -36,6 +36,9 @@ artifact on a fixed prompt set, and record how many positions matched **and how 
 - Internal self-consistency (same arm twice) is not a parity check.
 - A canary smoke proves the engine runs; it does not prove the quantisation is sound (see DNR-009).
 - Publish disagreements. `5,959 of 5,965` with six unexplained is a usable record; "outputs matched" is not.
+- Diff per item: same prompts and seeds on both arms, then list fixed IDs, broken IDs, and the verbatim failing
+  outputs. An aggregate score or a KLD alone is not a parity record. The full set for formats, kernels, and serving
+  recipes is the [release gates](BENCHMARK-FORMAT.md#release-gates).
 
 ### 3. Unknown formats fail closed
 

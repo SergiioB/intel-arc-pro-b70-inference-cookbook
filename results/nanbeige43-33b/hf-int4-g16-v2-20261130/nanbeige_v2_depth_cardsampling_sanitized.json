@@ -1,0 +1,586 @@
+{
+  "schema": "nanbeige-v2-depth-cardsampling/1",
+  "utc": "2026-11-30T00:54:43Z",
+  "config": {
+    "depths": [
+      "0",
+      "8k",
+      "32k"
+    ],
+    "kinds": [
+      "code"
+    ],
+    "reps": 3,
+    "max_tokens": 512,
+    "cool_c": 60,
+    "seed_base": 4242,
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "chat_template_kwargs": {
+        "enable_thinking": true,
+        "preserve_thinking": false
+      }
+    },
+    "observer": "streamed OpenAI chat completion; prefill_tok_s = usage.prompt_tokens / TTFT; decode_tok_s = (completion_tokens-1)/(last_stream_token_time-first_stream_token_time)"
+  },
+  "summary_by_depth": {
+    "0": {
+      "reps": 3,
+      "median_ttft_s": 0.101,
+      "median_prefill_tok_s": 908.8,
+      "median_decode_tok_s": 27.63,
+      "median_decode_avg_w": 230.2,
+      "median_decode_j_per_tok": 8.332,
+      "median_act_mhz_mean": 2552.65,
+      "median_temp_end_c": 69,
+      "prompt_tokens": [
+        92
+      ],
+      "completion_tokens": [
+        512
+      ]
+    },
+    "8k": {
+      "reps": 3,
+      "median_ttft_s": 4.351,
+      "median_prefill_tok_s": 1839.19,
+      "median_decode_tok_s": 26.35,
+      "median_decode_avg_w": 229.7,
+      "median_decode_j_per_tok": 8.718,
+      "median_act_mhz_mean": 2531.5,
+      "median_temp_end_c": 70,
+      "prompt_tokens": [
+        8002
+      ],
+      "completion_tokens": [
+        512
+      ]
+    },
+    "32k": {
+      "reps": 3,
+      "median_ttft_s": 27.854,
+      "median_prefill_tok_s": 1169.61,
+      "median_decode_tok_s": 23.19,
+      "median_decode_avg_w": 229.7,
+      "median_decode_j_per_tok": 9.908,
+      "median_act_mhz_mean": 2445.93,
+      "median_temp_end_c": 73,
+      "prompt_tokens": [
+        32578
+      ],
+      "completion_tokens": [
+        512
+      ]
+    }
+  },
+  "cells": [
+    {
+      "wall_s": 18.609,
+      "ttft_s": 0.099,
+      "prefill_tok_s": 928.01,
+      "completion_tokens": 512,
+      "prompt_tokens": 92,
+      "chunks": 510,
+      "decode_tok_s": 27.61,
+      "e2e_tok_s": 27.51,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "546257b9ba760c450d8ecfe2b9cf3ae1e064f395736ce9e01436d7b8fb299e68",
+      "reasoning_chars": 2117,
+      "act_mhz_mean": 2540.13,
+      "act_mhz_max": 2783,
+      "act_mhz_end": 2550,
+      "act_mhz_samples": 186,
+      "act_mhz_decode_mean": 2553.86,
+      "act_mhz_decode_max": 2783,
+      "act_mhz_decode_samples": 185,
+      "energy_j": 4279.8,
+      "avg_w": 230.0,
+      "decode_avg_w": 230.2,
+      "decode_j_per_tok": 8.34,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 92,
+          "total_tokens": 604,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4242,
+      "rep": 0,
+      "depth": "0",
+      "kind": "code",
+      "prompt_sha256": "813534c3409d8643bb15ebec629c1daca23528841f9cfa7fec82859b053db826",
+      "prompt_approx_tokens": 62,
+      "temp_start_c": 69,
+      "temp_end_c": 70,
+      "utc": "2026-11-30T00:46:09Z"
+    },
+    {
+      "wall_s": 23.745,
+      "ttft_s": 4.356,
+      "prefill_tok_s": 1837.02,
+      "completion_tokens": 512,
+      "prompt_tokens": 8002,
+      "chunks": 510,
+      "decode_tok_s": 26.35,
+      "e2e_tok_s": 21.56,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "b31ac59a7c89d9d81e51271ff94609e7beaeb278d89de84ea895d71dfb4ccfed",
+      "reasoning_chars": 2369,
+      "act_mhz_mean": 2531.5,
+      "act_mhz_max": 2717,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 238,
+      "act_mhz_decode_mean": 2584.89,
+      "act_mhz_decode_max": 2600,
+      "act_mhz_decode_samples": 194,
+      "energy_j": 5460.3,
+      "avg_w": 230.0,
+      "decode_avg_w": 229.7,
+      "decode_j_per_tok": 8.716,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 8002,
+          "total_tokens": 8514,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4242,
+      "rep": 0,
+      "depth": "8k",
+      "kind": "code",
+      "prompt_sha256": "30561563882006f90a399d580510a33efe1bc32932ed4afdd68952b4dafb3410",
+      "prompt_approx_tokens": 7973,
+      "temp_start_c": 69,
+      "temp_end_c": 70,
+      "utc": "2026-11-30T00:47:04Z"
+    },
+    {
+      "wall_s": 49.888,
+      "ttft_s": 27.85,
+      "prefill_tok_s": 1169.77,
+      "completion_tokens": 512,
+      "prompt_tokens": 32578,
+      "chunks": 512,
+      "decode_tok_s": 23.19,
+      "e2e_tok_s": 10.26,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "b95b11fbadb849416fe1a1a21f5b576b12bccedecf8f1000ce1f21cfc456933e",
+      "reasoning_chars": 2383,
+      "act_mhz_mean": 2445.81,
+      "act_mhz_max": 2650,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 499,
+      "act_mhz_decode_mean": 2585.13,
+      "act_mhz_decode_max": 2600,
+      "act_mhz_decode_samples": 220,
+      "energy_j": 11468.97,
+      "avg_w": 229.9,
+      "decode_avg_w": 229.7,
+      "decode_j_per_tok": 9.908,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 32578,
+          "total_tokens": 33090,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4242,
+      "rep": 0,
+      "depth": "32k",
+      "kind": "code",
+      "prompt_sha256": "51c059406e1b074d068d39d382c00099c29a28fb4f7672e548c391cb92c8f07a",
+      "prompt_approx_tokens": 32549,
+      "temp_start_c": 68,
+      "temp_end_c": 73,
+      "utc": "2026-11-30T00:48:26Z"
+    },
+    {
+      "wall_s": 18.591,
+      "ttft_s": 0.101,
+      "prefill_tok_s": 908.8,
+      "completion_tokens": 512,
+      "prompt_tokens": 92,
+      "chunks": 510,
+      "decode_tok_s": 27.64,
+      "e2e_tok_s": 27.54,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "f76ba2e73b1986c88583c9d3ebb625481a9e93e90392eafaf73f921bc2b96626",
+      "reasoning_chars": 2006,
+      "act_mhz_mean": 2552.65,
+      "act_mhz_max": 2783,
+      "act_mhz_end": 2567,
+      "act_mhz_samples": 186,
+      "act_mhz_decode_mean": 2565.27,
+      "act_mhz_decode_max": 2683,
+      "act_mhz_decode_samples": 184,
+      "energy_j": 4274.91,
+      "avg_w": 229.9,
+      "decode_avg_w": 230.2,
+      "decode_j_per_tok": 8.33,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 92,
+          "total_tokens": 604,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4243,
+      "rep": 1,
+      "depth": "0",
+      "kind": "code",
+      "prompt_sha256": "813534c3409d8643bb15ebec629c1daca23528841f9cfa7fec82859b053db826",
+      "prompt_approx_tokens": 62,
+      "temp_start_c": 72,
+      "temp_end_c": 68,
+      "utc": "2026-11-30T00:49:17Z"
+    },
+    {
+      "wall_s": 23.747,
+      "ttft_s": 4.351,
+      "prefill_tok_s": 1839.19,
+      "completion_tokens": 512,
+      "prompt_tokens": 8002,
+      "chunks": 511,
+      "decode_tok_s": 26.35,
+      "e2e_tok_s": 21.56,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "8c6a660f4cd7ccae8f0697b6b16ead9f548ed400471b5f6ac29d8ba7388f1c1a",
+      "reasoning_chars": 2192,
+      "act_mhz_mean": 2531.44,
+      "act_mhz_max": 2600,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 238,
+      "act_mhz_decode_mean": 2585.32,
+      "act_mhz_decode_max": 2600,
+      "act_mhz_decode_samples": 194,
+      "energy_j": 5461.06,
+      "avg_w": 230.0,
+      "decode_avg_w": 229.7,
+      "decode_j_per_tok": 8.72,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 8002,
+          "total_tokens": 8514,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4243,
+      "rep": 1,
+      "depth": "8k",
+      "kind": "code",
+      "prompt_sha256": "30561563882006f90a399d580510a33efe1bc32932ed4afdd68952b4dafb3410",
+      "prompt_approx_tokens": 7973,
+      "temp_start_c": 67,
+      "temp_end_c": 70,
+      "utc": "2026-11-30T00:50:13Z"
+    },
+    {
+      "wall_s": 49.885,
+      "ttft_s": 27.854,
+      "prefill_tok_s": 1169.61,
+      "completion_tokens": 512,
+      "prompt_tokens": 32578,
+      "chunks": 512,
+      "decode_tok_s": 23.19,
+      "e2e_tok_s": 10.26,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "4e50185419e1a5af7a6b3e165df1ea1be49839089d4a6af80bed5a221ecfd883",
+      "reasoning_chars": 1992,
+      "act_mhz_mean": 2445.93,
+      "act_mhz_max": 2700,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 499,
+      "act_mhz_decode_mean": 2584.05,
+      "act_mhz_decode_max": 2600,
+      "act_mhz_decode_samples": 220,
+      "energy_j": 11468.19,
+      "avg_w": 229.9,
+      "decode_avg_w": 229.7,
+      "decode_j_per_tok": 9.905,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 32578,
+          "total_tokens": 33090,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4243,
+      "rep": 1,
+      "depth": "32k",
+      "kind": "code",
+      "prompt_sha256": "51c059406e1b074d068d39d382c00099c29a28fb4f7672e548c391cb92c8f07a",
+      "prompt_approx_tokens": 32549,
+      "temp_start_c": 69,
+      "temp_end_c": 73,
+      "utc": "2026-11-30T00:51:35Z"
+    },
+    {
+      "wall_s": 18.595,
+      "ttft_s": 0.102,
+      "prefill_tok_s": 904.77,
+      "completion_tokens": 512,
+      "prompt_tokens": 92,
+      "chunks": 512,
+      "decode_tok_s": 27.63,
+      "e2e_tok_s": 27.54,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "e826e8a29684be7ac8d6346d12dfb8f282f12e41853fcf0d6c8a1774c05fa62c",
+      "reasoning_chars": 2329,
+      "act_mhz_mean": 2554.99,
+      "act_mhz_max": 2783,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 186,
+      "act_mhz_decode_mean": 2567.64,
+      "act_mhz_decode_max": 2683,
+      "act_mhz_decode_samples": 184,
+      "energy_j": 4275.88,
+      "avg_w": 230.0,
+      "decode_avg_w": 230.2,
+      "decode_j_per_tok": 8.332,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 92,
+          "total_tokens": 604,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4244,
+      "rep": 2,
+      "depth": "0",
+      "kind": "code",
+      "prompt_sha256": "813534c3409d8643bb15ebec629c1daca23528841f9cfa7fec82859b053db826",
+      "prompt_approx_tokens": 62,
+      "temp_start_c": 72,
+      "temp_end_c": 69,
+      "utc": "2026-11-30T00:52:25Z"
+    },
+    {
+      "wall_s": 23.744,
+      "ttft_s": 4.35,
+      "prefill_tok_s": 1839.71,
+      "completion_tokens": 512,
+      "prompt_tokens": 8002,
+      "chunks": 512,
+      "decode_tok_s": 26.35,
+      "e2e_tok_s": 21.56,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "ab68fef9e7447c49f17d582528194b5b1499fc4100b4c1ac74bb86ff2ca50f8a",
+      "reasoning_chars": 2122,
+      "act_mhz_mean": 2532.49,
+      "act_mhz_max": 2717,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 238,
+      "act_mhz_decode_mean": 2585.59,
+      "act_mhz_decode_max": 2600,
+      "act_mhz_decode_samples": 194,
+      "energy_j": 5460.2,
+      "avg_w": 230.0,
+      "decode_avg_w": 229.7,
+      "decode_j_per_tok": 8.718,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 8002,
+          "total_tokens": 8514,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4244,
+      "rep": 2,
+      "depth": "8k",
+      "kind": "code",
+      "prompt_sha256": "30561563882006f90a399d580510a33efe1bc32932ed4afdd68952b4dafb3410",
+      "prompt_approx_tokens": 7973,
+      "temp_start_c": 67,
+      "temp_end_c": 70,
+      "utc": "2026-11-30T00:53:21Z"
+    },
+    {
+      "wall_s": 49.893,
+      "ttft_s": 27.855,
+      "prefill_tok_s": 1169.57,
+      "completion_tokens": 512,
+      "prompt_tokens": 32578,
+      "chunks": 510,
+      "decode_tok_s": 23.19,
+      "e2e_tok_s": 10.26,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "reasoning_sha256": "b2c542219ab07016bb933ce7d4b1f936b26ec0dabf183cfd7b0dc381b670039c",
+      "reasoning_chars": 2410,
+      "act_mhz_mean": 2446.51,
+      "act_mhz_max": 2600,
+      "act_mhz_end": 2583,
+      "act_mhz_samples": 499,
+      "act_mhz_decode_mean": 2585.13,
+      "act_mhz_decode_max": 2600,
+      "act_mhz_decode_samples": 220,
+      "energy_j": 11470.0,
+      "avg_w": 229.9,
+      "decode_avg_w": 229.7,
+      "decode_j_per_tok": 9.908,
+      "last_chunk_extra": {
+        "usage": {
+          "prompt_tokens": 32578,
+          "total_tokens": 33090,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "system_fingerprint": "vllm-0.31.0-25ae337f"
+      },
+      "arm": "nanbeige-v2-gptq-card",
+      "sampling": "nanbeige43-33b:think",
+      "sampling_fields": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": false
+        }
+      },
+      "seed": 4244,
+      "rep": 2,
+      "depth": "32k",
+      "kind": "code",
+      "prompt_sha256": "51c059406e1b074d068d39d382c00099c29a28fb4f7672e548c391cb92c8f07a",
+      "prompt_approx_tokens": 32549,
+      "temp_start_c": 69,
+      "temp_end_c": 73,
+      "utc": "2026-11-30T00:54:43Z"
+    }
+  ],
+  "output_count": 9,
+  "output_rows_sha256": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ]
+}
