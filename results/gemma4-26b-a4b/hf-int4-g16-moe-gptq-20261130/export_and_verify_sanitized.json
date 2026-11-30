@@ -1,0 +1,43 @@
+{
+ "schema": "moe-gptq-export/1",
+ "base_model": "google/gemma-4-26B-A4B-it",
+ "base_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+ "base_files_expected": 12,
+ "base_files_verified": 12,
+ "base_files_all_ok": true,
+ "format": "hf_int4_g16/2 (xe2_dpas_native_v1), full_h_uncentered_gptq_v1",
+ "export_summary": {
+  "quantized_linears": 205,
+  "copied_tensors": 748,
+  "skipped_linears": 0,
+  "biascorr_linears": 0,
+  "had64_linears": 30,
+  "expert_namespaces": 30,
+  "quantized_expert_matrices": 11520,
+  "had64_expert_matrices": 3840,
+  "biascorr_expert_matrices": 0,
+  "shards": 5,
+  "tensors_verified": 35923
+ },
+ "public_checkpoint_verification": {
+  "result": "PASS: 35923/35923 tensor payloads and 10/10 non-weight files match bit-for-bit",
+  "tensor_payloads": "35923/35923",
+  "non_weight_files": "10/10"
+ },
+ "native_server_coverage": {
+  "quantized_linear_modules": 205,
+  "bias_corr_modules": 0,
+  "backend": "native",
+  "plugin_triton_fallbacks": 0,
+  "attention_backend_note": "vLLM forces the TRITON_ATTN attention backend because the checkpoint has heterogeneous head dimensions (256 sliding / 512 full). That is an attention-backend selection, not a fallback of the hf_int4_g16 linear kernels, which report backend=native for all 205 modules."
+ },
+ "serve_shape": {
+  "context_limit_tokens": 32768,
+  "gpu_memory_utilization": 0.9,
+  "max_num_seqs": 8,
+  "kv_cache_dtype": "fp8",
+  "prefix_caching": false,
+  "chunked_prefill": true,
+  "tool_call_parser": "gemma4"
+ }
+}

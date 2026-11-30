@@ -1,0 +1,90 @@
+{
+ "schema": "drafter-exactness/1",
+ "created_utc": "2026-11-30T18:23:41Z",
+ "check": "greedy drafted == serial, thinking off, temperature 0, same server flags, same prompt per depth",
+ "serial_arms": [
+  "hfg16-serial-greedy-auto-w8serial-cint4-mtp2-exact"
+ ],
+ "drafted_arms": [
+  "hfg16-custom-greedy-auto-w8cint4-mtp2-exact"
+ ],
+ "cells": [
+  {
+   "depth": "0",
+   "rep": 0,
+   "content_exact": true,
+   "reasoning_exact": true
+  },
+  {
+   "depth": "8k",
+   "rep": 0,
+   "content_exact": true,
+   "reasoning_exact": true
+  },
+  {
+   "depth": "32k",
+   "rep": 0,
+   "content_exact": true,
+   "reasoning_exact": true
+  }
+ ],
+ "cells_compared": 3,
+ "all_exact": true,
+ "depths_compared": [
+  "0",
+  "8k",
+  "32k"
+ ],
+ "depths_not_compared": [
+  "128k"
+ ],
+ "greedy_diagnostic_rates": {
+  "drafted": {
+   "0": {
+    "decode_tok_s": 67.87,
+    "ttft_s": 0.15,
+    "decode_j_per_tok": 3.402,
+    "prompt_tokens": 68,
+    "completion_tokens": 512
+   },
+   "8k": {
+    "decode_tok_s": 63.94,
+    "ttft_s": 3.505,
+    "decode_j_per_tok": 3.59,
+    "prompt_tokens": 7976,
+    "completion_tokens": 512
+   },
+   "32k": {
+    "decode_tok_s": 56.93,
+    "ttft_s": 18.837,
+    "decode_j_per_tok": 4.036,
+    "prompt_tokens": 32552,
+    "completion_tokens": 512
+   }
+  },
+  "serial": {
+   "0": {
+    "decode_tok_s": 31.43,
+    "ttft_s": 0.136,
+    "decode_j_per_tok": 7.325,
+    "prompt_tokens": 68,
+    "completion_tokens": 512
+   },
+   "8k": {
+    "decode_tok_s": 30.16,
+    "ttft_s": 3.422,
+    "decode_j_per_tok": 7.612,
+    "prompt_tokens": 7976,
+    "completion_tokens": 512
+   },
+   "32k": {
+    "decode_tok_s": 28.11,
+    "ttft_s": 18.248,
+    "decode_j_per_tok": 8.17,
+    "prompt_tokens": 32552,
+    "completion_tokens": 512
+   }
+  }
+ },
+ "note": "The greedy rates are exactness diagnostics only. Public rates use the model card's thinking sampling; the greedy pair exists to prove the drafted text equals the serial text at the same flags."
+}

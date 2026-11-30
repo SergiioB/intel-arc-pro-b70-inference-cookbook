@@ -1,0 +1,74 @@
+[INFO] V2 family GPTQ starting on xpu:0 (Intel(R) Arc(TM) Pro B70 Graphics)
+[transformers] Last layer must use `full_attention`, but got `sliding_attention`. Forcing last layer to `full_attention`.
+/p/hf_int4_g16_xpu/gptq_family.py:788: FutureWarning: `device` is deprecated and will be removed in version 5.18 for `Gemma4TextRotaryEmbedding.__init__`.
+  rotary_emb = type(shell.rotary_emb)(config=full_cfg, device=DEV)
+[transformers] You tried to access the `ExpertsInterface` with a `config._experts_implementation` set to `None`. This is expected if you use an Expert Module as a standalone Module. If this is not the case, something went wrong with the dispatch of `config._experts_implementation`
+[L0] experts experts: E=128 routed tokens min/max 0/83425, cold(<2816)=23
+[L01/30]  271.8s (sliding_attention) down_wSQNR=21.61 guard_nondefault=0 cold_experts=23 RSS=17.77GiB elapsed=  285.8s
+[L1] experts experts: E=128 routed tokens min/max 0/52683, cold(<2816)=8
+[L02/30]  297.9s (sliding_attention) down_wSQNR=21.45 guard_nondefault=0 cold_experts=8 RSS=19.33GiB elapsed=  583.8s
+[L2] experts experts: E=128 routed tokens min/max 0/108164, cold(<2816)=6
+[L03/30]  296.7s (sliding_attention) down_wSQNR=21.33 guard_nondefault=0 cold_experts=6 RSS=20.83GiB elapsed=  880.6s
+[L3] experts experts: E=128 routed tokens min/max 0/112388, cold(<2816)=21
+[L04/30]  264.6s (sliding_attention) down_wSQNR=21.63 guard_nondefault=0 cold_experts=21 RSS=22.43GiB elapsed= 1145.3s
+[L4] experts experts: E=128 routed tokens min/max 0/166914, cold(<2816)=36
+[L05/30]  240.5s (sliding_attention) down_wSQNR=21.57 guard_nondefault=0 cold_experts=36 RSS=23.56GiB elapsed= 1386.8s
+[L5] experts experts: E=128 routed tokens min/max 0/83458, cold(<2816)=18
+[L06/30]  282.6s (full_attention  ) down_wSQNR=21.72 guard_nondefault=0 cold_experts=18 RSS=27.26GiB elapsed= 1669.5s
+[L6] experts experts: E=128 routed tokens min/max 704/84922, cold(<2816)=20
+[L07/30]  278.7s (sliding_attention) down_wSQNR=21.84 guard_nondefault=0 cold_experts=20 RSS=27.26GiB elapsed= 1948.4s
+[L7] experts experts: E=128 routed tokens min/max 209/83629, cold(<2816)=12
+[L08/30]  288.5s (sliding_attention) down_wSQNR=21.71 guard_nondefault=0 cold_experts=12 RSS=27.26GiB elapsed= 2237.1s
+[L8] experts experts: E=128 routed tokens min/max 913/68594, cold(<2816)=8
+[L09/30]  295.2s (sliding_attention) down_wSQNR=21.79 guard_nondefault=0 cold_experts=8 RSS=28.18GiB elapsed= 2533.8s
+[L9] experts experts: E=128 routed tokens min/max 188/109547, cold(<2816)=15
+[L10/30]  281.0s (sliding_attention) down_wSQNR=21.75 guard_nondefault=0 cold_experts=15 RSS=28.72GiB elapsed= 2815.0s
+[L10] experts experts: E=128 routed tokens min/max 403/181160, cold(<2816)=31
+[L11/30]  259.0s (sliding_attention) down_wSQNR=21.75 guard_nondefault=0 cold_experts=31 RSS=31.29GiB elapsed= 3074.1s
+[L11] experts experts: E=128 routed tokens min/max 419/169641, cold(<2816)=29
+[L12/30]  266.0s (full_attention  ) down_wSQNR=21.92 guard_nondefault=0 cold_experts=29 RSS=34.17GiB elapsed= 3340.3s
+[L12] experts experts: E=128 routed tokens min/max 66/169437, cold(<2816)=37
+[L13/30]  250.6s (sliding_attention) down_wSQNR=21.83 guard_nondefault=0 cold_experts=37 RSS=34.17GiB elapsed= 3592.9s
+[L13] experts experts: E=128 routed tokens min/max 211/251542, cold(<2816)=41
+[L14/30]  304.4s (sliding_attention) down_wSQNR=21.81 guard_nondefault=0 cold_experts=41 RSS=34.17GiB elapsed= 3897.5s
+[L14] experts experts: E=128 routed tokens min/max 2/199434, cold(<2816)=45
+[L15/30]  261.9s (sliding_attention) down_wSQNR=21.72 guard_nondefault=0 cold_experts=45 RSS=34.17GiB elapsed= 4159.5s
+[L15] experts experts: E=128 routed tokens min/max 21/182660, cold(<2816)=34
+[L16/30]  253.5s (sliding_attention) down_wSQNR=21.79 guard_nondefault=0 cold_experts=34 RSS=34.17GiB elapsed= 4414.7s
+[L16] experts experts: E=128 routed tokens min/max 1/180801, cold(<2816)=50
+[L17/30]  225.7s (sliding_attention) down_wSQNR=21.91 guard_nondefault=0 cold_experts=50 RSS=34.17GiB elapsed= 4643.6s
+[L17] experts experts: E=128 routed tokens min/max 16/205906, cold(<2816)=39
+[L18/30]  252.9s (full_attention  ) down_wSQNR=21.64 guard_nondefault=0 cold_experts=39 RSS=34.17GiB elapsed= 4896.7s
+[L18] experts experts: E=128 routed tokens min/max 7/196308, cold(<2816)=48
+[L19/30]  222.1s (sliding_attention) down_wSQNR=21.83 guard_nondefault=0 cold_experts=48 RSS=34.17GiB elapsed= 5118.9s
+[L19] experts experts: E=128 routed tokens min/max 2/153711, cold(<2816)=46
+[L20/30]  224.2s (sliding_attention) down_wSQNR=21.81 guard_nondefault=0 cold_experts=46 RSS=34.17GiB elapsed= 5343.2s
+[L20] experts experts: E=128 routed tokens min/max 8/208416, cold(<2816)=40
+[L21/30]  238.6s (sliding_attention) down_wSQNR=21.88 guard_nondefault=0 cold_experts=40 RSS=34.17GiB elapsed= 5583.3s
+[L21] experts experts: E=128 routed tokens min/max 9/155625, cold(<2816)=40
+[L22/30]  238.2s (sliding_attention) down_wSQNR=21.82 guard_nondefault=0 cold_experts=40 RSS=34.17GiB elapsed= 5821.7s
+[L22] experts experts: E=128 routed tokens min/max 9/206761, cold(<2816)=47
+[L23/30]  223.2s (sliding_attention) down_wSQNR=21.78 guard_nondefault=0 cold_experts=47 RSS=34.17GiB elapsed= 6045.1s
+[L23] experts experts: E=128 routed tokens min/max 17/94985, cold(<2816)=29
+[L24/30]  272.7s (full_attention  ) down_wSQNR=21.71 guard_nondefault=0 cold_experts=29 RSS=34.17GiB elapsed= 6317.9s
+[L24] experts experts: E=128 routed tokens min/max 35/220775, cold(<2816)=28
+[L25/30]  261.1s (sliding_attention) down_wSQNR=21.78 guard_nondefault=0 cold_experts=28 RSS=34.17GiB elapsed= 6580.6s
+[L25] experts experts: E=128 routed tokens min/max 75/139269, cold(<2816)=36
+[L26/30]  243.9s (sliding_attention) down_wSQNR=21.75 guard_nondefault=0 cold_experts=36 RSS=34.17GiB elapsed= 6824.6s
+[L26] experts experts: E=128 routed tokens min/max 18/223579, cold(<2816)=42
+[L27/30]  239.7s (sliding_attention) down_wSQNR=21.82 guard_nondefault=0 cold_experts=42 RSS=34.17GiB elapsed= 7064.5s
+[L27] experts experts: E=128 routed tokens min/max 3/253706, cold(<2816)=45
+[L28/30]  233.6s (sliding_attention) down_wSQNR=21.75 guard_nondefault=0 cold_experts=45 RSS=34.17GiB elapsed= 7298.3s
+[L28] experts experts: E=128 routed tokens min/max 19/214113, cold(<2816)=33
+[L29/30]  251.3s (sliding_attention) down_wSQNR=21.81 guard_nondefault=0 cold_experts=33 RSS=34.17GiB elapsed= 7551.7s
+[L29] experts experts: E=128 routed tokens min/max 17/217081, cold(<2816)=36
+[L30/30]  258.0s (full_attention  ) down_wSQNR=21.78 guard_nondefault=0 cold_experts=36 RSS=34.17GiB elapsed= 7809.9s
+
+=== FINAL true-causal KL evaluation: wt2 4x511 tokens, code 4x511 tokens, ood_chat 8x511 tokens ===
+
+=== V2 FAMILY CAUSAL SCOREBOARD ===
+  BF16_reference   | WT2 KL=0.000000 PPL=723.076 T1=100.00% | CODE KL=0.000000 PPL= 48.952 T1=100.00% | OOD_CHAT KL=0.000000 PPL=7257.847 T1=100.00%
+  RTN_W4A16        | WT2 KL=1.349239 PPL=581.614 T1=61.74% | CODE KL=0.671779 PPL= 58.674 T1=72.46% | OOD_CHAT KL=2.625150 PPL=7326.596 T1=54.48%
+  V2_GPTQ_W4A16    | WT2 KL=0.889749 PPL=901.919 T1=68.35% | CODE KL=0.414682 PPL= 49.474 T1=79.89% | OOD_CHAT KL=1.130409 PPL=7528.648 T1=67.56%
+  V2_GPTQ_W4A8     | WT2 KL=0.911792 PPL=891.096 T1=67.86% | CODE KL=0.484617 PPL= 53.949 T1=78.23% | OOD_CHAT KL=1.220518 PPL=9285.880 T1=66.61%
+[DONE] finished in 7819.6s -> /stage/v2_gptq_kl.json

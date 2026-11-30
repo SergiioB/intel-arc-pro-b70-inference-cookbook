@@ -1,0 +1,291 @@
+{
+ "schema": "eval-diff-and-tools/2:diff",
+ "created_utc": "2026-11-30T08:44:57Z",
+ "baseline": "stock TensorFold build",
+ "candidate": "TensorFold Route A",
+ "paired_items": 26,
+ "baseline_passed": 18,
+ "candidate_passed": 19,
+ "excluding_logprob_category": {
+  "baseline_passed": 18,
+  "candidate_passed": 19,
+  "paired_items": 22
+ },
+ "categories": {
+  "code": {
+   "baseline_passed": 2,
+   "candidate_passed": 2,
+   "total": 2
+  },
+  "exact": {
+   "baseline_passed": 3,
+   "candidate_passed": 3,
+   "total": 5
+  },
+  "logprob": {
+   "baseline_passed": 0,
+   "candidate_passed": 0,
+   "total": 4
+  },
+  "multiturn": {
+   "baseline_passed": 2,
+   "candidate_passed": 3,
+   "total": 3
+  },
+  "tool": {
+   "baseline_passed": 11,
+   "candidate_passed": 11,
+   "total": 12
+  }
+ },
+ "fixed_ids": [
+  "multiturn.state.counter"
+ ],
+ "broken_ids": [],
+ "mcnemar": {
+  "broken_baseline_pass_candidate_fail": 0,
+  "by_category": {
+   "code": {
+    "broken": 0,
+    "exact_p": 1.0,
+    "fixed": 0
+   },
+   "exact": {
+    "broken": 0,
+    "exact_p": 1.0,
+    "fixed": 0
+   },
+   "logprob": {
+    "broken": 0,
+    "exact_p": 1.0,
+    "fixed": 0
+   },
+   "multiturn": {
+    "broken": 0,
+    "exact_p": 1.0,
+    "fixed": 1
+   },
+   "tool": {
+    "broken": 0,
+    "exact_p": 1.0,
+    "fixed": 0
+   }
+  },
+  "exact_two_sided_p": 1.0,
+  "fixed_baseline_fail_candidate_pass": 1
+ },
+ "logit_drift": {
+  "infinite_kl_positions": 0,
+  "invalid_logprob_rows": [],
+  "max_topk_kl": null,
+  "mean_topk_kl": null,
+  "method_note": "Top-k KL is exact after renormalizing over the intersection of captured tokens. No epsilon floor or synthetic mass is invented for absent tokens. Uncaptured tail mass, one-sided captured mass, and visible total variation are disclosed separately. Per-probe comparison includes the first sampled-token divergence position and stops before later positions whose prefixes differ.",
+  "missing_probe_ids": [
+   "logprob.probe.arith",
+   "logprob.probe.country",
+   "logprob.probe.json",
+   "logprob.probe.yesno"
+  ],
+  "positions_compared": 0,
+  "probes": [],
+  "top1_agreement": null,
+  "top1_agreement_positions": 0,
+  "undefined_kl_positions": 0
+ },
+ "verdict": {
+  "broken_regression": false,
+  "infinite_kl_positions": false,
+  "invalid_logprob_rows": false,
+  "kl_gate": "enabled",
+  "mean_kl_threshold": 0.05,
+  "mean_kl_threshold_exceeded": false,
+  "missing_logprob_probes": true,
+  "pass": false,
+  "undefined_kl_positions": false
+ },
+ "items": [
+  {
+   "id": "exact.arith.product128",
+   "category": "exact",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "exact.arith.sumsq384",
+   "category": "exact",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": false
+  },
+  {
+   "id": "exact.string.transform",
+   "category": "exact",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": false
+  },
+  {
+   "id": "exact.json.extraction",
+   "category": "exact",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "exact.algorithm.primecount",
+   "category": "exact",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "code.python.sort_dedupe",
+   "category": "code",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "code.python.moving_average",
+   "category": "code",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.weather.hourly_nested",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.flights.numeric_exact",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.calendar.array_exact",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.loan.preserve_numbers",
+   "category": "tool",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": false
+  },
+  {
+   "id": "tool.inventory.boolean_exact",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.email.arrays_and_body",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.ticket.nested_metadata",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.currency.string_number_date",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.reminder.nested_recurrence",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.stock.selection_and_bool",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.smarthome.nested_parameters",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "tool.refusal.no_applicable_tool",
+   "category": "tool",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "multiturn.state.codeword",
+   "category": "multiturn",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "multiturn.state.json_update",
+   "category": "multiturn",
+   "baseline_pass": true,
+   "candidate_pass": true,
+   "output_equal": true
+  },
+  {
+   "id": "multiturn.state.counter",
+   "category": "multiturn",
+   "baseline_pass": false,
+   "candidate_pass": true,
+   "output_equal": false
+  },
+  {
+   "id": "logprob.probe.arith",
+   "category": "logprob",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": true
+  },
+  {
+   "id": "logprob.probe.yesno",
+   "category": "logprob",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": true
+  },
+  {
+   "id": "logprob.probe.country",
+   "category": "logprob",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": true
+  },
+  {
+   "id": "logprob.probe.json",
+   "category": "logprob",
+   "baseline_pass": false,
+   "candidate_pass": false,
+   "output_equal": true
+  }
+ ],
+ "disclosure": "Neither arm returned logprobs, so all four logprob probes are missing in both arms, zero logit positions were compared, and the harness verdict is pass=false on missing_logprob_probes. Task-level outcome moved 18/26 -> 19/26 with zero broken items in the same session on the same prompts and seed."
+}
