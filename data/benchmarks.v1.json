@@ -5330,6 +5330,120 @@
         "commit": "7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7d9a024cf1c241a7eb8e8b90cd8ad347cd3198f3/results/qwen38-27b/hf-int4-g16-v2-cardsampling-20261129/README.md"
       }
+    },
+    {
+      "id": "nanbeige43-33b-vllm-hf-int4-g16-v2-think-32k-20261130",
+      "kind": "benchmark",
+      "title": "Nanbeige4.3-33B HF-INT4-G16 v2 serial 32K depth ladder",
+      "summary": "Guarded HF-INT4-G16 v2 export on one Arc Pro B70 at 230 W: model-card thinking depth ladder 27.63/26.35/23.19 tok/s at 0/8K/32K, n=3 medians, 512 output tokens, fp8 KV, prefix cache disabled. All 9/9 rows ended inside reasoning with empty final content, so these are reasoning-token decode rates. KL gate passed on 364/364 modules; deterministic eval 20/26 is not a clean quality pass. Local export of the pinned source revision; one host, one operator, not independently reproduced.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-11-30",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@f55e5472436e37b31b75999d81ead02e6737783c"
+      },
+      "model": {
+        "id": "Nanbeige/Nanbeige4.3-33B",
+        "revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+        "artifact": "Nanbeige4.3-33B-HF-INT4-G16-GPTQ local export",
+        "quantization": "HF-INT4-G16-GPTQ (full_h_uncentered_gptq_v1, hf_int4_g16/1 xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32578,
+        "output_tokens": 512,
+        "context_limit_tokens": 36864,
+        "kv_cache": "fp8",
+        "cache": "disabled",
+        "reasoning_effort": "thinking (model card)",
+        "note": "fixed depth ladder 0/8K/32K; prompt_tokens is the 32K cell and metric names carry each depth; max_num_seqs 4; gpu_memory_utilization 0.9; prefix cache disabled; single-turn requests"
+      },
+      "sampling": {
+        "mode": "model-card thinking",
+        "use": "public-speed",
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "enable_thinking": true,
+        "preserve_thinking": false,
+        "seed_base": 4242
+      },
+      "metrics": [
+        {
+          "name": "decode_reasoning_tok_s_depth_0",
+          "value": 27.63,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_reasoning_tok_s_depth_8k",
+          "value": 26.35,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_reasoning_tok_s_depth_32k",
+          "value": 23.19,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_0",
+          "value": 0.101,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 4.351,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 27.854,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_derived_prefill_tok_s_depth_0",
+          "value": 908.8,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_derived_prefill_tok_s_depth_8k",
+          "value": 1839.19,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_derived_prefill_tok_s_depth_32k",
+          "value": 1169.61,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_j_per_token_depth_0",
+          "value": 8.332,
+          "unit": "J/token"
+        },
+        {
+          "name": "decode_j_per_token_depth_8k",
+          "value": 8.718,
+          "unit": "J/token"
+        },
+        {
+          "name": "decode_j_per_token_depth_32k",
+          "value": 9.908,
+          "unit": "J/token"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "ae5b27c0fb43a9cfeab1fc918000aafd8986d928",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/ae5b27c0fb43a9cfeab1fc918000aafd8986d928/results/nanbeige43-33b/hf-int4-g16-v2-20261130/README.md"
+      }
     }
   ]
 }
