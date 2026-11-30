@@ -12,6 +12,26 @@
 - Close the own-corpus shortlist as an invalid thermal screen without a speed claim; point readers to the already verified draft-INT4 result instead of scheduling a duplicate A/B.
 - Qwen3.8-27B SC5: publish the KL screen vs BF16 (SC5 KL 0.418×/0.161× of plain 4.00bpw), the SC_5.00bpw_H6_V6 check (text-identical, does not load), and pin `exl3xpu-mixedk:20261014` (same layers as `20261013`; source: [SergiioB/exl3xpu-mixedk](https://github.com/SergiioB/exl3xpu-mixedk); prior `20261012c` behaves the same) with the one-command launcher path.
 
+## [1.25.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.24.1...v1.25.0) (2026-11-30)
+
+
+### Features
+
+* **gates:** machine-check release gates R1-R8 ([11c272d](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/11c272df97ad2443acb183f17aea5733527df24c))
+* **governance,eval:** R1-R8 release gates, public eval-diff tools, Qwen3.8-27B & Nanbeige4.3-33B HF-INT4-G16 v2 receipts ([16bb3dd](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/16bb3ddf51452efcc890895f4d0ec7d3a4a5624e))
+* **tools:** package eval-diff and checkpoint verifier as public tools ([e830d4a](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/e830d4abc7e281a0931b7c4e48b2b46c2c139f39))
+
+
+### Bug Fixes
+
+* **ci:** skip PR bot comments on fork pull requests ([7470e75](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/7470e75cc4c62709174faaa4690d4b163194442a))
+* **ci:** skip PR bot comments on fork pull requests ([918eeb3](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/918eeb393fb78bf39edbe957be390ad1b0aeb5e5))
+* **eval-diff:** harden grading and checkpoint verification ([4bdb1bc](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/4bdb1bca56c4a576e46e5ec9d25408898c8ef401))
+* **release:** resume release-please from the hand-cut v1.24.1 ([b07d14a](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/b07d14a9688e2ae70a9485ffd0c390a3f4b06516))
+* **release:** resume release-please from the hand-cut v1.24.1 ([d206145](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/d20614592d77f0583c3adb5034453ea2de5f141f))
+* **release:** run release-please one run at a time ([9811d41](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/9811d418770ed49860277f1804bc922f08bd1252))
+* **release:** run release-please one run at a time ([0d59158](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/0d59158f249381c11f712d11db5d5d14d0f08163))
+
 ## [1.24.1](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.24.0...v1.24.1) (2026-11-26)
 
 Unified release on `master` merging PR #116 (V11 12-family study, 6 charts, 47 receipts) and PR #117 (`Exp 21` quiet-host Gemma-4, `Exp 22` `8K -> 128K` live turn-latency scaling, and Section 11.10 single-author validation scope = **49 sanitized receipts total**), with the final brighter, faster narrated explainer videos attached below.
