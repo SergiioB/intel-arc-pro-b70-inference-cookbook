@@ -126,6 +126,7 @@ These SHA-256 values identify the unsanitized measurement receipts used to creat
 | `tool_parser_smoke.json` | `d3a6308bb573b107dba73ff8cc693d926f46cf8c33e349c754506102800e9eca` |
 | `stage_layer_cleanup.json` | `432229847c9c333af15b520d619067b6b6f18ba5457134b03be5bfa7dda70443` |
 | `verify_public_hf_checkpoint.log` | `ca754ce5bb0fad6fdf100249b9c5871765a8524c4bdd09579c9aeab16c23923c` |
+
 The layer-19 forensics above draw on one per-tensor diagnostic receipt, `layer19_prior_guarded_saturation.json`, which carries both the prior saturated tensor and this run's `guarded_current` diagnostics (`down_proj_absq_ge7_pct`, q-code histogram, packed/d_row hashes). No separate per-tensor diagnostic file exists in this receipt set.
 
 ## Claim boundary
