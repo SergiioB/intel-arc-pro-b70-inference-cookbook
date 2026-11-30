@@ -12,6 +12,110 @@
 - Close the own-corpus shortlist as an invalid thermal screen without a speed claim; point readers to the already verified draft-INT4 result instead of scheduling a duplicate A/B.
 - Qwen3.8-27B SC5: publish the KL screen vs BF16 (SC5 KL 0.418×/0.161× of plain 4.00bpw), the SC_5.00bpw_H6_V6 check (text-identical, does not load), and pin `exl3xpu-mixedk:20261014` (same layers as `20261013`; source: [SergiioB/exl3xpu-mixedk](https://github.com/SergiioB/exl3xpu-mixedk); prior `20261012c` behaves the same) with the one-command launcher path.
 
+## [1.24.1](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.24.0...v1.24.1) (2026-11-26)
+
+Unified release on `master` merging PR #116 (V11 12-family study, 6 charts, 47 receipts) and PR #117 (`Exp 21` quiet-host Gemma-4, `Exp 22` `8K -> 128K` live turn-latency scaling, and Section 11.10 single-author validation scope = **49 sanitized receipts total**), with the final brighter, faster narrated explainer videos attached below.
+
+##### Added in `v1.24.1` (over `v1.24.0`)
+- **`Exp 21` (Section 11.8):** Quiet-host live multimodal `Gemma-4-26B-A4B-it` (`84.76 / 70.80 / 55.60 tok/s`, `8/8` canaries, vision PASS, live vs offline WT2 PPL `25.983` vs `25.982`) and direct served-kernel 4-check gate on `--cal-chat-template` (WT2 `-20.3%` PASS, OOD chat `-22.9%` PASS, `-b` PASS, Code `-12.5%` CI upper `+0.00073` FAIL -> kept `publishable: false`).
+- **`Exp 22` (Section 11.9):** Quiet-host live `vllm serve` (`v0.31.0`, `FP8` KV, `24` interleaved runs, `6/6` hidden-needle checks at `64K` & `128K`) showing `HF-INT4-G16-BC` wins full cold turns in wall clock and card energy at `32K` (`+2.25 s`, `-7.0%` J), `64K` (`+4.51 s`, `-6.7%` J), and `128K` (`+5.36 s`, `-3.0%` J) up to `~791–1,455` output tokens despite `-10%` decode, while documenting prefill-ratio narrowing at `128K` (`+25% -> +4.2%`) and the warm prefix-cache caveat.
+- **Section 11.10:** Explicit single-author lab validation scope (distinguishing internal AI audits from independent external human peer review).
+
+##### Unified Ecosystem Links
+- Technical report V11 (`master`): https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/master/docs/qwen38-27b/quantization-study-v11-202611/README.md
+- `vllm-hf-int4-g16-xpu v0.2.1`: https://github.com/SergiioB/vllm-hf-int4-g16-xpu/releases/tag/v0.2.1
+- `intel-xpu-inference-optimisation-skill v3.9.0`: https://github.com/SergiioB/intel-xpu-inference-optimisation-skill/releases/tag/v3.9.0
+- Hugging Face sidecars: https://huggingface.co/SergiioB/biascorr-sidecars-v1
+- Hugging Face `Qwen3.8-27B-HF-INT4-G16-BC`: https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-BC
+
+## [1.24.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.23.0...v1.24.0) (2026-11-26)
+
+Publishes the full Opus-5.5-signed-off **Quantization Deep Study V11** (`docs/qwen38-27b/quantization-study-v11-202611/README.md`), 6 verified `1600x900` PNG charts, 47 sanitized receipts (`results/qwen38-27b/quantization-study-v11-202611/`), and both continuous kinetic explainer animations attached below.
+
+##### Headline Results (All Receipt-Backed)
+- **12-family data-free sweep:** `HF-INT4-G16` beats `MLX-4bit` (`12/12`) and `SymINT4-G128 RTN` (`11/11`, plus shipped GPTQ on `Qwen3.8-27B`); `V > K` weight sensitivity holds in `11/12` architectures.
+- **MoE & `vllm-hf-int4-g16-xpu v0.2.0`** (https://github.com/SergiioB/vllm-hf-int4-g16-xpu/releases/tag/v0.2.0): uniform `Had64` (`hf_int4_g16/2`), `2.0–2.54 MiB` `shared-only` MoE sidecars passing 3-check and 4-check OOD chat gates on `Gemma-4-26B-A4B-it` and `Qwen3.6-35B-A3B` (`-36.7% / -22.2% / -29.4%`), quiet-host grouped prefill (`3.41x–3.52x` Gemma / `3.27x–3.46x` Qwen at `M=512`), and live multimodal `Gemma-4-26B` `vllm serve` (`14.68 GiB`, `8/8` canaries, vision PASS, `83.2 tok/s` C=1 decode on a non-quiet host, `25.16` live vs `25.19` offline PPL; note raw-cal sidecar held back).
+- **Ultra-low-bit & 2-bit task rescue (`Exp 18` & `Exp 20`):** On `Qwen3.8-27B` `2.26 bpw` (`had_int2_g16`), a single `14.9 MiB` open-loop `BiasCorr` vector rescued 160-item graded tasks from **`31 -> 93/160` (`72/10`, `p = 1.0e-12`)**, GSM8K **`8 -> 50/60` (`42/0`, `p = 4.5e-13`)**, untruncated GSM8K `6 -> 15/17` (`p = 0.0039`), and WT2 PPL `65.2 -> 20.3`. At 3-bit (`1,024`-token cap), uncorrected already scores `58/60` vs `57/60` (`p = 1.0`), exposing the earlier 384-cap artifact. Simple open-loop `BC_open` beat closed-loop `BC_closed` in `6/6` formats.
+- **KV cache & `Ternary-Bonsai-2-27B` (`Exp 19A/B`):** Plain Hadamard-rotated `K3V4/K3V3` beats TurboQuant 1-bit QJL by **`~3.1x / 2.65x`** lower KL and stacks cleanly on `HF-G16 + BC` (`256K` context projected in `20.0–20.5 GiB` on 1x B70). PrismML's `Ternary-Bonsai-2-27B` (`0.653` all3 KL) beats PTQ 2-bit/ternary, trails PTQ INT3+BC (`0.271`), and rejects every `BiasCorr` variant.
+- **Spanish zero-shot, 4K context, & quiet-host Gate 5 (`Exp 20` & `Gate 5`):** Both `v1` sidecars pass modern Spanish Wikipedia (`-17.1% / -19.0%` KL) and Don Quixote (`-12.7% / -22.6%`), continue helping at `2,048` and `4,096` tokens, and on quiet-host TensorFold patch v5 (`230 W / 2,800 MHz`, `<= 55 C`, `n=3`) add `<= +0.30%` TTFT (`0` to `128K`) with `11/11` `drafted == serial` on both GPU0 and `--tp 2`.
+
+##### Links
+- Technical report V11: https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/master/docs/qwen38-27b/quantization-study-v11-202611/README.md
+- `vllm-hf-int4-g16-xpu v0.2.0`: https://github.com/SergiioB/vllm-hf-int4-g16-xpu/releases/tag/v0.2.0
+- KL-gated sidecars on Hugging Face: https://huggingface.co/SergiioB/biascorr-sidecars-v1
+- `Qwen3.8-27B-HF-INT4-G16-BC`: https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-BC
+
+## [1.23.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.22.0...v1.23.0) (2026-11-25)
+
+Adds the V10 quantization study, developer/agent playbook, KL-gated BiasCorr exporter, both 1600x900 result cards, and 30 sanitized receipts under `docs/qwen38-27b/quantization-study-202611/`.
+
+##### Highlights (Measured on Intel Arc Pro B70, 230 W)
+- **Live-gated 15 MiB BiasCorr sidecars** (https://huggingface.co/SergiioB/biascorr-sidecars-v1): cuts 64-layer causal KL vs BF16 by `-23.9%` prose / `-14.2%` code on shipped `Qwen3.8-27B-MLX-4bit` (`f5fce21b...`) and `-15.3%` / `-13.5%` on `HF-INT4-G16` (`afafdc60...`), with `<= +0.41%` TTFT (0 to 128K, predecessor sidecar) and `drafted == serial` exactness in patched TensorFold (https://github.com/ashhart/TensorFold/pull/5028).
+- **Trellis vs scalar (`TFQ3-4b` vs `HF-INT4-G16`):** Across 400 common decoder matrices, `TFQ3-4b` (`4.001 bpw`) beats scalar G16 (`4.260 bpw`); isolating `TFQ3`'s packed `lm_head` shows `+0.00679` WT2 KL and `-4.45 pp` Top-1 cost; offline `TFQ3` matched-400 + BiasCorr lowers WT2 KL `-26.7%` and Code KL `-19.6%`.
+- **Live `vLLM-XPU` plugin** (https://github.com/SergiioB/vllm-hf-int4-g16-xpu): XPU graphs ON, `1.28x` faster 8K prefill (`2,364` vs `1,849 tok/s`), `1.26x` faster 32K prefill (`2,054` vs `1,634 tok/s`, `-10.7%` J/tok), `-57.3%` W4A16 / `-55.4%` W4A8 code KL, and `287/329` vs `283/329` (`p = 0.48`) against shipped `GPTQ-Int4-sym-G128` (honest trade-off: `C=1` decode is `10%` to `12%` slower).
+- **7-family reproduction (`Exp 13B`, `Exp 15B`):** `HF-INT4-G16` data-free beat `MLX-asym-G64` and `SymINT4-G128` on KL across all 7 tested architectures, while open-loop `BiasCorr` regressed calibrated GPTQ (`+5.7%` WT2) and 4 smaller/Post-Norm families (`SmolLM2-1.7B`, `Llama-3.2-3B`, `Phi-4-mini`, `OLMo-2-7B`), motivating the mandatory 3-check KL gate.
+
+##### Links
+- Technical report: https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/master/docs/qwen38-27b/quantization-study-202611/README.md
+- KL-gated sidecars: https://huggingface.co/SergiioB/biascorr-sidecars-v1
+- `Qwen3.8-27B-HF-INT4-G16-BC`: https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-BC
+- `vllm-hf-int4-g16-xpu` plugin: https://github.com/SergiioB/vllm-hf-int4-g16-xpu
+- Upstream TensorFold PR: https://github.com/ashhart/TensorFold/pull/5028
+
+## [1.22.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.21.0...v1.22.0) (2026-11-24)
+
+#### Highlights
+Adds opt-in **Exact-Tail Single-Slot Ring Prefix Caching (`INK2_RING_PREFIX_CACHE=1`, Apply 6; default `0` = `--no-enable-prefix-caching` exact stock)** for **Inkling 2 Mini** on one 32 GB Intel Arc Pro B70 (`Vision ON + FP8 E4M3 KV + CUTLASS Xe2 + DSpark k=7 + hybrid SDPA + ESIMD decode`, `FULL_DECODE_ONLY`):
+
+- **Root-cause alignment fix (`19% -> ~100%` hit coverage):** Hybrid conv/SWA/full-attn KV groups align prefix hits to `cache_hit_alignment_tokens = LCM(16, 128, 64) = 128`; sizing `slack = max(32, hit_tokens + 8) = 136` covers every prompt length & growing multi-turn boundary.
+- **Measured Warm TTFT across previously-vetoed `mod 128 = 44..68` lengths:**
+  - `18K`: **`5.21–5.35 s -> 0.05 s`** exact resend (`~99x`, bit-identical SHA-256) · **`0.18–0.23 s`** `+new-turn` hit
+  - `75K`: **`25.4 s -> 0.14 s`** exact resend (`~189x`, bit-identical SHA-256) · **`0.33 s`** `+new-turn` hit
+  - `128K`: **`49.5–49.6 s -> 0.21–0.22 s`** exact resend (`~227x`, bit-identical SHA-256) · **`0.47 s`** `+new-turn` hit
+- **5-turn growing coding/retrieval session @ `75K`:** every turn hit `cached=75,008` in **`0.35–0.38 s` TTFT**, and Turn 4 recalled needles from both Turn 0 and Turn 2.
+- **Control proof:** Flag-off stock `--enable-prefix-caching` diverged on exact resends at token 12–72 (`vllm#53912` class, with and without DSpark); `INK2_RING_PREFIX_CACHE=1` eliminates resend corruption by construction and isolates `cache_salt` cleanly (`cached=0`).
+
+- Full PR: https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/pull/112
+- Apply notes & installer: `patches/inkling2-mini-vllm-xpu/APPLY.md` (Apply 6) & `install-ring-prefix-cache.sh`
+
+## [1.21.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.20.0...v1.21.0) (2026-11-23)
+
+#### Highlights
+Adds two independently opt-in (`default 0` = byte-identical stock Triton) Intel Xe2 (`bmg_g31`) accelerators for official native `NVFP4/MXFP8` **Inkling 2 Mini** on one 32 GB Intel Arc Pro B70 (`Vision ON + FP8 E4M3 KV + DSpark k=7`, `ctx=262144`, `FULL_DECODE_ONLY` XPU graph replay):
+
+1. **`INK2_HYBRID_PREFIX_SDPA=1` (Chunked `<= 8K` oneDNN Prefix SDPA + Triton Relative-Bias Tail, persistent 16 MiB scratch):**
+   - Cold prefill: **`2,706 -> 3,048 tok/s` (+12.6% @ 64K)** · **`2,149 -> 2,575 tok/s` (+19.9% @ 128K)** · **`1,586 -> 2,023 tok/s` (+27.6% @ 245K)**
+2. **`INK2_ESIMD_DECODE_ATTN=1` (AOT `bmg_g31` ESIMD XMX `PagedXmx<M>` Decode Attention, `SWA=16`, `FULL=128`, 24/24 parity `rel_l2 <= 2.63e-3`):**
+   - Live decode (`e0.9`): **`54.1 -> 68.0 tok/s` (+12% step/s @ 64K)** · **`59.6 -> 76.1 tok/s` (+19% step/s @ 128K)** · **`37.6 -> 56.6 tok/s` (+33% step/s @ 245K)**
+   - Decode energy: **`-22%` @ 128K** (`3.85 -> 3.01 J/tok`), **`-27%` to `-34%` @ 245K** (`6.12 -> 4.06 J/tok`)
+3. **Closed Arms Documented:** `DNR-046` (BF16 SWA ring `M=8` launch-bound `1.94 vs 1.95 ms`) and `DNR-047` (one-shot `>32K` oneDNN SDPA superlinear regression `0.70x / 0.46x`).
+
+- Full PR: https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/pull/111
+- Recipe & apply instructions: `docs/inkling2-mini/INKLING2-MINI-VLLM-XPU.md`, `patches/inkling2-mini-vllm-xpu/APPLY.md`
+
+## [1.20.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.19.0...v1.20.0) (2026-11-23)
+
+Closes all three open Hy4-Flash confirmations (PR #110, 96 catalog records, 12/12 gates PASS): (1) HY4S_VRAM_STATIC=1 makes serial greedy 100% bit-deterministic and proves --draft dfly2 is 100% lossless (drafted == serial 3/3 exact SHA-256); (2) --max-context 262144 --kv-host-above 262144 (3.78 GB all-VRAM KV) lifts 245K prefill from 98 to 665.3 tok/s with exact 245,752-tok needle PASS on both serial and dfly2; (3) gating Q().wait() on any_p2p verified speed-neutral (retained as ordering cleanup), 6/6 clean sessions, +0 GPU dmesg faults.
+
+## [1.19.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.18.0...v1.19.0) (2026-11-23)
+
+Adds the complete dual-B70 Hy4-Flash family slice (PR #109, 95 catalog records, 88 docs, 12/12 gates PASS): patched Strata v0.2.20 (strata-hy4-b70-opt.patch), 0K-124K all-VRAM speed ladder (702.7-737.8 tok/s cold prefill = 2.99x stock, 17.0-20.2 serial / 38.3-39.7 tok/s opt-in dfly2), localized 1M max loadable context / 128K full-speed all-VRAM context, 5/5 gate + 125,999-tok exact needle PASS, 3-panel 2x PNG dashboard, optimization thought process, closed arms DNR-043..045, and ranked remaining levers.
+
+## [1.18.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.17.0...v1.18.0) (2026-11-23)
+
+#### Highlights (PRs #104, #105, #106, #108)
+
+- **Opt-In AOT `bmg_g31` SYCL `M=1` Decode Attention (`INK2_SYCL_DECODE_ATTN=1`, PR #106):**
+  - Zero-external-dependency SYCL `SingleTokSplitKernel` (`patches/inkling2-mini-vllm-xpu/build-sycl-decode-attn-xe2.sh`) cuts isolated `M=1` `256K` FP8 decode attention **4.76×** (`50.24 ms -> 10.56 ms`, `78%` sustained GDDR6 BW, `rel_l2 = 2.58e-3`).
+  - Live same-binary controlled A/B under `FULL_DECODE_ONLY` XPU graph replay (`512K` FP8 KV, `230 W`): **`+19.8%` @ 64K** (`37.50 -> 44.94`), **`+39.3%` @ 128K** (`28.90 -> 40.25`), **`+71.0%` @ 256K** (`20.07 -> 34.32 tok/s`), `4/4` quality + `128K` exact retrieval PASS. Hybrid dispatch preserves Triton XMX DPAS on `M>=2`.
+- **Clean-Tree CUTLASS Xe2 Build & Opt-In Patch Fix + Independent Parity Proof (PR #108, thanks `@mgaruccio`!):**
+  - Fixes missing include paths (`vllm-xpu-kernels` root, `sycl-tla/tools/util/include`), `-Xspirv-translator -spirv-ext=...` for `icpx 2026.1.1`, `-DTORCH_EXTENSION_NAME`, `ocloc` check, and regenerated patch hunk against `vllm-inkling2-xpu@2e9d28b`.
+  - Records independent 4,174-position teacher-forced CPU FP32 parity check (`0.9935` CUTLASS vs `0.9933` Triton vs `0.9938` CPU BF16 floor) and bit-identical greedy determinism across runs.
+- **Full `2K -> 496K` Dashboard PNG, Section G Bottleneck/Speculative Roadmap & Playbook Mindset (PRs #104, #105):**
+  - Refreshed 3-panel `b70-inkling2-mini-vllm-xpu-context-20261122.png` through `496K` (`+0.07%` PPL @ 245K, `3.58` @ 496K, `2/2` exact dual-needle recall @ `495,964` tok).
+  - Documented exact `M=8` verify millisecond budget, ranked next levers, speculative-decoding improvements, and closed Split-KV / Adaptive-DSpark arms.
+- **Catalog & Validation:** `94` records current, `86` docs corpus current, all `12/12` `scripts/check-repo.py` gates PASS.
+
 ## [1.17.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.16.0...v1.17.0) (2026-11-22)
 
 
