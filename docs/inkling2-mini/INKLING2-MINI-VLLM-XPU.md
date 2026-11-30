@@ -55,6 +55,14 @@ This text-only profile sets `CTX=409000`, `MAX_SEQS=32`, `MAX_BATCHED=2048`, and
 
 The [external development evidence](https://github.com/mgaruccio/b70-inference/blob/16e94ad4/results/20261125-inkling2-sparse-conv/README.md#production-c32-at-409000-tokens) verifies one near-limit request, not answer quality at 409K or mixed-traffic latency. It is not a cookbook benchmark reproduction.
 
+### Experimental Track 1 reproduction candidate
+
+Track 1 is a separate text-only variant for one 32 GB Arc Pro B70. It keeps the checkpoint's native target weights and FP8 attention KV, and adds a W4 DSpark drafter, a faster Xe2 prefix verifier, and fused prefill/decode kernels. Keep `sparse-409k` as the fallback; this variant does not change the cookbook launcher's profiles or defaults.
+
+Use a fresh XPU source environment with the [ordered patch stack](../IMAGE-AND-PATCH-MATRIX.md). After the two pinned sparse-history changes, apply only the DSpark early-stop patch. Install the pinned plugin and rebuild its native Xe2 extension; do not reuse the older binary. The [commit-pinned Track 1 recipe](https://github.com/mgaruccio/vllm-inkling2-xpu/blob/c3b484025baac0812bab7b0ab1ffe2f6c9c96112/README.md#optional-track-1-recipe-for-single-stream-and-long-context) gives the equivalent prepatched source checkout and the exact serve command. Use **one** source setup, not both. Use the pinned `ed40e7da625f594fc9c4990f5f66be24873c22d7` model revision and keep `num_speculative_tokens=7`; the batch schedule verifies up to 6 drafts for 1–2 active requests and 3 for 3–32.
+
+**Evidence boundary:** The [external development comparison](https://github.com/mgaruccio/b70-inference/tree/3a9702483e877eabb2eb5e21e6d3f76e769ee6ae/results/20261128-inkling2-c1-final) matched 6 of 8 greedy outputs exactly against the prior 409K/C32 setup and regressed on synthetic C2 throughput. BetterBench was not run. This is a candidate for reproduction, not a cookbook benchmark, a claim of output equivalence, or a release-gated recommendation.
+
 ## 3. Serve (Pick Your Operating Profile)
 
 Use [`benchmarks/inkling2-mini/launch-inkling2-mini-vllm-xpu.sh`](../../benchmarks/inkling2-mini/launch-inkling2-mini-vllm-xpu.sh):
