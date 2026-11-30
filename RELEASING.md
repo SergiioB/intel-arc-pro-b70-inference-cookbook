@@ -73,6 +73,14 @@ gh release list --repo "$REPO" --limit 1
 python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])'
 ```
 
+If they disagree, fix the manifest first. The bot then rebuilds the release PR on the next push to
+`master`. Its runs do not overlap (`concurrency` in the workflow), so each run reads a `master` that
+no other run is about to change. To start one by hand:
+
+```bash
+gh workflow run release-please.yml --repo "$REPO" --ref master
+```
+
 ## After the merge
 
 ```bash
