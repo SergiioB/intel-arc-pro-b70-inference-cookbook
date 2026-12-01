@@ -21,6 +21,18 @@ production recipe, and it carries a disclosed quality shortfall rather than a cl
 | Offline causal KL versus RTN W4A16 | −34.1% WT2, −38.3% code, −56.9% OOD chat; paired 95% CIs exclude zero on all three |
 | Deterministic battery | 20/26, with four post-tool synthesis misses after correct parsed calls |
 
+## What changed on 2026-12-01
+
+- **Serve with `--kv-cache-dtype auto`, not `fp8`.** A same-session A/B on the 2026-11-30 checkpoint moved 8K
+  decode from 24.21 to 58.18 tok/s and 8K prefill from 386 to 611 tok/s when only the KV dtype changed. The
+  plugin backend had no effect. `auto` halves KV capacity to 187,123 tokens, which still holds 5.7 concurrent
+  32K requests. [Receipt](../../results/gemma4-26b-a4b/kv-dtype-ab-20261201/SUMMARY.md), closed arm `DNR-049`.
+- **The 2026-11-30 KL and perplexity numbers were measured without BOS.** The GPTQ corpus builder did not add
+  Gemma's BOS to any row, and Gemma is out of distribution without it: the BF16 reference scores WikiText-2
+  perplexity 723 on those rows. That explains why the served-versus-offline perplexity gate could not pass. Plugin
+  v0.4.1 adds BOS to every row and refuses a corpus without it. Do not quote the 2026-11-30 KL reductions as a
+  quality result until the BOS re-run is recorded.
+
 ## Do not mix
 
 - The 0K decode rate with deep-context rates. The 32K cell is prefill-dominated (235 s TTFT) and decodes at
