@@ -12,6 +12,15 @@
 - Close the own-corpus shortlist as an invalid thermal screen without a speed claim; point readers to the already verified draft-INT4 result instead of scheduling a duplicate A/B.
 - Qwen3.8-27B SC5: publish the KL screen vs BF16 (SC5 KL 0.418×/0.161× of plain 4.00bpw), the SC_5.00bpw_H6_V6 check (text-identical, does not load), and pin `exl3xpu-mixedk:20261014` (same layers as `20261013`; source: [SergiioB/exl3xpu-mixedk](https://github.com/SergiioB/exl3xpu-mixedk); prior `20261012c` behaves the same) with the one-command launcher path.
 
+## [1.26.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.25.0...v1.26.0) (2026-12-01)
+
+
+### Features
+
+* **catalog:** record the 2026-11-30 drafter and Gemma-4 MoE generations ([d0a07f3](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/d0a07f32e13a1bb56a13a477a1ec841247926b06))
+* **inkling2-mini:** add verified Caveling 2 Mini drop-in route and Nanbeige HF artifact ([279c602](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/279c6026f207241cadfe727cf50462a0cc233647))
+* **results:** add 2026-11-30 drafter and Gemma-4 MoE receipt bundles ([0b80e98](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/0b80e9884bdeb878cca8407bfb64d8a865a3b611))
+
 ## [1.25.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.24.1...v1.25.0) (2026-11-30)
 
 
