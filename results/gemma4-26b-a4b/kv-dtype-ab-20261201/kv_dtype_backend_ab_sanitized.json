@@ -1,0 +1,406 @@
+{
+  "schema": "gemma4-kv-dtype-backend-ab/1",
+  "date_utc": "2026-12-01",
+  "question": "Why did the 2026-11-30 Gemma-4 HF-INT4-G16 GPTQ route decode 24.18 tok/s at 7,271 prompt tokens, 2.3x below Exp 21?",
+  "shape": {
+    "model": "google/gemma-4-26B-A4B-it, HF-INT4-G16 MoE Full-H GPTQ export of 2026-11-30 (same bytes in every arm)",
+    "image": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7",
+    "plugin": "vllm-hf-int4-g16-xpu a8851b28582056146ffe540522e749afc509ff07 (v0.4.0), clean tree, verified inside each container",
+    "cards": "one Intel Arc Pro B70, 230 W cap",
+    "serve_flags": "--max-model-len 32768 --max-num-seqs 8 --gpu-memory-utilization 0.90 --no-enable-prefix-caching --enable-auto-tool-choice --tool-call-parser gemma4",
+    "graphs": "enforce_eager=False, cudagraph_mode FULL_AND_PIECEWISE in every arm (server log)",
+    "attention_backend": "TRITON_ATTN in every arm (server log)",
+    "env": "HF_INT4_G16_MODE=auto",
+    "workload": "concurrency 1, streaming chat completions, 256 output tokens, model-card sampling temperature 1.0 top_p 0.95 top_k 64, seeds 4242-4244, cold prefix (prefix cache off)",
+    "observer": "client wall clock: decode tok/s = (completion_tokens - 1) / (t_end - t_first_token)",
+    "order": "A, B, C, A2 in one session, one container per arm"
+  },
+  "arms": [
+    {
+      "arm": "A_ctrl_fp8_native",
+      "role": "control",
+      "kv_cache_dtype": "fp8",
+      "HF_INT4_G16_BACKEND": "native",
+      "kv_cache_tokens": 374213,
+      "depths": {
+        "0": {
+          "median_prompt_tokens": 71,
+          "median_ttft_s": 0.0704,
+          "median_prefill_tok_s": 1008.08,
+          "median_decode_tok_s": 78.48,
+          "cells": [
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0704,
+              "prefill_tok_s": 1008.08,
+              "decode_tok_s": 78.48,
+              "energy_j": 542.41,
+              "end_temp_c": 57.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0702,
+              "prefill_tok_s": 1011.83,
+              "decode_tok_s": 78.55,
+              "energy_j": 544.33,
+              "end_temp_c": 59.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0706,
+              "prefill_tok_s": 1005.65,
+              "decode_tok_s": 78.41,
+              "energy_j": 546.17,
+              "end_temp_c": 60.0
+            }
+          ]
+        },
+        "8k": {
+          "median_prompt_tokens": 7271,
+          "median_ttft_s": 18.8466,
+          "median_prefill_tok_s": 385.8,
+          "median_decode_tok_s": 24.21,
+          "cells": [
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.8338,
+              "prefill_tok_s": 386.06,
+              "decode_tok_s": 24.24,
+              "energy_j": 5203.55,
+              "end_temp_c": 64.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.8862,
+              "prefill_tok_s": 384.99,
+              "decode_tok_s": 24.21,
+              "energy_j": 5270.06,
+              "end_temp_c": 66.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.8466,
+              "prefill_tok_s": 385.8,
+              "decode_tok_s": 24.19,
+              "energy_j": 5292.62,
+              "end_temp_c": 66.0
+            }
+          ]
+        }
+      },
+      "served_ppl_vs_offline_w4a8": [
+        "wt2: served PPL 791.3817 vs offline V2_GPTQ_W4A8 891.0964 (rel 11.1901%)",
+        "code: served PPL 56.7115 vs offline V2_GPTQ_W4A8 53.9490 (rel 5.1206%)"
+      ],
+      "raw_depth_sha256": "f831aa1db77481d726e3a6fc467978640a8a93897a93635983c1a463fa67da6c",
+      "raw_server_log_sha256": "ba0dc6fee82f3a2b11b790d282203912b42edfbfb2c01c141aafe3048593c77c"
+    },
+    {
+      "arm": "B_kvauto_native",
+      "role": "kv dtype changed",
+      "kv_cache_dtype": "auto",
+      "HF_INT4_G16_BACKEND": "native",
+      "kv_cache_tokens": 187123,
+      "depths": {
+        "0": {
+          "median_prompt_tokens": 71,
+          "median_ttft_s": 0.0697,
+          "median_prefill_tok_s": 1018.0,
+          "median_decode_tok_s": 86.03,
+          "cells": [
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0707,
+              "prefill_tok_s": 1004.57,
+              "decode_tok_s": 86.03,
+              "energy_j": 511.56,
+              "end_temp_c": 61.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0697,
+              "prefill_tok_s": 1018.62,
+              "decode_tok_s": 86.09,
+              "energy_j": 512.74,
+              "end_temp_c": 62.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0697,
+              "prefill_tok_s": 1018.0,
+              "decode_tok_s": 85.4,
+              "energy_j": 515.81,
+              "end_temp_c": 63.0
+            }
+          ]
+        },
+        "8k": {
+          "median_prompt_tokens": 7271,
+          "median_ttft_s": 11.9006,
+          "median_prefill_tok_s": 610.98,
+          "median_decode_tok_s": 58.18,
+          "cells": [
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 11.8986,
+              "prefill_tok_s": 611.08,
+              "decode_tok_s": 58.18,
+              "energy_j": 2981.82,
+              "end_temp_c": 66.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 11.9006,
+              "prefill_tok_s": 610.98,
+              "decode_tok_s": 58.05,
+              "energy_j": 3004.63,
+              "end_temp_c": 67.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 11.9127,
+              "prefill_tok_s": 610.36,
+              "decode_tok_s": 58.37,
+              "energy_j": 3014.3,
+              "end_temp_c": 68.0
+            }
+          ]
+        }
+      },
+      "served_ppl_vs_offline_w4a8": [
+        "wt2: served PPL 1048.0500 vs offline V2_GPTQ_W4A8 891.0964 (rel 17.6135%)",
+        "code: served PPL 53.4205 vs offline V2_GPTQ_W4A8 53.9490 (rel 0.9797%)"
+      ],
+      "raw_depth_sha256": "13104640792fd91b22cf8e07d7f6376609fef33258a8699e07451839372cb36b",
+      "raw_server_log_sha256": "11e3594ebc5d2a9b3dd8795cb79c62cf1f5b1d761e085a9897c33870cca2936f"
+    },
+    {
+      "arm": "C_fp8_backendauto",
+      "role": "plugin backend changed",
+      "kv_cache_dtype": "fp8",
+      "HF_INT4_G16_BACKEND": "auto",
+      "kv_cache_tokens": 374235,
+      "depths": {
+        "0": {
+          "median_prompt_tokens": 71,
+          "median_ttft_s": 0.0701,
+          "median_prefill_tok_s": 1012.43,
+          "median_decode_tok_s": 78.48,
+          "cells": [
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0701,
+              "prefill_tok_s": 1012.43,
+              "decode_tok_s": 78.48,
+              "energy_j": 538.54,
+              "end_temp_c": 55.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0704,
+              "prefill_tok_s": 1008.29,
+              "decode_tok_s": 78.54,
+              "energy_j": 539.44,
+              "end_temp_c": 56.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0698,
+              "prefill_tok_s": 1016.65,
+              "decode_tok_s": 78.42,
+              "energy_j": 542.59,
+              "end_temp_c": 57.0
+            }
+          ]
+        },
+        "8k": {
+          "median_prompt_tokens": 7271,
+          "median_ttft_s": 18.7741,
+          "median_prefill_tok_s": 387.29,
+          "median_decode_tok_s": 24.22,
+          "cells": [
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.7741,
+              "prefill_tok_s": 387.29,
+              "decode_tok_s": 24.24,
+              "energy_j": 5172.6,
+              "end_temp_c": 62.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.7647,
+              "prefill_tok_s": 387.48,
+              "decode_tok_s": 24.22,
+              "energy_j": 5240.03,
+              "end_temp_c": 65.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.8424,
+              "prefill_tok_s": 385.88,
+              "decode_tok_s": 24.21,
+              "energy_j": 5283.22,
+              "end_temp_c": 66.0
+            }
+          ]
+        }
+      },
+      "served_ppl_vs_offline_w4a8": [
+        "wt2: served PPL 791.3817 vs offline V2_GPTQ_W4A8 891.0964 (rel 11.1901%)",
+        "code: served PPL 56.7115 vs offline V2_GPTQ_W4A8 53.9490 (rel 5.1206%)"
+      ],
+      "raw_depth_sha256": "cd5969592e0a0d34cbfca7108b33d26d3c9dbc17c35eb6adfb3039240c64cf51",
+      "raw_server_log_sha256": "a7bad9d1591ede2ca495f3cb3235a0cd27fe5a1e79e1b2fd620c8bd7a04301e2"
+    },
+    {
+      "arm": "A2_ctrl_fp8_native",
+      "role": "control repeated after the other arms",
+      "kv_cache_dtype": "fp8",
+      "HF_INT4_G16_BACKEND": "native",
+      "kv_cache_tokens": 374235,
+      "depths": {
+        "0": {
+          "median_prompt_tokens": 71,
+          "median_ttft_s": 0.0709,
+          "median_prefill_tok_s": 1001.43,
+          "median_decode_tok_s": 78.32,
+          "cells": [
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0703,
+              "prefill_tok_s": 1010.3,
+              "decode_tok_s": 78.41,
+              "energy_j": 544.48,
+              "end_temp_c": 58.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0709,
+              "prefill_tok_s": 1001.43,
+              "decode_tok_s": 78.18,
+              "energy_j": 547.3,
+              "end_temp_c": 60.0
+            },
+            {
+              "prompt_tokens": 71,
+              "completion_tokens": 256,
+              "ttft_s": 0.0712,
+              "prefill_tok_s": 996.71,
+              "decode_tok_s": 78.32,
+              "energy_j": 547.95,
+              "end_temp_c": 61.0
+            }
+          ]
+        },
+        "8k": {
+          "median_prompt_tokens": 7271,
+          "median_ttft_s": 18.8201,
+          "median_prefill_tok_s": 386.34,
+          "median_decode_tok_s": 24.19,
+          "cells": [
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.7771,
+              "prefill_tok_s": 387.23,
+              "decode_tok_s": 24.2,
+              "energy_j": 5214.78,
+              "end_temp_c": 64.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.8201,
+              "prefill_tok_s": 386.34,
+              "decode_tok_s": 24.19,
+              "energy_j": 5272.46,
+              "end_temp_c": 66.0
+            },
+            {
+              "prompt_tokens": 7271,
+              "completion_tokens": 256,
+              "ttft_s": 18.8511,
+              "prefill_tok_s": 385.71,
+              "decode_tok_s": 24.16,
+              "energy_j": 5302.89,
+              "end_temp_c": 66.0
+            }
+          ]
+        }
+      },
+      "served_ppl_vs_offline_w4a8": [
+        "wt2: served PPL 791.3817 vs offline V2_GPTQ_W4A8 891.0964 (rel 11.1901%)",
+        "code: served PPL 56.7115 vs offline V2_GPTQ_W4A8 53.9490 (rel 5.1206%)"
+      ],
+      "raw_depth_sha256": "a840616ec28169797791a76049b695947b3cb874ea1bae08b29f26f467d0c5cf",
+      "raw_server_log_sha256": "4523b846187a8789922ca0d1bc6b5880798b3edd02260fc0774e7ea3881e9d04"
+    }
+  ],
+  "host_note": "Arm B's served-PPL check and depth cells overlapped a container on the same vLLM XPU image running CPU-only tests (08:37:37Z to 08:44:27Z; load average 3.1 to 3.4 against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation cannot produce a 2.4x gain, and the card-side energy per 8K cell, which does not depend on client timing, fell from 5,173-5,303 J (fp8 arms) to 2,982-3,014 J (arm B). A clean B repeat was scripted but never launched: its launcher failed with 'Permission denied' (the script was not executable).",
+  "result": {
+    "decode_8k_tok_s": {
+      "A_ctrl_fp8_native": 24.21,
+      "B_kvauto_native": 58.18,
+      "C_fp8_backendauto": 24.22,
+      "A2_ctrl_fp8_native": 24.19
+    },
+    "decode_0k_tok_s": {
+      "A_ctrl_fp8_native": 78.48,
+      "B_kvauto_native": 86.03,
+      "C_fp8_backendauto": 78.48,
+      "A2_ctrl_fp8_native": 78.32
+    },
+    "prefill_8k_tok_s": {
+      "A_ctrl_fp8_native": 385.8,
+      "B_kvauto_native": 610.98,
+      "C_fp8_backendauto": 387.29,
+      "A2_ctrl_fp8_native": 386.34
+    },
+    "cause": "kv_cache_dtype fp8. Changing only the KV dtype to auto moved 8K decode from 24.21 to 58.18 tok/s; changing only the plugin backend changed nothing (24.22). Where inside vLLM's fp8 KV path the time goes was not profiled.",
+    "cost": "auto halves KV capacity: 187,123 tokens (5.71 concurrent 32K requests) against 374,213 to 374,235 (11.42).",
+    "served_ppl": "WT2 served PPL moves from 791 (fp8) to 1048 (auto); code from 56.71 to 53.42. Every arm scored rows without BOS, where the BF16 reference itself has WT2 PPL 723, so these numbers do not test quantization quality. The served-PPL sample is 4 rows per domain (2,044 scored tokens). The BOS re-run tests this explanation.",
+    "energy_8k_cell_j": {
+      "A_ctrl_fp8_native": [
+        5203.55,
+        5270.06,
+        5292.62
+      ],
+      "B_kvauto_native": [
+        2981.82,
+        3004.63,
+        3014.3
+      ],
+      "C_fp8_backendauto": [
+        5172.6,
+        5240.03,
+        5283.22
+      ],
+      "A2_ctrl_fp8_native": [
+        5214.78,
+        5272.46,
+        5302.89
+      ]
+    }
+  }
+}
