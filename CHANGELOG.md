@@ -12,6 +12,14 @@
 - Close the own-corpus shortlist as an invalid thermal screen without a speed claim; point readers to the already verified draft-INT4 result instead of scheduling a duplicate A/B.
 - Qwen3.8-27B SC5: publish the KL screen vs BF16 (SC5 KL 0.418×/0.161× of plain 4.00bpw), the SC_5.00bpw_H6_V6 check (text-identical, does not load), and pin `exl3xpu-mixedk:20261014` (same layers as `20261013`; source: [SergiioB/exl3xpu-mixedk](https://github.com/SergiioB/exl3xpu-mixedk); prior `20261012c` behaves the same) with the one-command launcher path.
 
+## [1.27.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.26.0...v1.27.0) (2026-12-01)
+
+
+### Features
+
+* **gemma4-26b-a4b:** add v0.4.1 chat-template GPTQ + auto KV benchmark record ([27a64be](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/27a64be3021330cc02d2787c3dddb4d3c660cfaa))
+* **gemma4-26b-a4b:** publish HF-INT4-G16 v0.4.1 chat-template GPTQ + auto KV receipts and HF checkpoint ([7d9cbfa](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/7d9cbfa3c6b4d300bd676bc4eca4835523f1b966))
+
 ## [1.26.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.25.0...v1.26.0) (2026-12-01)
 
 
