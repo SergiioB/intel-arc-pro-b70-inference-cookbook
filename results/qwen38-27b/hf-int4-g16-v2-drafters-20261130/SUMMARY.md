@@ -2,7 +2,7 @@
 
 Sanitized public receipt bundle for the 2026-11-30 draft-head sweep on one Intel Arc Pro B70 at a 230 W cap. Hostnames, private absolute paths, PCI addresses, device-node names, hardware-monitor node names, render-group numeric IDs, and private IP addresses were removed. The measurements themselves were not edited.
 
-Two draft artifacts were built and measured against the HF-INT4-G16 GPTQ target: a 32,768-row INT4 draft head (`C-INT4`) that shrinks the MTP draft step from 0.560 GB to 0.315 GB, and an INT4 body for DFlash2 (`DFlash2-HFG16`) that shrinks the drafter body from 3.33 GB to 0.885 GB. The head pays off; the INT4 DFlash2 body does not beat a plain MTP2 arm, and the BF16 DFlash2 arms do not serve at all in this launch shape.
+Two draft artifacts were built and measured against the HF-INT4-G16 GPTQ target: a 32,768-row INT4 draft head (`C-INT4`) that shrinks the MTP draft step from 0.560 GB to 0.315 GB, and an INT4 body for DFlash2 (`DFlash2-HFG16`) that shrinks the drafter body from 3.33 GB to 0.885 GB. The head ties the BF16-head control on speed (57.09 vs 56.60 tok/s at 0K, inside the repetition spread) and makes the draft step 0.245 GB smaller, with no measured context gain; the INT4 DFlash2 body does not beat a plain MTP2 arm, and the BF16 DFlash2 arms do not serve at all in this launch shape.
 
 ## Measured shape
 
