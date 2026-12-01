@@ -15,7 +15,7 @@ tokens, and the two-card rows when one card's capacity or latency binds.
 
 ## HF-INT4-G16 v2 evidence generation
 
-The 2026-11-30 guarded HF-INT4-G16 v2 export has a [sanitized receipt bundle](../../results/nanbeige43-33b/hf-int4-g16-v2-20261130/SUMMARY.md)
+The 2026-11-30 guarded HF-INT4-G16 v2 export is published and bit-verified (`1,199/1,199` tensors, `11/11` non-weight files) at [`SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ`](https://huggingface.co/SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ) (rev `65d02093`), with a [sanitized receipt bundle](../../results/nanbeige43-33b/hf-int4-g16-v2-20261130/SUMMARY.md)
 and catalog record `nanbeige43-33b-vllm-hf-int4-g16-v2-think-32k-20261130`. Treat it as a
 separate generation under evaluation, not as a drop-in replacement for the compressed-tensors
 W4A16 rows above.

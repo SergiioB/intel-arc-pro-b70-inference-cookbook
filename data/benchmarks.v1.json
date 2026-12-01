@@ -5335,7 +5335,7 @@
       "id": "nanbeige43-33b-vllm-hf-int4-g16-v2-think-32k-20261130",
       "kind": "benchmark",
       "title": "Nanbeige4.3-33B HF-INT4-G16 v2 serial 32K depth ladder",
-      "summary": "Guarded HF-INT4-G16 v2 export on one Arc Pro B70 at 230 W: model-card thinking depth ladder 27.63/26.35/23.19 tok/s at 0/8K/32K, n=3 medians, 512 output tokens, fp8 KV, prefix cache disabled. All 9/9 rows ended inside reasoning with empty final content, so these are reasoning-token decode rates. KL gate passed on 364/364 modules; deterministic eval 20/26 is not a clean quality pass. Local export of the pinned source revision; one host, one operator, not independently reproduced.",
+      "summary": "Guarded HF-INT4-G16 v2 export on one Arc Pro B70 at 230 W: model-card thinking depth ladder 27.63/26.35/23.19 tok/s at 0/8K/32K, n=3 medians, 512 output tokens, fp8 KV, prefix cache disabled. All 9/9 rows ended inside reasoning with empty final content, so these are reasoning-token decode rates. KL gate passed on 364/364 modules; deterministic eval 20/26 is not a clean quality pass. Bit-verified public export at SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ @65d02093 (1,199/1,199 tensors + 11/11 files); one host, one operator, not independently reproduced.",
       "evidence_status": "provisional",
       "measured_at": "2026-11-30",
       "hardware": {
@@ -5351,7 +5351,7 @@
       "model": {
         "id": "Nanbeige/Nanbeige4.3-33B",
         "revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
-        "artifact": "Nanbeige4.3-33B-HF-INT4-G16-GPTQ local export",
+        "artifact": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ @65d0209303ef191442f98fdf5f2c001c86bd22da",
         "quantization": "HF-INT4-G16-GPTQ (full_h_uncentered_gptq_v1, hf_int4_g16/1 xe2_dpas_native_v1)",
         "speculation": "none"
       },
@@ -5845,6 +5845,128 @@
       "evidence": {
         "commit": "0b80e9884bdeb878cca8407bfb64d8a865a3b611",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0b80e9884bdeb878cca8407bfb64d8a865a3b611/results/gemma4-26b-a4b/hf-int4-g16-moe-gptq-20261130/README.md"
+      }
+    },
+    {
+      "id": "caveling2-mini-vllm-xpu-cutlass-esimd-dspark-fp8kv-20261201",
+      "kind": "benchmark",
+      "title": "Caveling 2 Mini native NVFP4/MXFP8, vLLM XPU + CUTLASS Xe2 + ESIMD + Hybrid SDPA + DSpark k=7 + FP8 KV, 0-64K ladder (one B70, 230 W)",
+      "summary": "Drop-in Inkling 2 Mini concise-reasoning fine-tune (caveman-so/caveling-2-mini@682ec7d2, 168 BF16 attention tensors updated; NVFP4/MXFP8 experts, tokenizer, chat template, and DSpark mtp.safetensors byte-identical to Inkling-2-Mini). Measured on 1x display-sharing B70 (230 W, gmu=0.80, mbt=1024, FP8 KV, CTX=73,728 / 113,715 KV tokens, cold cache, 0 hits): effort=0.9 (temp=1.0, top_p=1.0, 2048 out, n=3) yields 92.74 / 86.04 / 67.24 / 71.21 tok/s decode across 0 / 8K / 32K / 64K (DSpark acc 3.04 / 2.88 / 2.36 / 2.60; 2.42-3.41 J/tok; 10/12 non-empty answers vs 0/12 on base Inkling-2-Mini in the same 2048 budget) and 2,911 / 2,771 / 2,539 tok/s cold prefill at 8K/32K/64K; effort=0.2 yields 97.81 tok/s @ 0K (TTFA 16.45 s, 3/3 stop) and 102.08 tok/s @ 8K (TTFA 23.17 s, 2/3 stop, 2,968 tok/s cold in). Quality & capability suite: 8/8 PASS (arithmetic, JSON, executable Python, Inkling tool call @ 192.3 tok/s, 32K & 64K needle recall @ 144 tok/s, Vision OCR + shape count @ 0.45 s TTFT / 144.2 tok/s).",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-01",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU + vllm-inkling2-xpu + PR #69186 + CUTLASS Xe2 + ESIMD + Hybrid SDPA",
+        "version": "vllm-0.34.0rc1.dev1133+g647a76866.xpu + vllm-inkling2-xpu@2e9d28b0 + PR #69186 + INK2_CUTLASS_MOE=1 + INK2_HYBRID_PREFIX_SDPA=1 + INK2_ESIMD_DECODE_ATTN=1, PyTorch 2.15.0+xpu, Triton 3.9.0+xpu"
+      },
+      "model": {
+        "id": "caveman-so/caveling-2-mini@682ec7d2bd688d0e0195ef1f851f141940588a37",
+        "quantization": "native NVFP4 (L0-19 experts) + MXFP8 (L20-23 experts) + fine-tuned BF16 attention + FP8 E4M3 KV",
+        "speculation": "dspark (num_speculative_tokens=7)"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 9277,
+        "output_tokens": 2048,
+        "context_limit_tokens": 73728,
+        "cache": "disabled (--no-enable-prefix-caching, unique entropy-first prefixes, 0 cache hits)",
+        "reasoning_effort": "0.9 (card default; effort=0.2 also measured)"
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "mode": "thinking, reasoning_effort 0.9, FULL_DECODE_ONLY graphs, --reasoning-parser inkling, --tool-call-parser inkling",
+        "source": "https://huggingface.co/caveman-so/caveling-2-mini"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 92.74,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 86.04,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 67.24,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_64k",
+          "value": 71.21,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_0_effort_02",
+          "value": 97.81,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k_effort_02",
+          "value": 102.08,
+          "unit": "tok/s"
+        },
+        {
+          "name": "cold_input_tok_s_depth_8k",
+          "value": 2911.3,
+          "unit": "tok/s"
+        },
+        {
+          "name": "cold_input_tok_s_depth_32k",
+          "value": 2770.6,
+          "unit": "tok/s"
+        },
+        {
+          "name": "cold_input_tok_s_depth_64k",
+          "value": 2538.9,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 3.185,
+          "unit": "s"
+        },
+        {
+          "name": "ttfa_s_depth_0_effort_02",
+          "value": 16.451,
+          "unit": "s"
+        },
+        {
+          "name": "decode_j_per_token_depth_0",
+          "value": 2.418,
+          "unit": "J/token"
+        },
+        {
+          "name": "decode_j_per_token_depth_8k",
+          "value": 2.624,
+          "unit": "J/token"
+        },
+        {
+          "name": "spec_acceptance_len_depth_0",
+          "value": 3.043,
+          "unit": "tokens/step"
+        },
+        {
+          "name": "spec_acceptance_len_depth_8k",
+          "value": 2.883,
+          "unit": "tokens/step"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "3f9858159dcd3b0058ac2da8a7e23b215bb79fa3",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/3f9858159dcd3b0058ac2da8a7e23b215bb79fa3/results/inkling2-mini/caveling-2-mini-vllm-xpu-20261201/README.md"
       }
     }
   ]
