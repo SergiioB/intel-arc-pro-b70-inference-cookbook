@@ -121,13 +121,14 @@ These SHA-256 values identify the unsanitized measurement receipts used to creat
 | `corpus_verify.json` | `e5dace76a8864c91184c5121feeffe0fc6449df7a33d3989507f061be97ba8ee` |
 | `depth_input_verify.json` | `4d2df894c677ffc63d8be561280f2ed7597cda25edd448b97d93b4198dafb005` |
 | `layer19_prior_guarded_saturation.json` | `80fb3e55f2a9cb4a65ccdfdb27d17dc635e1083daec855c3b94b5b8559ae841b` |
+| `layer20_down_proj_diagnostic.json` | `7f18a0d4f7027b0369318ceff8217222d4badd40396517586c940eda336aefe6` |
 | `hf_int4_g16_conversion_report.json` | `89266494630e41a8c50798a35e0149f132bc2841719c45a7c67b9840fb18d856` |
 | `server_startup.json` | `b1730cdafc7b1dae1642be70f1468c2d760313e06c66e1e10bd9d2ae8974d049` |
 | `tool_parser_smoke.json` | `d3a6308bb573b107dba73ff8cc693d926f46cf8c33e349c754506102800e9eca` |
 | `stage_layer_cleanup.json` | `432229847c9c333af15b520d619067b6b6f18ba5457134b03be5bfa7dda70443` |
 | `verify_public_hf_checkpoint.log` | `ca754ce5bb0fad6fdf100249b9c5871765a8524c4bdd09579c9aeab16c23923c` |
 
-The layer-19 forensics above draw on one per-tensor diagnostic receipt, `layer19_prior_guarded_saturation.json`, which carries both the prior saturated tensor and this run's `guarded_current` diagnostics (`down_proj_absq_ge7_pct`, q-code histogram, packed/d_row hashes). No separate per-tensor diagnostic file exists in this receipt set.
+The layer-19 forensics above draw on two per-tensor diagnostic receipts. `layer20_down_proj_diagnostic.json` (the file name counts layers from 1; the tensor is `model.layers.19.mlp.down_proj.weight`) holds the prior run's `gptq_sqnr_db = -11.464177184859544`. `layer19_prior_guarded_saturation.json` holds the `99.120343%` saturation share and this run's `guarded_current` diagnostics (`down_proj_absq_ge7_pct`, q-code histogram, packed/d_row hashes).
 
 ## Claim boundary
 

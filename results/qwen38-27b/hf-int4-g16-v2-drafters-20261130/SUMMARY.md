@@ -50,7 +50,7 @@ Medians over n=3 quiet rows, model-card thinking sampling, 512 output tokens. `a
 
 Two shape differences matter when reading this table. The MTP arms served the 131,584-token rung; the three DFlash2 arms failed that rung on KV admission and served at 65,536 tokens with fp8 KV. The depth cells are identical work, the context ceilings are not.
 
-Wider speculation does not pay on this stack: acceptance length rises from 2.25 (K=2) to 3.35 (K=7) but each extra verify row costs more than the extra accepted tokens buy, so K=2 wins at 0K and K=3 K=7 only claw back ground at 32K, where the step is cheaper relative to the KV read.
+Wider speculation does not pay on this stack: acceptance length rises from 2.25 (K=2) to 3.35 (K=7) but each extra verify row costs more than the extra accepted tokens buy, so K=2 wins at 0K and K=3 K=7 only claw back ground at 32K (inferred cause: the verify step is cheaper relative to the KV read at depth; not isolated).
 
 ## Champion, and the honest tie
 
@@ -63,7 +63,7 @@ The 0.49 tok/s edge over the `c-mtp2` control is inside the repetition spread an
 | `c-mtp2` control | 55.82, 56.60, 57.52 | 56.60 |
 | `cint4-mtp2` | 55.19, 57.09, 58.59 | 57.09 |
 
-Read the two arms as tied on speed. The reason to prefer `cint4-mtp2` is capacity, not rate: the draft step is 0.245 GB smaller, which is the difference that let the same card carry a 131,584-token context with the reduced head.
+Read the two arms as tied on speed. Both arms launched at 131,584 tokens (`c-mtp2` control rc 0 at the same `MAXLEN`). `cint4-mtp2` frees 0.245 GB per draft step; no context or KV-capacity gain was measured from that saving.
 
 ### Champion depth ladder, including 128K
 
@@ -160,6 +160,8 @@ Not established here: finished-answer throughput, any task-quality claim for the
 
 ## 2026-12-01 Closure Receipts (W10-D Verification)
 
-- **`cint4-mtp2` thinking-off paired quality diff (`cint4_mtp2_eval_diff_sanitized.json`):** Served with `--enable-auto-tool-choice --tool-call-parser qwen3_coder` and `enable_thinking=false` (matching the Wave-2 serial baseline): **`22/26` vs `22/26`** (`code 2/2`, `exact 3/5`, `logprob 4/4`, `multiturn 2/3`, `tool 11/12`), **`0` fixed, `0` broken, McNemar `p = 1.0`**, top-k KL surrogate mean **`4.27e-5`** (max `1.56e-4`).
-- **`df2hfg-k3-c4` (`DFlash2-HFG16` K=3) greedy exactness (`df2hfg_k3_exactness_sanitized.json`):** **`lossy` (`0/2` exact)** vs serial at `0K` (first diff char `264`) and `8K` (first diff char `410`). Do not label `df2hfg-k3-c4` lossless.
-- **Dual-B70 `TP=2` diagnostic (`tp2_dual_b70_diagnostic_sanitized.json`):** With the cookbook dual-card `CCL_SYCL_*` thresholds, both TP ranks initialized via `xccl` and loaded `67/67` shards cleanly, then failed closed during memory profiling under `HF_INT4_G16_BACKEND=native` (`native backend has no W4A16 kernel for M=2048 > 8` on TP `RowParallelLinear`). No TP speed claim is published for `v0.4.0`; multi-card testing on `v0.4.0` targets independent DP replicas per card until TP `RowParallel` prefill support lands.
+Plugin generation note: these closure receipts did **not** run on the speed-cell tree (plugin 0.3.0 working tree + Wave-8 draft-head patch). Each item names its own build.
+
+- **`cint4-mtp2` thinking-off paired quality diff (`cint4_mtp2_eval_diff_sanitized.json`), plugin `a8851b2` + Wave-8 patch mount:** Served with `--enable-auto-tool-choice --tool-call-parser qwen3_coder` and `enable_thinking=false` (matching the Wave-2 serial baseline): **`22/26` vs `22/26`** (`code 2/2`, `exact 3/5`, `logprob 4/4`, `multiturn 2/3`, `tool 11/12`), **`0` fixed, `0` broken, McNemar `p = 1.0`**, top-k KL surrogate mean **`4.27e-5`** (max `1.56e-4`).
+- **`df2hfg-k3-c4` (`DFlash2-HFG16` K=3) greedy exactness (`df2hfg_k3_exactness_sanitized.json`), plugin `11c8f5b` (clean tree, parent of `a8851b2`) + Wave-8 patch:** **`lossy` (`0/2` exact)** vs serial at `0K` (first diff char `264`) and `8K` (first diff char `410`). Cause **unexplained**. Do not label `df2hfg-k3-c4` lossless.
+- **Dual-B70 `TP=2` diagnostic (`tp2_dual_b70_diagnostic_sanitized.json`), plugin `a8851b2`:** With the cookbook dual-card `CCL_SYCL_*` thresholds, both TP ranks initialized via `xccl` and loaded `67/67` shards cleanly, then failed closed during memory profiling under `HF_INT4_G16_BACKEND=native` (`native backend has no W4A16 kernel for M=2048 > 8` on TP `RowParallelLinear`). No TP speed claim is published for `v0.4.0`; multi-card testing on `v0.4.0` targets independent DP replicas per card until TP `RowParallel` prefill support lands.

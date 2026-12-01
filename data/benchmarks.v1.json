@@ -5449,7 +5449,7 @@
       "id": "qwen38-27b-vllm-hf-int4-g16-v2-cint4mtp2-think-128k-20261130",
       "kind": "benchmark",
       "title": "Qwen3.8-27B HF-INT4-G16 v2 C-INT4 MTP2 thinking depth ladder",
-      "summary": "Reduced 32,768-row INT4 draft head (C-INT4) on MTP2 probabilistic speculation, one Arc Pro B70 at 230 W: 57.09 / 53.35 / 45.19 / 34.12 tok/s at 0 / 8K / 32K / 128K depth, n=3 medians over quiet rows, 512 output tokens, fp8 KV, prefix cache disabled, model-card thinking sampling. Every cell stops at the 512-token limit inside reasoning, so these are reasoning-token decode rates. Greedy drafted == serial visible and reasoning SHA-256 in 3 of 3 paired cells at 0 / 8K / 32K; depth 128K has no pair. The 0.49 tok/s edge over the same-session C-MTP2 control (56.60 tok/s) is inside the repetition spread, so this is a tie on speed and a capacity win: the draft step shrinks from 0.560 GB to 0.315 GB.",
+      "summary": "Reduced 32,768-row INT4 draft head (C-INT4) on MTP2 probabilistic speculation, one Arc Pro B70 at 230 W: 57.09 / 53.35 / 45.19 / 34.12 tok/s at 0 / 8K / 32K / 128K depth, n=3 medians over quiet rows, 512 output tokens, fp8 KV, prefix cache disabled, model-card thinking sampling. Every cell stops at the 512-token limit inside reasoning, so these are reasoning-token decode rates. Greedy drafted == serial visible and reasoning SHA-256 in 3 of 3 paired cells at 0 / 8K / 32K; depth 128K has no pair. The 0.49 tok/s edge over the same-session C-MTP2 control (56.60 tok/s) is inside the repetition spread, so this is a tie on speed. The draft step shrinks from 0.560 GB to 0.315 GB; both arms launched at 131,584 tokens, so no context or KV-capacity gain was measured.",
       "evidence_status": "provisional",
       "measured_at": "2026-11-30",
       "hardware": {
@@ -5546,7 +5546,7 @@
         "commit": "0b80e9884bdeb878cca8407bfb64d8a865a3b611",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0b80e9884bdeb878cca8407bfb64d8a865a3b611/results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/README.md"
       },
-      "notes": " Paired thinking-off eval_diff_and_tools.py vs serial baseline: 22/26 vs 22/26 (tool 11/12, logprob 4/4, 0 fixed, 0 broken, McNemar p=1.0, top-k KL 4.27e-5)."
+      "notes": "Paired thinking-off eval_diff_and_tools.py vs serial baseline: 22/26 vs 22/26 (tool 11/12, logprob 4/4, 0 fixed, 0 broken, McNemar p=1.0, top-k KL 4.27e-5), measured on plugin a8851b2 + Wave-8 patch, not on the speed-cell tree. Evidence: https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/ef69961/results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/cint4_mtp2_eval_diff_sanitized.json"
     },
     {
       "id": "qwen38-27b-vllm-hf-int4-g16-v2-cint4mtp3-think-32k-20261130",
@@ -5713,7 +5713,7 @@
         "status": "lossy",
         "items": 2,
         "identity": "0/2",
-        "check": "greedy drafted == serial at 0K (first diff char 264) and 8K (first diff char 410)",
+        "check": "greedy drafted == serial at 0K (first diff char 264) and 8K (first diff char 410); plugin 11c8f5b + Wave-8 patch; cause unexplained",
         "evidence": {
           "commit": "ef69961745dcfec2fc8d28dbc1fb0ba64381abcc",
           "path": "results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/df2hfg_k3_exactness_sanitized.json",
@@ -5724,7 +5724,7 @@
         "commit": "0b80e9884bdeb878cca8407bfb64d8a865a3b611",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0b80e9884bdeb878cca8407bfb64d8a865a3b611/results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/drafter_build_receipts_sanitized.json"
       },
-      "notes": " Greedy exactness vs serial: lossy (0/2 exact; first content diff char 264 at 0K, char 410 at 8K)."
+      "notes": "Greedy exactness vs serial: lossy (0/2 exact; first content diff char 264 at 0K, char 410 at 8K)."
     },
     {
       "id": "qwen38-27b-tensorfold-routea-quality-diff-20261130",

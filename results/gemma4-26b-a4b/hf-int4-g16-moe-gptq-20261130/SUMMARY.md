@@ -14,7 +14,7 @@ This is the first MoE model in the HF-INT4-G16 v2 generation. It carries the off
 | Engine image | `vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7` |
 | Plugin | out-of-tree `hf_int4_g16_xpu` staging tree with the MoE-GPTQ path; no published tag at measurement time |
 | GPU | one Intel Arc Pro B70, 230 W cap |
-| Serving shape | concurrency 1, `--max-model-len 32768`, `--max-num-seqs 8`, `--gpu-memory-utilization 0.9`, `--kv-cache-dtype fp8`, prefix cache disabled, chunked prefill on, tool parser `gemma4` |
+| Serving shape | concurrency 1, `--max-model-len 32768`, `--max-num-seqs 8`, `--gpu-memory-utilization 0.9`, `--kv-cache-dtype fp8`, prefix cache disabled, chunked prefill on, tool parser `gemma4`; XPU graphs on (`enforce_eager=False`, `cudagraph_mode=FULL_AND_PIECEWISE`, from `server_full_w9.log`) |
 | Speed sampling | temperature 1.0, top-p 0.95, top-k 64, 256 output tokens, seed base 4242 |
 | Quality battery | schema `eval-diff-and-tools/2`, greedy, seed 4242, battery sha256 `81922b3a4a0aad6efcd38c125ff6fca94acbd7848baa15672cad0f48cb1464df` |
 
@@ -114,7 +114,7 @@ Every one of the four tool failures is a synthesis failure after a correct call,
 
 Energy is per whole request, so it includes prefill; the 32K row is dominated by a 235 s prefill. End-of-request card temperature was 65–67 °C. TTFT-derived prefill is `usage.prompt_tokens / TTFT` and is not isolated engine-native prefill.
 
-The collapse from 78.49 to 24.18 tok/s between 0K and 8K is the shape of this route: the MoE expert gather is cheap at short context and the KV read dominates at depth. Anyone reading the 0K rate as the model's character is reading a different workload.
+The drop from 78.49 to 24.18 tok/s between 0K and 8K has an **unexplained** cause. The cookbook's Exp 21 measured 55.60 tok/s at 8,133 prompt tokens on the same model and card (plugin v0.2.0, XPU graphs on, a different artifact), so 24.18 at 7,271 tokens is about 2.3x slower at a shallower depth. Both runs had XPU graphs on (this run: `enforce_eager=False`, `FULL_AND_PIECEWISE` in `server_full_w9.log`). fp8 KV through `TRITON_ATTN`, the different artifact, and the plugin MoE path change since v0.2.0 were not isolated. Do not read the 0K rate as this route's depth behaviour.
 
 ### Host-perturbation disclosure
 
