@@ -23,6 +23,14 @@ not share a numeric authority or an interchangeable patch list.
 | OpenVINO GenAI | One B70 | INT4-GDN8 + grafted MTP5: single-card short-ctx champion (79 t/s @512); draft off ≥98K, full-protocol ceiling 128K | [OPENVINO-CASCADIA-REPORT.md](OPENVINO-CASCADIA-REPORT.md) · [Tuning](OPENVINO-B70-TUNING.md) |
 | Cascadia (separate engine) | One B70 | Rust server + IR surgery; `qwen35` ~5 t/s measured — multi-node pipeline-parallel research path, not a B70 speed path | [Architecture](../architecture/openvino-and-cascadia.md) |
 
+**Draft heads (2026-11-30):** a reduced 32,768-row INT4 draft head (`C-INT4`, 0.089 GB of weights per draft
+step against 0.336 GB for the BF16 32K head) and an INT4 DFlash2 body were measured on the GPTQ route at the
+model card's thinking sampling. Champion `cint4-mtp2` reaches 57.09 / 53.35 / 45.19 / 34.12 tok/s at depth
+0 / 8K / 32K / 128K, with greedy drafted == serial at 0 / 8K / 32K. It is tied with its own MTP2 control on
+speed (56.60 tok/s) inside the repetition spread and 0.245 GB smaller per draft step; the INT4 DFlash2 body is
+a capacity-first observation, not a speed win, and the BF16 DFlash2 arms cannot allocate KV cache at all.
+[Receipts](../../results/qwen38-27b/hf-int4-g16-v2-drafters-20261130/SUMMARY.md).
+
 **Latest matched evidence (2026-11-11):** a five-pair one-card confirmation
 compares the deployed EXL3 4.00 bpw + MTP3 and TensorFold 4-bit g64 + DFlash2
 stacks. TensorFold is faster at 0–8K (the 8K non-thinking cold cell is

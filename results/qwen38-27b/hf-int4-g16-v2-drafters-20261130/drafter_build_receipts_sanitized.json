@@ -1,0 +1,203 @@
+{
+ "schema": "drafter-builds/1",
+ "created_utc": "2026-11-30T11:22:00Z",
+ "reduced_int4_lm_head": {
+  "vocab_rows": 32768,
+  "file_bytes": 89523448,
+  "file_sha256": "dc5ec3fd2e0319ca8ab70969b5320a35b6c60fa5e35d056fc460ac0e27fd1bef",
+  "weight_bytes_per_draft_step": 89260032,
+  "bf16_32768_row_bytes": 335544320,
+  "bf16_full_head_bytes": 2542796800,
+  "ratio_vs_bf16_32768_rows": 3.759,
+  "ratio_vs_bf16_full_head": 28.488,
+  "id_map_sha256": "eab65f921b814d2fafee9a372eb743c44937daf7cfcde42a983aab95356aa153",
+  "target_lm_head_fingerprint_sha256": "a30be801c90538aaa8534d5d7616110bb4ff4ff1d1360cb29d80356e0cb7db13",
+  "reduced_rows_fingerprint_sha256": "e4b89fc350b2f946525f0418759850866c53bb37484119a02cc9310f33bacece",
+  "equals_full_head_slice_by_id_map": {
+   "q_pack": true,
+   "u_pack": true,
+   "d_row": true
+  },
+  "pack_unpack_roundtrip": {
+   "codes_max_abs_diff_vs_logical": 0,
+   "repack_q_equal": true,
+   "repack_u_equal": true,
+   "unpack_then_pack_equal": true,
+   "d_row_max_abs_diff": 0.0,
+   "rows_checked": 4096,
+   "unpack_native_words_ranks": [
+    [
+     4096,
+     5120
+    ],
+    [
+     4096,
+     320
+    ]
+   ]
+  },
+  "d_row": {
+   "min": 0.00015536120918113738,
+   "max": 0.0007169704185798764,
+   "finite": true,
+   "positive": true
+  },
+  "cpu_quality_proxy": {
+   "gaussian_x2": {
+    "rows": 512,
+    "min_row_cosine": 0.996673,
+    "mean_row_cosine": 0.996934,
+    "rel_logit_err": 0.078156,
+    "top1_agree": 0.8418,
+    "q_top1_in_ref_top2": 0.9531,
+    "q_top1_in_ref_top5": 1.0,
+    "top16_overlap": 0.8865,
+    "mean_ref_top1_top2_margin": 0.589,
+    "agree_by_margin": {
+     "0-0.25": {
+      "rows": 173,
+      "top1_agree": 0.6301
+     },
+     "0.25-0.5": {
+      "rows": 116,
+      "top1_agree": 0.8707
+     },
+     "0.5-1.0": {
+      "rows": 122,
+      "top1_agree": 0.9836
+     },
+     "1.0-2.0": {
+      "rows": 87,
+      "top1_agree": 1.0
+     },
+     "2.0-inf": {
+      "rows": 14,
+      "top1_agree": 1.0
+     }
+    }
+   },
+   "token_like_rho0.5": {
+    "rows": 512,
+    "min_row_cosine": 0.997645,
+    "mean_row_cosine": 0.999217,
+    "rel_logit_err": 0.033664,
+    "top1_agree": 1.0,
+    "q_top1_in_ref_top2": 1.0,
+    "q_top1_in_ref_top5": 1.0,
+    "top16_overlap": 0.9899,
+    "mean_ref_top1_top2_margin": 29.507,
+    "agree_by_margin": {
+     "0-0.25": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "0.25-0.5": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "0.5-1.0": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "1.0-2.0": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "2.0-inf": {
+      "rows": 512,
+      "top1_agree": 1.0
+     }
+    },
+    "ref_top1_is_source_token": 1.0
+   },
+   "token_like_rho1.0": {
+    "rows": 512,
+    "min_row_cosine": 0.997252,
+    "mean_row_cosine": 0.99888,
+    "rel_logit_err": 0.041468,
+    "top1_agree": 1.0,
+    "q_top1_in_ref_top2": 1.0,
+    "q_top1_in_ref_top5": 1.0,
+    "top16_overlap": 0.9872,
+    "mean_ref_top1_top2_margin": 29.096,
+    "agree_by_margin": {
+     "0-0.25": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "0.25-0.5": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "0.5-1.0": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "1.0-2.0": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "2.0-inf": {
+      "rows": 512,
+      "top1_agree": 1.0
+     }
+    },
+    "ref_top1_is_source_token": 1.0
+   },
+   "token_like_rho1.5": {
+    "rows": 512,
+    "min_row_cosine": 0.996826,
+    "mean_row_cosine": 0.998617,
+    "rel_logit_err": 0.047579,
+    "top1_agree": 1.0,
+    "q_top1_in_ref_top2": 1.0,
+    "q_top1_in_ref_top5": 1.0,
+    "top16_overlap": 0.981,
+    "mean_ref_top1_top2_margin": 28.658,
+    "agree_by_margin": {
+     "0-0.25": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "0.25-0.5": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "0.5-1.0": {
+      "rows": 0,
+      "top1_agree": null
+     },
+     "1.0-2.0": {
+      "rows": 1,
+      "top1_agree": 1.0
+     },
+     "2.0-inf": {
+      "rows": 511,
+      "top1_agree": 1.0
+     }
+    },
+    "ref_top1_is_source_token": 0.998
+   }
+  }
+ },
+ "dflash2_int4_body": {
+  "modules_quantized": 45,
+  "int4_shard_sha256": "635c656977b2871fa872dd42042ceb9ba3b415154dd242dbf4494e3c0fc6bc63",
+  "rest_shard_sha256": "4ac0c38d62518e5bdd33b6c712b914805ef70c8101097dc19242c1e5613a5bc5",
+  "source_shard_sha256": "67fc76d68dc5a9415511a4f394ef744d67510cd20e93b37cc2cc7d28e4bab65c",
+  "bytes": {
+   "body_bf16": 3329228800,
+   "body_int4": 885401600,
+   "ratio": 3.76,
+   "rest_bf16": 519580160,
+   "fc_bf16": 262144000,
+   "selector_codebooks_bf16": 254279680
+  },
+  "module_probe_count": 45,
+  "probe_relative_output_error_min": 0.07518,
+  "probe_relative_output_error_max": 0.08009,
+  "probe_min_row_cosine_min": 0.99506,
+  "build_seconds": 2211.7
+ },
+ "note": "The reduced head and the INT4 body are RTN-style HF-INT4-G16 exports, not GPTQ. The CPU probes use stand-in hidden states; the GPU arms are the only acceptance and speed evidence."
+}

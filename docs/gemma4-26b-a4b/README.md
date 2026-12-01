@@ -1,0 +1,46 @@
+# Gemma-4-26B-A4B-it on Intel Arc Pro B70
+
+This directory is the family hub for Gemma-4-26B-A4B-it serving on this hardware. One route is measured. It is
+a capacity-and-quality study of a 26B-total / 4B-active MoE in the HF-INT4-G16 v2 generation, not a tuned
+production recipe, and it carries a disclosed quality shortfall rather than a clean pass.
+
+## Choose a route
+
+| Route | Hardware | Artifact and serving goal | Start here |
+|---|---|---|---|
+| vLLM XPU, HF-INT4-G16 v2 MoE Full-H GPTQ | One B70 | MoE in `hf_int4_g16/2` at a 32,768-token context with fp8 KV: offline KL beats RTN on three domains, the export is bit-verified, and all 205 linear modules plus 30 expert namespaces serve on the native backend | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-moe-gptq-20261130/SUMMARY.md), catalog record `gemma4-26b-a4b-vllm-hf-int4-g16-moe-gptq-32k-20261130` |
+
+## Measured shape to quote
+
+| Field | Value |
+|---|---|
+| Base model | `google/gemma-4-26B-A4B-it` revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52` |
+| Architecture | 30 layers (5 full-attention, 25 sliding), hidden 2,816, 128 experts at expert-intermediate 704 |
+| Quantization | `hf_int4_g16/2`, `full_h_uncentered_gptq_v1`: 205 dense linears plus 11,520 expert matrices, with 943 of 3,840 experts on RTN because they fell below the 2,816-token threshold |
+| Decode, 256 output tokens, n=3 medians | 78.49 / 24.18 / 10.90 tok/s at depth 0 / 8K / 32K |
+| Offline causal KL versus RTN W4A16 | −34.1% WT2, −38.3% code, −56.9% OOD chat; paired 95% CIs exclude zero on all three |
+| Deterministic battery | 20/26, with four post-tool synthesis misses after correct parsed calls |
+
+## Do not mix
+
+- The 0K decode rate with deep-context rates. The 32K cell is prefill-dominated (235 s TTFT) and decodes at
+  10.90 tok/s; quoting 78.49 as "the model's speed" describes a different workload.
+- The offline W4A8 KL rows with served behaviour. The served-versus-offline PPL parity gate fails at 11.19%
+  WT2 and 5.12% code with an unexplained cause, so the simulator is not a proxy for the served engine.
+- This MoE row with the dense Qwen3.8-27B rows. Different model, different quantization inventory, different
+  context limit, different sampling source.
+- Its 20/26 battery with a clean quality pass. There is no per-item diff against an incumbent route and no
+  logit drift for this artifact yet.
+
+## Claim boundary
+
+One host, one card at 230 W, single stream, one artifact, one generation, and a live window that overlapped one
+niced CPU core on the host. The route is provisional: the calibration-corpus builder and the negative-loading
+tests are not republished here, and no second family has passed the same gates, so nothing on this page is a
+general-format claim.
+
+## Related authorities
+
+- Measurement and release gates: [BENCHMARK-FORMAT.md](../BENCHMARK-FORMAT.md)
+- Image and patch compatibility: [IMAGE-AND-PATCH-MATRIX.md](../IMAGE-AND-PATCH-MATRIX.md)
+- Generated numeric view: [BENCHMARK-CATALOG.md](../BENCHMARK-CATALOG.md)

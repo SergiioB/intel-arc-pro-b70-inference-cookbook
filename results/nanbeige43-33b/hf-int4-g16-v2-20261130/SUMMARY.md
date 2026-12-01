@@ -19,7 +19,7 @@ Sanitized public receipt bundle for the guarded Full-H GPTQ `Nanbeige4.3-33B-HF-
 
 ## Gate 1 — offline causal KL
 
-Gate 1 **passed** on all **364/364** quantized modules. Solver-mode counts were exactly `{"gptq_default": 364}`; non-default solver projections and guard triggers were both **0**. No `[GUARD]` log lines were emitted.
+Gate 1 **passed**; **364/364** modules quantized. Solver-mode counts were exactly `{"gptq_default": 364}`; non-default solver projections and guard triggers were both **0**. No `[GUARD]` log lines were emitted.
 
 | Arm | WT2 KL | WT2 PPL | WT2 top-1 | Code KL | Code PPL | Code top-1 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -28,7 +28,7 @@ Gate 1 **passed** on all **364/364** quantized modules. Solver-mode counts were 
 | V2 GPTQ W4A16 | **0.04773477** | 33.71318 | 90.75% | **0.04581473** | 6.70735 | 92.47% |
 | V2 GPTQ W4A8 | **0.06442728** | 34.62249 | 89.29% | **0.05382004** | 6.77954 | 91.88% |
 
-Versus RTN W4A16, V2 GPTQ W4A16 reduced WT2 KL by **62.6%** and code KL by **61.7%**; V2 GPTQ W4A8 reduced WT2 KL by **49.6%** and code KL by **54.9%**. The paired 95% block-bootstrap confidence intervals exclude zero:
+Versus RTN W4A16, V2 GPTQ W4A16 reduced WT2 KL by **62.6%** and code KL by **61.7%**; V2 GPTQ W4A8 reduced WT2 KL by **49.6%** and code KL by **55.0%**. The paired 95% block-bootstrap confidence intervals exclude zero:
 
 | Comparison | Domain | Delta KL | 95% block CI | Gate |
 |---|---|---:|---:|---|
@@ -54,8 +54,8 @@ In this guarded `f55e547` run, the same tensor solved cleanly under `gptq_defaul
 | Triton fallback count | **0**, including the wide `K=22016` down-projection coverage check |
 | Server startup | 121 s |
 | Tool parser smoke | PASS, `qwen3_coder`, one parsed `get_weather` call |
-| WT2 served/offline W4A8 PPL | **34.42264 / 34.62249**, relative delta **0.5772%** (about 0.577%; often rounded as 34.423 vs 34.622) |
-| Code served/offline W4A8 PPL | **6.79728 / 6.77954**, relative delta **0.2617%** (about 0.262%; often rounded as 6.797 vs 6.780) |
+| WT2 served/offline W4A8 PPL | **34.42264 / 34.62249**, relative delta **0.5772%** |
+| Code served/offline W4A8 PPL | **6.79728 / 6.77954**, relative delta **0.2617%** |
 | PPL parity gate | PASS at tolerance 1% |
 
 The intermediate per-layer export artifacts were cleaned after verification: 52 files, 16,337,158,928 bytes. That cleanup is evidence management only; it does not affect the exported checkpoint verification above.
@@ -90,8 +90,8 @@ Input pinning passed: prompts exact copy PASS and model-card sampling preset mat
 | Depth | Reps | Prompt tokens | TTFT s | TTFT-derived prefill tok/s | Decode tok/s | Decode W | J/token | act MHz mean | End C |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 3 | 92 | 0.101 | 908.8 | **27.63** | 230.2 | 8.332 | 2,552.65 | 69 |
-| 8K | 3 | 8,002 | 4.351 | 1,839.19 (1,839.2 rounded) | **26.35** | 229.7 | 8.718 | 2,531.5 | 70 |
-| 32K | 3 | 32,578 | 27.854 | 1,169.61 (1,169.6 rounded) | **23.19** | 229.7 | 9.908 | 2,445.93 | 73 |
+| 8K | 3 | 8,002 | 4.351 | 1,839.19 | **26.35** | 229.7 | 8.718 | 2,531.5 | 70 |
+| 32K | 3 | 32,578 | 27.854 | 1,169.61 | **23.19** | 229.7 | 9.908 | 2,445.93 | 73 |
 
 TTFT-derived prefill is `usage.prompt_tokens / TTFT`; it is not isolated engine-native prefill. Decode uses the streamed observer `(completion_tokens - 1) / (last_stream_token_time - first_stream_token_time)`. The comparison divisor `28.87 tok/s` sometimes used for the older compressed-tensors W4A16 row is a useful speed reference, not a bit-identical workload shape: this run uses the HF-INT4-G16 GPTQ export, model-card sampling with thinking enabled, 512 maximum output tokens, max length 36,864, fp8 KV, one stream, and per-request energy/frequency observation.
 
@@ -121,11 +121,14 @@ These SHA-256 values identify the unsanitized measurement receipts used to creat
 | `corpus_verify.json` | `e5dace76a8864c91184c5121feeffe0fc6449df7a33d3989507f061be97ba8ee` |
 | `depth_input_verify.json` | `4d2df894c677ffc63d8be561280f2ed7597cda25edd448b97d93b4198dafb005` |
 | `layer19_prior_guarded_saturation.json` | `80fb3e55f2a9cb4a65ccdfdb27d17dc635e1083daec855c3b94b5b8559ae841b` |
+| `layer20_down_proj_diagnostic.json` | `7f18a0d4f7027b0369318ceff8217222d4badd40396517586c940eda336aefe6` |
 | `hf_int4_g16_conversion_report.json` | `89266494630e41a8c50798a35e0149f132bc2841719c45a7c67b9840fb18d856` |
 | `server_startup.json` | `b1730cdafc7b1dae1642be70f1468c2d760313e06c66e1e10bd9d2ae8974d049` |
 | `tool_parser_smoke.json` | `d3a6308bb573b107dba73ff8cc693d926f46cf8c33e349c754506102800e9eca` |
 | `stage_layer_cleanup.json` | `432229847c9c333af15b520d619067b6b6f18ba5457134b03be5bfa7dda70443` |
 | `verify_public_hf_checkpoint.log` | `ca754ce5bb0fad6fdf100249b9c5871765a8524c4bdd09579c9aeab16c23923c` |
+
+The layer-19 forensics above draw on two per-tensor diagnostic receipts. `layer20_down_proj_diagnostic.json` (the file name counts layers from 1; the tensor is `model.layers.19.mlp.down_proj.weight`) holds the prior run's `gptq_sqnr_db = -11.464177184859544`. `layer19_prior_guarded_saturation.json` holds the `99.120343%` saturation share and this run's `guarded_current` diagnostics (`down_proj_absq_ge7_pct`, q-code histogram, packed/d_row hashes).
 
 ## Claim boundary
 
