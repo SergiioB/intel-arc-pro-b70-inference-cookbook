@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Serve unmodified thinkingmachines/Inkling-2-Mini on one Intel Arc Pro B70 with vLLM XPU + vllm-inkling2-xpu.
+# Serve unmodified thinkingmachines/Inkling-2-Mini (or drop-in caveman-so/caveling-2-mini@682ec7d2) on one Intel Arc Pro B70 with vLLM XPU + vllm-inkling2-xpu.
 #
 # Usage:
 #   VLLM_BIN=/path/to/venv/bin/vllm MODEL=/path/to/Inkling-2-Mini \
