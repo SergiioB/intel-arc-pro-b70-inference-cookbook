@@ -45,7 +45,7 @@ These numbers do not test quantization quality. The 2026-11-30 corpus rows have 
 
 ## Host note
 
-Arm B's served-perplexity check and depth cells overlapped a container running CPU-only tests on the same image (08:37:37Z to 08:44:27Z; load average 3.1 to 3.4, against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation cannot produce a 2.4x gain, and the card-side energy per 8K cell, which does not depend on client timing, fell from 5,173 to 5,303 J in the fp8 arms to 2,982 to 3,014 J in arm B. A clean B repeat was scripted but never launched: its launcher failed with `Permission denied` because the script was not executable.
+Arm B's served-perplexity check and depth cells overlapped a container running CPU-only tests on the same image (08:37:37Z to 08:44:27Z; load average 3.1 to 3.4, against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation cannot produce a 2.4x gain, and the card-side energy per 8K cell, which does not depend on client timing, fell from 5,173–5,303 J in the fp8 arms to 2,982–3,014 J in arm B. A clean B repeat was scripted but never launched: its launcher failed with `Permission denied` because the script was not executable.
 
 ## Not tested
 
