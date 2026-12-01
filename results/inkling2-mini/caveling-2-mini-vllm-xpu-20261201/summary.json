@@ -1,0 +1,373 @@
+{
+  "measured_at": "2026-12-01",
+  "model": {
+    "repo": "caveman-so/caveling-2-mini",
+    "revision": "682ec7d2bd688d0e0195ef1f851f141940588a37",
+    "base_model": "thinkingmachines/Inkling-2-Mini@ed40e7da625f594fc9c4990f5f66be24873c22d7",
+    "tensor_census": {
+      "model_safetensors_count": 1244,
+      "model_safetensors_dtypes": {
+        "F32": 154,
+        "BF16": 994,
+        "F8_E4M3": 48,
+        "U8": 48
+      },
+      "mtp_safetensors_count": 54,
+      "mtp_safetensors_dtypes": {
+        "BF16": 54
+      }
+    }
+  },
+  "hardware": {
+    "gpu_model": "Intel Arc Pro B70",
+    "gpu_count": 1,
+    "vram_gib_per_gpu": 32,
+    "power_cap_w": 230,
+    "card_role": "display-sharing card0 (desktop VRAM ~5.1-5.3 GiB; display-adapted gpu_memory_utilization=0.80)"
+  },
+  "stack": {
+    "vllm_xpu": "vllm-0.34.0rc1.dev1133+g647a76866.xpu",
+    "plugin": "mgaruccio/vllm-inkling2-xpu@2e9d28b04ff23f5d9996a221ffaa0ae3a440d8f9",
+    "patches_and_flags": [
+      "PR #69186 (XPU FP32 lm_head fast path)",
+      "INK2_CUTLASS_MOE=1 (AOT bmg_g31 native NVFP4/MXFP8 CUTLASS Xe2)",
+      "INK2_HYBRID_PREFIX_SDPA=1 (chunked oneDNN prefix SDPA)",
+      "INK2_ESIMD_DECODE_ATTN=1 (SWA_SPLITS=16, FULL_SPLITS=128)",
+      "DSpark k=7 (--speculative-config {\"method\":\"dspark\",\"num_speculative_tokens\":7})",
+      "FP8 E4M3 KV (--kv-cache-dtype fp8)",
+      "--max-num-batched-tokens 1024 --max-num-seqs 1 --block-size 64",
+      "--no-enable-prefix-caching -cc.mode=none -cc.cudagraph_mode=FULL_DECODE_ONLY",
+      "--reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling"
+    ]
+  },
+  "server_profiles": {
+    "text_fp8": {
+      "max_model_len": 73728,
+      "model_load_gib": 18.34,
+      "model_load_s": 8.18,
+      "kv_cache_gib": 4.93,
+      "kv_cache_tokens": 113715,
+      "max_concurrency_reported": 1.54,
+      "engine_vram_mib": 25653.6,
+      "desktop_vram_mib": 5303.5,
+      "peak_temp_c": 76
+    },
+    "vision_fp8": {
+      "max_model_len": 65536,
+      "model_load_gib": 18.93,
+      "model_load_s": 17.83,
+      "kv_cache_gib": 4.16,
+      "kv_cache_tokens": 89662,
+      "max_concurrency_reported": 1.37,
+      "engine_vram_mib": 25809.5,
+      "desktop_vram_mib": 5054.6,
+      "peak_temp_c": 58
+    }
+  },
+  "prefix_cache_hits_max_delta": 0.0,
+  "ladder_effort_0_9": {
+    "0": {
+      "n": 3,
+      "prompt_tokens_min": 163,
+      "prompt_tokens_max": 176,
+      "completion_tokens_median": 2048,
+      "reasoning_tokens_median": 1022,
+      "content_tokens_median": 1021,
+      "non_empty_answers": 3,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "decode_tok_s_median": 92.74,
+      "decode_tok_s_min": 84.15,
+      "decode_tok_s_max": 95.43,
+      "ttft_s_median": 0.216,
+      "cold_input_tok_s_median": 783.1,
+      "ttfa_s_median": 22.287,
+      "spec_acceptance_len_median": 3.043,
+      "spec_accept_rate_median": 0.2919,
+      "spec_accepted_over_proposed": [
+        "1396/4571",
+        "1377/4718",
+        "1299/5243"
+      ],
+      "decode_j_per_tok_median": 2.418,
+      "decode_avg_w_median": 224.3,
+      "temp_c_min": 56,
+      "temp_c_max": 75
+    },
+    "8k": {
+      "n": 3,
+      "prompt_tokens_min": 9272,
+      "prompt_tokens_max": 9280,
+      "completion_tokens_median": 2048,
+      "reasoning_tokens_median": 1445,
+      "content_tokens_median": 598,
+      "non_empty_answers": 2,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "decode_tok_s_median": 86.04,
+      "decode_tok_s_min": 68.19,
+      "decode_tok_s_max": 99.82,
+      "ttft_s_median": 3.185,
+      "cold_input_tok_s_median": 2911.3,
+      "ttfa_s_median": 26.977,
+      "spec_acceptance_len_median": 2.883,
+      "spec_accept_rate_median": 0.269,
+      "spec_accepted_over_proposed": [
+        "1161/6216",
+        "1443/4249",
+        "1337/4970"
+      ],
+      "decode_j_per_tok_median": 2.624,
+      "decode_avg_w_median": 224.4,
+      "temp_c_min": 57,
+      "temp_c_max": 75
+    },
+    "32k": {
+      "n": 3,
+      "prompt_tokens_min": 39050,
+      "prompt_tokens_max": 39057,
+      "completion_tokens_median": 2048,
+      "reasoning_tokens_median": 1895,
+      "content_tokens_median": 148,
+      "non_empty_answers": 3,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "decode_tok_s_median": 67.24,
+      "decode_tok_s_min": 64.14,
+      "decode_tok_s_max": 74.44,
+      "ttft_s_median": 14.096,
+      "cold_input_tok_s_median": 2770.6,
+      "ttfa_s_median": 44.512,
+      "spec_acceptance_len_median": 2.359,
+      "spec_accept_rate_median": 0.1941,
+      "spec_accepted_over_proposed": [
+        "1264/5488",
+        "1143/6328",
+        "1181/6083"
+      ],
+      "decode_j_per_tok_median": 3.406,
+      "decode_avg_w_median": 229.0,
+      "temp_c_min": 57,
+      "temp_c_max": 76
+    },
+    "64k": {
+      "n": 3,
+      "prompt_tokens_min": 65623,
+      "prompt_tokens_max": 65630,
+      "completion_tokens_median": 2048,
+      "reasoning_tokens_median": 1398,
+      "content_tokens_median": 645,
+      "non_empty_answers": 2,
+      "finish_reasons": [
+        "length",
+        "length",
+        "length"
+      ],
+      "decode_tok_s_median": 71.21,
+      "decode_tok_s_min": 56.98,
+      "decode_tok_s_max": 77.26,
+      "ttft_s_median": 25.849,
+      "cold_input_tok_s_median": 2538.9,
+      "ttfa_s_median": 54.47,
+      "spec_acceptance_len_median": 2.602,
+      "spec_accept_rate_median": 0.2289,
+      "spec_accepted_over_proposed": [
+        "1335/4991",
+        "1069/6853",
+        "1261/5509"
+      ],
+      "decode_j_per_tok_median": 3.23,
+      "decode_avg_w_median": 229.9,
+      "temp_c_min": 57,
+      "temp_c_max": 76
+    }
+  },
+  "ladder_effort_0_2": {
+    "0": {
+      "n": 3,
+      "prompt_tokens_min": 171,
+      "prompt_tokens_max": 179,
+      "completion_tokens_median": 1521,
+      "reasoning_tokens_median": 469,
+      "content_tokens_median": 1045,
+      "non_empty_answers": 3,
+      "finish_reasons": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "decode_tok_s_median": 97.81,
+      "decode_tok_s_min": 93.86,
+      "decode_tok_s_max": 121.27,
+      "ttft_s_median": 0.224,
+      "cold_input_tok_s_median": 762.8,
+      "ttfa_s_median": 16.451,
+      "spec_acceptance_len_median": 3.167,
+      "spec_accept_rate_median": 0.3096,
+      "spec_accepted_over_proposed": [
+        "1059/2499",
+        "1194/3857",
+        "1023/3493"
+      ],
+      "decode_j_per_tok_median": 2.286,
+      "decode_avg_w_median": 223.9,
+      "temp_c_min": 57,
+      "temp_c_max": 74
+    },
+    "8k": {
+      "n": 3,
+      "prompt_tokens_min": 9266,
+      "prompt_tokens_max": 9275,
+      "completion_tokens_median": 1955,
+      "reasoning_tokens_median": 726,
+      "content_tokens_median": 1317,
+      "non_empty_answers": 3,
+      "finish_reasons": [
+        "stop",
+        "length",
+        "stop"
+      ],
+      "decode_tok_s_median": 102.08,
+      "decode_tok_s_min": 87.75,
+      "decode_tok_s_max": 109.86,
+      "ttft_s_median": 3.124,
+      "cold_input_tok_s_median": 2967.9,
+      "ttfa_s_median": 23.172,
+      "spec_acceptance_len_median": 3.429,
+      "spec_accept_rate_median": 0.347,
+      "spec_accepted_over_proposed": [
+        "1261/4550",
+        "1450/4179",
+        "1424/3710"
+      ],
+      "decode_j_per_tok_median": 2.208,
+      "decode_avg_w_median": 225.4,
+      "temp_c_min": 56,
+      "temp_c_max": 74
+    }
+  },
+  "quality_pass_count": "8/8",
+  "quality_tasks": [
+    {
+      "task": "arith_17x23",
+      "passed": true,
+      "prompt_tokens": 28,
+      "completion_tokens": 41,
+      "reasoning_tokens": 33,
+      "content_tokens": 1,
+      "ttft_s": 0.181,
+      "ttfa_s": 0.457,
+      "decode_tok_s": 162.34,
+      "spec_acceptance_len": 4.2,
+      "spec_accepted_over_proposed": "32/70",
+      "detail": "ans='391'"
+    },
+    {
+      "task": "arith_20m9p3",
+      "passed": true,
+      "prompt_tokens": 31,
+      "completion_tokens": 47,
+      "reasoning_tokens": 39,
+      "content_tokens": 1,
+      "ttft_s": 0.184,
+      "ttfa_s": 0.525,
+      "decode_tok_s": 147.52,
+      "spec_acceptance_len": 4.0,
+      "spec_accepted_over_proposed": "36/84",
+      "detail": "ans='14'"
+    },
+    {
+      "task": "string_reverse_count",
+      "passed": true,
+      "prompt_tokens": 58,
+      "completion_tokens": 325,
+      "reasoning_tokens": 298,
+      "content_tokens": 20,
+      "ttft_s": 0.185,
+      "ttfa_s": 2.718,
+      "decode_tok_s": 127.89,
+      "spec_acceptance_len": 3.904,
+      "spec_accepted_over_proposed": "241/581",
+      "detail": "parsed={'reversed': 'egamelttab', 'r_count': 3}"
+    },
+    {
+      "task": "code_is_prime",
+      "passed": true,
+      "prompt_tokens": 52,
+      "completion_tokens": 237,
+      "reasoning_tokens": 125,
+      "content_tokens": 105,
+      "ttft_s": 0.192,
+      "ttfa_s": 1.784,
+      "decode_tok_s": 148.2,
+      "spec_acceptance_len": 4.686,
+      "spec_accepted_over_proposed": "188/357",
+      "detail": "got={0: False, 1: False, 2: True, 3: True, 4: False, 17: True, 25: False, 97: True, 100: False}"
+    },
+    {
+      "task": "structured_tool_call",
+      "passed": true,
+      "prompt_tokens": 177,
+      "completion_tokens": 90,
+      "reasoning_tokens": 42,
+      "content_tokens": 0,
+      "ttft_s": 0.216,
+      "ttfa_s": 0.679,
+      "decode_tok_s": 192.26,
+      "spec_acceptance_len": 6.0,
+      "spec_accepted_over_proposed": "75/105",
+      "detail": "name=get_gpu_status args={'card_index': 0, 'include_vram': True}"
+    },
+    {
+      "task": "needle_32k",
+      "passed": true,
+      "prompt_tokens": 32763,
+      "completion_tokens": 77,
+      "reasoning_tokens": 58,
+      "content_tokens": 12,
+      "ttft_s": 12.873,
+      "ttfa_s": 13.436,
+      "decode_tok_s": 144.16,
+      "spec_acceptance_len": 4.529,
+      "spec_accepted_over_proposed": "60/119",
+      "detail": "ans='CAVELING-32K-7419-OK'"
+    },
+    {
+      "task": "needle_64k",
+      "passed": true,
+      "prompt_tokens": 65531,
+      "completion_tokens": 87,
+      "reasoning_tokens": 68,
+      "content_tokens": 12,
+      "ttft_s": 26.625,
+      "ttfa_s": 27.224,
+      "decode_tok_s": 143.85,
+      "spec_acceptance_len": 5.118,
+      "spec_accepted_over_proposed": "70/119",
+      "detail": "ans='CAVELING-64K-8832-OK'"
+    },
+    {
+      "task": "vision_ocr_count",
+      "passed": true,
+      "prompt_tokens": 354,
+      "completion_tokens": 134,
+      "reasoning_tokens": 92,
+      "content_tokens": 35,
+      "ttft_s": 0.451,
+      "ttfa_s": 1.374,
+      "decode_tok_s": 144.23,
+      "spec_acceptance_len": 4.5,
+      "spec_accepted_over_proposed": "105/210",
+      "detail": "parsed={'code': 'CAVELING-B70-4821', 'red_circles': 3, 'blue_squares': 2}"
+    }
+  ]
+}

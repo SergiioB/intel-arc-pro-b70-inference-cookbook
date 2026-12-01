@@ -270,3 +270,39 @@ Deterministic chat/code/JSON/multi-turn and needle-in-a-haystack retrieval suite
   - **Evidence:** [`mgaruccio/b70-inference` results/20261123-inkling2-external-kernels-compare](https://github.com/mgaruccio/b70-inference/tree/main/results/20261123-inkling2-external-kernels-compare).
 - DSpark `k=7` does not produce byte-identical greedy hashes to no-spec; do not claim `drafted == serial`.
 - Capacity probes at `mbt=1024`/`512` (`160K` DSpark and `256K` no-spec) used `g=128` completion tokens and a different scheduler chunk size than the `mbt=2048`, `g=2048`, `n=3` speed ladders; they prove capacity and deep-context throughput under that scheduler profile and are kept separate from the `mbt=2048` tables.
+
+## J. Drop-in Concise-Reasoning Fine-Tune: `caveman-so/caveling-2-mini` (2026-12-01)
+
+[`caveman-so/caveling-2-mini`](https://huggingface.co/caveman-so/caveling-2-mini) (`rev 682ec7d2bd688d0e0195ef1f851f141940588a37`) is a drop-in concise-reasoning fine-tune of `thinkingmachines/Inkling-2-Mini@ed40e7da`. Its `config.json`, `hf_quant_config.json`, `generation_config.json`, `chat_template.jinja`, `tokenizer.json`, and 635.8 MB `mtp.safetensors` DSpark drafter are byte-identical to Inkling 2 Mini; only the 168 BF16 attention projection tensors inside `model-00001-of-00001.safetensors` are updated (`DNR-014` header census verified: 1,244 tensors = 994 `BF16`, 154 `F32`, 48 `F8_E4M3`, 48 `U8`; `mtp.safetensors` = 54 `BF16` tensors). It runs on the exact same `vLLM XPU` + `vllm-inkling2-xpu` + PR `#69186` + CUTLASS Xe2 + ESIMD + Hybrid SDPA + DSpark `k=7` stack with zero engine patches required (`MODEL=/path/to/caveling-2-mini SERVED_NAME=caveling-2-mini`).
+
+### Measured Performance (`1× B70`, 230 W, C1, Cold Cache, Display-Sharing Card)
+
+- **Exact shape:** 1× Intel Arc Pro B70 (display-sharing card with ~5.1–5.3 GiB desktop VRAM; display-adapted `--gpu-memory-utilization 0.80`), `mbt=1024`, `--kv-cache-dtype fp8`, `CTX=73,728` (`113,715` KV tokens / `4.93 GiB` KV, `18.34 GiB` weights, `~1.70 GiB` free VRAM), `INK2_CUTLASS_MOE=1` + `INK2_HYBRID_PREFIX_SDPA=1` + `INK2_ESIMD_DECODE_ATTN=1` + DSpark `k=7`, `--no-enable-prefix-caching` (`0.0` cache hits across all 26 requests), model-card sampling (`temperature=1.0`, `top_p=1.0`, `max_tokens=2048`, `n=3` seeds `4242..4244`).
+- **Evidence:** [`results/inkling2-mini/caveling-2-mini-vllm-xpu-20261201/`](../../results/inkling2-mini/caveling-2-mini-vllm-xpu-20261201/README.md).
+- **Scope note:** Measured on a display-sharing card at `mbt=1024` + FP8 KV + ESIMD + Hybrid SDPA (different scheduler/KV shape from the Nov 22 BF16-KV `mbt=2048` base table in §4A); on a dedicated non-display B70 (`gmu=0.93–0.95`), `mbt=2048` and the full `106K–256K` DSpark / `512K` no-spec envelopes apply because weight and KV geometry are unchanged.
+
+| Effort / Depth | Prompt tok | Median decode (range) | TTFT / Cold in | Median TTFA | Med rsn / ans tok | Non-empty | DSpark acc len (`acc/prop`) | Decode J/tok (W) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `e=0.9` / `0K` | 163–176 | **92.74 tok/s** (84.2–95.4) | 0.216 s / 783 tok/s | 22.29 s | 1,022 / 1,021 | **3/3** | 3.043 (`29.2%`) | 2.42 J/t (224 W) |
+| `e=0.9` / `8K` | 9,272–9,280 | **86.04 tok/s** (68.2–99.8) | 3.185 s / **2,911 tok/s** | 26.98 s | 1,445 / 598 | **2/3** | 2.883 (`26.9%`) | 2.62 J/t (224 W) |
+| `e=0.9` / `32K` | 39,050–39,057 | **67.24 tok/s** (64.1–74.4) | 14.096 s / **2,771 tok/s** | 44.51 s | 1,895 / 148 | **3/3** | 2.359 (`19.4%`) | 3.41 J/t (229 W) |
+| `e=0.9` / `64K` | 65,623–65,630 | **71.21 tok/s** (57.0–77.3) | 25.849 s / **2,539 tok/s** | 54.47 s | 1,398 / 645 | **2/3** | 2.602 (`22.9%`) | 3.23 J/t (230 W) |
+| `e=0.2` / `0K` | 171–179 | **97.81 tok/s** (93.9–121.3) | 0.224 s / 763 tok/s | **16.45 s** (`3/3 stop`) | 469 / 1,045 | **3/3** | 3.167 (`31.0%`) | 2.29 J/t (224 W) |
+| `e=0.2` / `8K` | 9,266–9,275 | **102.08 tok/s** (87.8–109.9) | 3.124 s / **2,968 tok/s** | **23.17 s** (`2/3 stop`) | 726 / 1,317 | **3/3** | 3.429 (`34.7%`) | 2.21 J/t (225 W) |
+
+Across `0K–64K` at `reasoning_effort=0.9` (`max_tokens=2048`), Caveling 2 Mini exited `<think>` early enough to produce non-empty visible answers on **10/12** runs (vs `0/12` for base Inkling 2 Mini on the same synthetic code prompts in the 2,048-token cap), and the unchanged base DSpark `k=7` drafter stayed strongly engaged (`2.36–3.43` tokens/step across the ladder, up to `3.90–6.00` on structured code and tool calls).
+
+### Quality & Capability Gate (`8/8 PASS`, `temperature=0`, `reasoning_effort=0.2`)
+
+| Task | Result | Prompt / Out (rsn / ans) | TTFT / TTFA | Decode / DSpark acc | Verified output |
+|---|---|---:|---:|---:|---|
+| Exact arithmetic (`17 * 23`) | **PASS** | 28 / 41 (33 / 1) | 0.181 s / 0.457 s | 162.3 tok/s / `4.20` (`32/70`) | `391` |
+| Exact arithmetic (`20 - 9 + 3`) | **PASS** | 31 / 47 (39 / 1) | 0.184 s / 0.525 s | 147.5 tok/s / `4.00` (`36/84`) | `14` |
+| String reverse + char count (JSON) | **PASS** | 58 / 325 (298 / 20) | 0.185 s / 2.718 s | 127.9 tok/s / `3.90` (`241/581`) | `{"reversed":"egamelttab","r_count":3}` |
+| Executable Python (`is_prime`) | **PASS** | 52 / 237 (125 / 105) | 0.192 s / 1.784 s | 148.2 tok/s / `4.69` (`188/357`) | `9/9` unit assertions passed |
+| Structured tool call (`inkling` parser) | **PASS** | 177 / 90 (42 / 0) | 0.216 s / 0.679 s | **192.3 tok/s** / **`6.00`** (`75/105`) | `get_gpu_status({"card_index":0,"include_vram":true})` |
+| Needle retrieval @ `32K` (`40%` depth) | **PASS** | 32,763 / 77 (58 / 12) | 12.873 s / 13.436 s | 144.2 tok/s / `4.53` (`60/119`) | `CAVELING-32K-7419-OK` |
+| Needle retrieval @ `64K` (`45%` depth) | **PASS** | 65,531 / 87 (68 / 12) | 26.625 s / 27.224 s | 143.9 tok/s / `5.12` (`70/119`) | `CAVELING-64K-8832-OK` |
+| Multimodal Vision OCR + shape count | **PASS** | 354 / 134 (92 / 35) | 0.451 s / 1.374 s | 144.2 tok/s / `4.50` (`105/210`) | `{"code":"CAVELING-B70-4821","red_circles":3,"blue_squares":2}` |
+
+*(Vision gate ran in a separate Vision + FP8 KV launch: `model_load_gib=18.93`, `kv_cache_gib=4.16`, `89,662` KV tokens at `CTX=65,536`, `mbt=1024`, `u=0.80`.)*
