@@ -25,8 +25,8 @@ Sanitized public receipt. Hostnames, private paths, device-node names and hardwa
 |---|---|---:|---:|---:|---:|---|
 | A control | `fp8`, `native` | 374,213 | 78.48 | 385.8 | **24.21** | 24.24, 24.21, 24.19 |
 | B | KV `auto` | 187,123 | 86.03 | 611.0 | **58.18** | 58.18, 58.05, 58.37 |
-| C | backend `auto` | 374,213 | 78.48 | 387.3 | **24.22** | 24.24, 24.22, 24.21 |
-| A2 control repeat | `fp8`, `native` | 374,213 | 78.32 | 386.3 | **24.19** | (in the JSON) |
+| C | backend `auto` | 374,235 | 78.48 | 387.3 | **24.22** | 24.24, 24.22, 24.21 |
+| A2 control repeat | `fp8`, `native` | 374,235 | 78.32 | 386.3 | **24.19** | (in the JSON) |
 
 Rates in tok/s. Depth 8K is 7,271 prompt tokens; 0K is 71.
 
@@ -41,11 +41,11 @@ Only the KV dtype moved the rate, so the time is in vLLM's fp8 KV path for this 
 | A, C, A2 (`fp8`) | 791.38 | 56.71 | 891.10 / 53.95 |
 | B (`auto`) | 1048.05 | 53.42 | 891.10 / 53.95 |
 
-These numbers do not test quantization quality. The 2026-11-30 corpus rows have no BOS token, and Gemma needs one: the BF16 reference itself scores WT2 perplexity 723 on those rows, and RTN scores lower than BF16. In that regime a small numeric change (the KV dtype) moves WT2 perplexity by a third. The BOS fix is in plugin v0.4.1, and a re-run on a BOS corpus is recorded separately.
+These numbers do not test quantization quality. The 2026-11-30 corpus rows have no BOS token, and Gemma needs one: the BF16 reference itself scores WT2 perplexity 723 on those rows, and RTN scores lower than BF16. In that regime a small numeric change (the KV dtype) moves WT2 perplexity by a third, on a small sample (4 rows, 2,044 scored tokens per domain). The BOS fix is the pending plugin v0.4.1 change (vllm-hf-int4-g16-xpu PR #1). A re-run on a BOS corpus will be recorded as a separate generation and tests this explanation.
 
 ## Host note
 
-Arm B's served-perplexity check and depth cells overlapped a CPU-only test container pinned to one core (load average 3.1 to 3.4, against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation can only slow a cell, so B's rates are a lower bound. A clean B repeat was planned and then stopped to free host RAM. It did not run.
+Arm B's served-perplexity check and depth cells overlapped a container running CPU-only tests on the same image (08:37:37Z to 08:44:27Z; load average 3.1 to 3.4, against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation cannot produce a 2.4x gain, and the card-side energy per 8K cell, which does not depend on client timing, fell from 5,173 to 5,303 J in the fp8 arms to 2,982 to 3,014 J in arm B. A clean B repeat was scripted but never launched: its launcher failed with `Permission denied` because the script was not executable.
 
 ## Not tested
 

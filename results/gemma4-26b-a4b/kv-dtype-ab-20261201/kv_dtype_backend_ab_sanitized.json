@@ -191,7 +191,7 @@
       "role": "plugin backend changed",
       "kv_cache_dtype": "fp8",
       "HF_INT4_G16_BACKEND": "auto",
-      "kv_cache_tokens": 374213,
+      "kv_cache_tokens": 374235,
       "depths": {
         "0": {
           "median_prompt_tokens": 71,
@@ -276,7 +276,7 @@
       "role": "control repeated after the other arms",
       "kv_cache_dtype": "fp8",
       "HF_INT4_G16_BACKEND": "native",
-      "kv_cache_tokens": 374213,
+      "kv_cache_tokens": 374235,
       "depths": {
         "0": {
           "median_prompt_tokens": 71,
@@ -357,7 +357,7 @@
       "raw_server_log_sha256": "4523b846187a8789922ca0d1bc6b5880798b3edd02260fc0774e7ea3881e9d04"
     }
   ],
-  "host_note": "Arm B's served-PPL check and depth cells overlapped a CPU-only pytest container pinned to one core (load average 3.1 to 3.4 against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation can only slow a cell, so B's rates are a lower bound. The planned clean B2 repeat was stopped by the operator to free host RAM and did not run.",
+  "host_note": "Arm B's served-PPL check and depth cells overlapped a container on the same vLLM XPU image running CPU-only tests (08:37:37Z to 08:44:27Z; load average 3.1 to 3.4 against 2.1 to 2.4 for the other arms). The GPU was not shared. A CPU-side perturbation cannot produce a 2.4x gain, and the card-side energy per 8K cell, which does not depend on client timing, fell from 5,173-5,303 J (fp8 arms) to 2,982-3,014 J (arm B). A clean B repeat was scripted but never launched: its launcher failed with 'Permission denied' (the script was not executable).",
   "result": {
     "decode_8k_tok_s": {
       "A_ctrl_fp8_native": 24.21,
@@ -378,7 +378,29 @@
       "A2_ctrl_fp8_native": 386.34
     },
     "cause": "kv_cache_dtype fp8. Changing only the KV dtype to auto moved 8K decode from 24.21 to 58.18 tok/s; changing only the plugin backend changed nothing (24.22). Where inside vLLM's fp8 KV path the time goes was not profiled.",
-    "cost": "auto halves KV capacity: 187,123 tokens (5.71 concurrent 32K requests) against 374,213 (11.42).",
-    "served_ppl": "WT2 served PPL moves from 791 (fp8) to 1048 (auto); code from 56.71 to 53.42. Every arm scored rows without BOS, where the BF16 reference itself has WT2 PPL 723, so these numbers do not test quantization quality. See the BOS re-run."
+    "cost": "auto halves KV capacity: 187,123 tokens (5.71 concurrent 32K requests) against 374,213 to 374,235 (11.42).",
+    "served_ppl": "WT2 served PPL moves from 791 (fp8) to 1048 (auto); code from 56.71 to 53.42. Every arm scored rows without BOS, where the BF16 reference itself has WT2 PPL 723, so these numbers do not test quantization quality. The served-PPL sample is 4 rows per domain (2,044 scored tokens). The BOS re-run tests this explanation.",
+    "energy_8k_cell_j": {
+      "A_ctrl_fp8_native": [
+        5203.55,
+        5270.06,
+        5292.62
+      ],
+      "B_kvauto_native": [
+        2981.82,
+        3004.63,
+        3014.3
+      ],
+      "C_fp8_backendauto": [
+        5172.6,
+        5240.03,
+        5283.22
+      ],
+      "A2_ctrl_fp8_native": [
+        5214.78,
+        5272.46,
+        5302.89
+      ]
+    }
   }
 }
