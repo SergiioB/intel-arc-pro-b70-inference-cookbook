@@ -5968,6 +5968,104 @@
         "commit": "3f9858159dcd3b0058ac2da8a7e23b215bb79fa3",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/3f9858159dcd3b0058ac2da8a7e23b215bb79fa3/results/inkling2-mini/caveling-2-mini-vllm-xpu-20261201/README.md"
       }
+    },
+    {
+      "id": "gemma4-26b-a4b-vllm-hf-int4-g16-v2-chatcal-auto-kv-32k-20261201",
+      "kind": "benchmark",
+      "title": "Gemma-4-26B-A4B-it HF-INT4-G16 v2 (v0.4.1 chat-template GPTQ, auto KV) 32K depth ladder",
+      "summary": "Supersedes gemma4-26b-a4b-vllm-hf-int4-g16-moe-gptq-32k-20261130. Published bit-verified MoE checkpoint (SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31) built and served with vllm-hf-int4-g16-xpu@v0.4.1 (--chat-template corpus, V2_GPTQ_AUTO served parity arm, 970 passed / 1 skipped GPU pytest) on one Arc Pro B70 at 230 W with --kv-cache-dtype auto (DNR-049): 86.04 / 58.24 / 40.49 tok/s decode at 0 / 8K / 32K (GPTQ_2 repeat: 86.02 / 58.24 / 40.56; same-session RTN_ctrl: 85.83 / 58.23 / 40.62), n=3 medians, 256 output tokens, 2.04 / 11.81 / 112.45 J/tok. Offline causal KL vs RTN W4A16 (V2_GPTQ_AUTO): -68.0% WT2, -69.9% Code, -66.7% OOD chat (all paired 95% CIs exclude zero, P(A < B) = 1.000). Served-vs-offline PPL parity PASS across both fresh boots (WT2 0.74%, Code 0.76%, tol 1%). Paired 26-item greedy battery: 20/26 (GPTQ_1 == GPTQ_2, 0 fixed / 0 broken) vs plain RTN 17/26 (3 fixed, 0 broken). Provisional pending independent reproduction and because 6/26 greedy items still miss.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-01",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.4.1 (f24153dd8a19c511a889db622743f049ae06f4a7)"
+      },
+      "model": {
+        "id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "artifact": "https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ (rev f216daa33b3b58263e8f168c53cbbcaf9755dc31)",
+        "quantization": "HF-INT4-G16-GPTQ (full_h_uncentered_gptq_v1, --chat-template, hf_int4_g16/2 xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 28766,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "auto",
+        "cache": "disabled",
+        "note": "same-session interleaved GPTQ_1 -> RTN_ctrl -> GPTQ_2 depth ladder 0/8K/32K on one idle B70 at 230 W; max_num_seqs 8; gpu_memory_utilization 0.90; prefix cache disabled; chunked prefill on; 256 output tokens; prompt_tokens is the 32K cell and metric names carry each depth"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "seed_base": 4242,
+        "note": "Gemma-4 model-card sampling for depth speed; 26-item paired quality battery used greedy decoding with seed 4242"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 86.04,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 58.24,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 40.49,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_0",
+          "value": 0.0689,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 11.9126,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 152.2993,
+          "unit": "s"
+        },
+        {
+          "name": "request_j_per_output_token_depth_0",
+          "value": 2.04,
+          "unit": "J/token"
+        },
+        {
+          "name": "request_j_per_output_token_depth_8k",
+          "value": 11.81,
+          "unit": "J/token"
+        },
+        {
+          "name": "request_j_per_output_token_depth_32k",
+          "value": 112.45,
+          "unit": "J/token"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "a2f9e9ddc5207e74f258f198e7ce1b62e8f29caa",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/a2f9e9ddc5207e74f258f198e7ce1b62e8f29caa/results/gemma4-26b-a4b/hf-int4-g16-v2-20261201/README.md"
+      }
     }
   ]
 }
