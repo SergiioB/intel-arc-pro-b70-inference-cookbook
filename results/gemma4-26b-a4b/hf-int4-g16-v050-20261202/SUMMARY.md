@@ -80,7 +80,7 @@ Both TurboQuant arms break the same two items, `tool.ticket.nested_metadata` and
 
 ## 6. Release-tree check after the compile-cache fix
 
-The campaign ran on plugin tree diff `5ac2e3cb…`. The release tree adds the fix that reads `HF_INT4_G16_MODE` and `HF_INT4_G16_BACKEND` inside the custom op at call time (tree diff `114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa` on the same base). Four boots on the release tree, scored on the same 32,616 positions:
+The campaign ran on plugin tree diff `5ac2e3cb…`. The release tree adds the fix that reads `HF_INT4_G16_MODE` and `HF_INT4_G16_BACKEND` inside the custom op at call time (tree diff `114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa` on the same base). Four boots on the release tree, and one on the final release head, scored on the same 32,616 positions:
 
 | Arm | Compile cache | Result |
 |---|---|---|
@@ -88,10 +88,11 @@ The campaign ran on plugin tree diff `5ac2e3cb…`. The release tree adds the fi
 | `F2_w4a16_warmX` | `F1`'s warm cache | Differs from `F1` at 26,271 positions: WT2 24.69990, Code 12.14026, `long4k` 11.07523. The mode is no longer replayed from the cache |
 | `F3_w4a16_fresh` | its own | Equals `F2` at every position; decode 92.09 / 58.55 / 40.48 tok/s, TTFT 12.27 / 182.10 s at 8K / 32K |
 | `F4_k8v4_defaults_release` | its own | Equals `G3` at every position; decode 89.84 / 78.79 / 68.59 tok/s, TTFT 45.00 s at 32K |
+| `V2_k8v4_defaults_final` | its own | Release head `61ca464` (clean tree), after the adversarial-review fixes. Equals `G3` at 0 of 32,616 differing positions; PPL only |
 
 On this MoE model `w4a16` and `auto` differ by −0.50% WT2 (CI [−1.64%, +0.64%]) and −0.07% at cached `long4k` positions (CI includes 0), with TTFT +2% at 8K. Keep `auto`.
 
-Full GPU test suite on one B70 inside the pinned image: `1064 passed, 1 skipped, 0 failed` in 508 s on the tree of arms `F1`–`F4`, `1066 passed, 1 skipped, 0 failed` in 516 s once the release branch added the XPU-only attention-backend registration and its test, and `1067 passed, 1 skipped, 0 failed` in 500 s at the release head, which adds a compiled-graph test of the call-time mode fix (`campaign_checks.json`; the skip needs a file from the cookbook checkout).
+Full GPU test suite on one B70 inside the pinned image: `1064 passed, 1 skipped, 0 failed` in 508 s on the tree of arms `F1`–`F4`, `1066 passed, 1 skipped, 0 failed` in 516 s once the release branch added the XPU-only attention-backend registration and its test, `1067 passed, 1 skipped, 0 failed` in 500 s once it added a compiled-graph test of the call-time mode fix, and `1072 passed, 1 skipped, 0 failed` in 501 s at the release head `61ca464`, which adds the adversarial-review fixes and their tests. One run in between (`b933552`) failed 1 test that asserted the old `HF_INT4_G16_BIASCORR_MODE` contract; the test was rewritten (`campaign_checks.json`; the skip needs a file from the cookbook checkout).
 
 ## 7. Findings
 

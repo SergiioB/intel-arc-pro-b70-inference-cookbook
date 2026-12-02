@@ -13,9 +13,25 @@
    "result": "1066 passed, 1 skipped, 45 warnings in 515.88s (0:08:35)"
   },
   {
-   "tree": "release/v0.5.0 at 8bf5d308e87bd0fdfaac4814b10a872b1bd8dcd9 (adds the compiled apply() test test_compiled_vllm_apply_follows_env_changes_between_replays; later commits change README only)",
+   "tree": "release/v0.5.0 at 8bf5d308e87bd0fdfaac4814b10a872b1bd8dcd9 (adds the compiled apply() test test_compiled_vllm_apply_follows_env_changes_between_replays)",
    "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
    "result": "1067 passed, 1 skipped, 45 warnings in 500.25s (0:08:20)"
+  },
+  {
+   "tree": "release/v0.5.0 at b933552627033a311f6e544ed47cf600d4239f9e (adds the adversarial-review fixes: per-request prefill fast path, inclusive multimodal ranges, sinks refused, shared attention workspace, env validation before the empty-batch return, HF_INT4_G16_BIASCORR_MODE read per call)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1 failed, 1071 passed, 1 skipped, 45 warnings in 520.07s (0:08:40)",
+   "failure": "tests/test_vllm_plugin_fused.py::test_biascorr_mode_off_passes_true_none asserted the old contract (apply() passes None); rewritten to check the kernel argument per call in e300100"
+  },
+  {
+   "tree": "release/v0.5.0 at 0d25ef159c609ecb95a1dd9e7c0381a1f62d1106 (adds e300100)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1072 passed, 1 skipped, 45 warnings in 567.70s (0:09:27)"
+  },
+  {
+   "tree": "release/v0.5.0 at 61ca46401a7bf30c5310243c8fd12082e69cf4d7 (release head: adds the README and two test-hygiene fixes, 4f81279 and 837f6b4)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1072 passed, 1 skipped, 45 warnings in 501.42s (0:08:21)"
   }
  ],
  "checkpoint_tensor_manifest_check": {

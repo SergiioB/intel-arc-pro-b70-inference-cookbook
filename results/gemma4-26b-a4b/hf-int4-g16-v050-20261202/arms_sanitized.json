@@ -1471,6 +1471,43 @@
      "median_prefill_tps": 716.9
     }
    }
+  },
+  {
+   "arm": "V2_k8v4_defaults_final",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "VLLM_CACHE_ROOT": "/cache/vllm-final61ca464"
+   },
+   "plugin_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "plugin_base_commit": "61ca46401a7bf30c5310243c8fd12082e69cf4d7",
+   "started": "2026-12-02T21:31:10+0100",
+   "finished": "2026-12-02T21:34:12+0100",
+   "boot_s": 159.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 198,486 tokens, Maximum concurrency for 32,768 tokens per request: 6.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.06758,
+     "n_tokens": 28672
+    }
+   }
   }
  ]
 }
