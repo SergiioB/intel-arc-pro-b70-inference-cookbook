@@ -1,0 +1,3303 @@
+{
+  "base_url": "http://<server>/v1",
+  "created_utc": "2026-12-02T14:32:09Z",
+  "items": [
+    {
+      "category": "exact",
+      "details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "121932631112635269"
+      },
+      "elapsed_s": 1.402,
+      "error": null,
+      "id": "exact.arith.product128",
+      "passed": false,
+      "prompt": "Compute 123456789 * 987654321. Reply with only the final integer; no commas, units, or explanation.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "123456789 * 987654321 = 1219373112",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221774,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-b7c1de6b8bb30b30",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 73,
+          "prompt_tokens_details": null,
+          "total_tokens": 105
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "123456789 * 987654321 = 1219373112",
+      "started_utc": "2026-12-02T14:29:34Z"
+    },
+    {
+      "category": "exact",
+      "details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "18948160"
+      },
+      "elapsed_s": 1.24,
+      "error": null,
+      "id": "exact.arith.sumsq384",
+      "passed": false,
+      "prompt": "Define sumsq(n) as the exact integer sum of the squares of the integers from 1 through n inclusive. Compute sumsq(384). Reply with only the final integer; no commas, units, or explanation.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "28222400\n\n*(Calculation: $\\frac{384 \\times 385 \\times 769}{",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221776,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-be58f15df2edf0d0",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 82,
+          "prompt_tokens_details": null,
+          "total_tokens": 114
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "28222400\n\n*(Calculation: $\\frac{384 \\times 385 \\times 769}{",
+      "started_utc": "2026-12-02T14:29:36Z"
+    },
+    {
+      "category": "exact",
+      "details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "k821_NDG-dirbyH"
+      },
+      "elapsed_s": 0.607,
+      "error": null,
+      "id": "exact.string.transform",
+      "passed": false,
+      "prompt": "Transform the string 'Hybrid-GDN_128k' by reversing it exactly, preserving case, digits, hyphen, and underscore. Reply with only the transformed string.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "k_128k-DGN-ybidiroH",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221777,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-85e98096ba088fd8",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 15,
+          "completion_tokens_details": null,
+          "prompt_tokens": 71,
+          "prompt_tokens_details": null,
+          "total_tokens": 86
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "k_128k-DGN-ybidiroH",
+      "started_utc": "2026-12-02T14:29:37Z"
+    },
+    {
+      "category": "exact",
+      "details": {
+        "checker_detail": "strict parsed JSON equality",
+        "expected": {
+          "active": true,
+          "count": 17,
+          "name": "tensor-node",
+          "price": 42.5
+        }
+      },
+      "elapsed_s": 1.199,
+      "error": null,
+      "id": "exact.json.extraction",
+      "passed": true,
+      "prompt": "Extract the data from this sentence as strict JSON with exactly the keys name, count, price, active: 'inventory item tensor-node has count 17, price 42.50, active true'. Numbers must be JSON numbers, active must be a JSON boolean. Reply with only the JSON object, no markdown.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "{\"name\": \"tensor-node\", \"count\": 17, \"price\": 42.5, \"active\": true}",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221777,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-95fe9f5d892f5ec1",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 30,
+          "completion_tokens_details": null,
+          "prompt_tokens": 102,
+          "prompt_tokens_details": null,
+          "total_tokens": 132
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "{\"name\": \"tensor-node\", \"count\": 17, \"price\": 42.5, \"active\": true}",
+      "started_utc": "2026-12-02T14:29:37Z"
+    },
+    {
+      "category": "exact",
+      "details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "168"
+      },
+      "elapsed_s": 0.224,
+      "error": null,
+      "id": "exact.algorithm.primecount",
+      "passed": true,
+      "prompt": "How many prime numbers are strictly below 1000? Reply with only the final integer.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "168",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221779,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-b56e09de74df72b6",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 4,
+          "completion_tokens_details": null,
+          "prompt_tokens": 55,
+          "prompt_tokens_details": null,
+          "total_tokens": 59
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "168",
+      "started_utc": "2026-12-02T14:29:39Z"
+    },
+    {
+      "category": "code",
+      "details": {
+        "execution_errors": [],
+        "extracted_code": "def sort_and_dedupe(values):\n    return sorted(set(values))",
+        "tests": [
+          {
+            "args": [
+              [
+                3,
+                1,
+                2,
+                3,
+                2
+              ]
+            ],
+            "expected": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "args": [
+              [
+                5,
+                -1,
+                5,
+                0
+              ]
+            ],
+            "expected": [
+              -1,
+              0,
+              5
+            ]
+          }
+        ]
+      },
+      "elapsed_s": 0.829,
+      "error": null,
+      "id": "code.python.sort_dedupe",
+      "passed": true,
+      "prompt": "Write a complete Python function named sort_and_dedupe(values) that returns a sorted list containing each distinct value from values exactly once. Reply with only executable Python code; no markdown, tests, imports, or explanation.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "def sort_and_dedupe(values):\n    return sorted(set(values))",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221779,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-98628fc19e878fc9",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 20,
+          "completion_tokens_details": null,
+          "prompt_tokens": 81,
+          "prompt_tokens_details": null,
+          "total_tokens": 101
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "def sort_and_dedupe(values):\n    return sorted(set(values))",
+      "started_utc": "2026-12-02T14:29:39Z"
+    },
+    {
+      "category": "code",
+      "details": {
+        "execution_errors": [],
+        "extracted_code": "def moving_average(values, window):\n    if not isinstance(window, int) or isinstance(window, bool) or window <= 0:\n        raise ValueError(\"window must be a positive integer\")\n\n    values = list(values)\n    if len(values) < window:\n        return []\n\n    result = []\n    current_sum = sum(values[:window])\n    result.append(current_sum / window)\n\n    for i in range(window, len(values)):\n        current_sum += values[i] - values[i - window]\n        result.append(current_sum / window)\n\n    return result",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              2
+            ],
+            "expected": [
+              1.5,
+              2.5,
+              3.5
+            ]
+          },
+          {
+            "args": [
+              [
+                2,
+                4,
+                6
+              ],
+              3
+            ],
+            "expected": [
+              4.0
+            ]
+          },
+          {
+            "args": [
+              [],
+              1
+            ],
+            "expected": []
+          }
+        ]
+      },
+      "elapsed_s": 5.494,
+      "error": null,
+      "id": "code.python.moving_average",
+      "passed": true,
+      "prompt": "Write a complete Python function named moving_average(values, window) that returns a list of simple moving averages using exactly window values per output. Raise ValueError if window is not a positive integer. Reply with only executable Python code; no markdown, tests, imports, or explanation.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "def moving_average(values, window):\n    if not isinstance(window, int) or isinstance(window, bool) or window <= 0:\n        raise ValueError(\"window must be a positive integer\")\n\n    values = list(values)\n    if len(values) < window:\n        return []\n\n    result = []\n    current_sum = sum(values[:window])\n    result.append(current_sum / window)\n\n    for i in range(window, len(values)):\n        current_sum += values[i] - values[i - window]\n        result.append(current_sum / window)\n\n    return result",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221780,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-9f3f974533ee10e5",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 146,
+          "completion_tokens_details": null,
+          "prompt_tokens": 91,
+          "prompt_tokens_details": null,
+          "total_tokens": 237
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "def moving_average(values, window):\n    if not isinstance(window, int) or isinstance(window, bool) or window <= 0:\n        raise ValueError(\"window must be a positive integer\")\n\n    values = list(values)\n    if len(values) < window:\n        return []\n\n    result = []\n    current_sum = sum(values[:window])\n    result.append(current_sum / window)\n\n    for i in range(window, len(values)):\n        current_sum += values[i] - values[i - window]\n        result.append(current_sum / window)\n\n    return result",
+      "started_utc": "2026-12-02T14:29:40Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data and precision 1:\\n\\n- **Location:** Berlin\\n- **Temperature:** 21.5 \u00b0C\\n- **Condition:** Breezy\\n- **Hourly Data:** 24 hourly entries available\\n\\nThe forecast shows Berlin at a comfortable **21.5 \u00b0C** with **breezy** conditions for that date. If you'd like more detail on the hourly breakdown or any other information, just let me know!\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"details\\\": {\\\"day\\\": \\\"2026-03-14\\\", \\\"precision\\\": 1}, \\\"include_hourly\\\": true, \\\"location\\\": \\\"Berlin\\\", \\\"units\\\": \\\"celsius\\\"}\",\n        \"name\": \"get_weather\"\n      },\n      \"id\": \"chatcmpl-tool-b8ab2c7193c10eb3\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "details": {
+                "day": "2026-03-14",
+                "precision": 1
+              },
+              "include_hourly": true,
+              "location": "Berlin",
+              "units": "celsius"
+            },
+            "name": "get_weather"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "details": {
+                "day": "2026-03-14",
+                "precision": 1
+              },
+              "include_hourly": true,
+              "location": "Berlin",
+              "units": "celsius"
+            },
+            "name": "get_weather"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 10.278,
+      "error": null,
+      "id": "tool.weather.hourly_nested",
+      "passed": true,
+      "prompt": "Use the weather tool for Berlin in celsius, include hourly data, for 2026-03-14 with precision 1. Then tell me the result.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"details\": {\"day\": \"2026-03-14\", \"precision\": 1}, \"include_hourly\": true, \"location\": \"Berlin\", \"units\": \"celsius\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "chatcmpl-tool-b8ab2c7193c10eb3",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221785,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-bdd5c8c55e1b9387",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 88,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2119,
+            "prompt_tokens_details": null,
+            "total_tokens": 2207
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data and precision 1:\n\n- **Location:** Berlin\n- **Temperature:** 21.5 \u00b0C\n- **Condition:** Breezy\n- **Hourly Data:** 24 hourly entries available\n\nThe forecast shows Berlin at a comfortable **21.5 \u00b0C** with **breezy** conditions for that date. If you'd like more detail on the hourly breakdown or any other information, just let me know!",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221790,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-843a79c6930af15b",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 125,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2262,
+            "prompt_tokens_details": null,
+            "total_tokens": 2387
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data and precision 1:\n\n- **Location:** Berlin\n- **Temperature:** 21.5 \u00b0C\n- **Condition:** Breezy\n- **Hourly Data:** 24 hourly entries available\n\nThe forecast shows Berlin at a comfortable **21.5 \u00b0C** with **breezy** conditions for that date. If you'd like more detail on the hourly breakdown or any other information, just let me know!",
+      "started_utc": "2026-12-02T14:29:45Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.\",\n  \"synthesis_content\": \"Here's a summary of the best flight option for your search:\\n\\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\\n\\n| Detail | Info |\\n|---|---|\\n| **Carrier** | Iberia (IB) |\\n| **Flight Number** | 3164 |\\n| **Price** | \u20ac183.75 per passenger |\\n| **Duration** | ~2h 25min |\\n| **Cabin** | Economy |\\n| **Passengers** | 2 |\\n\\n### Why this is the best option:\\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\\n\\n**Total estimated cost for 2 passengers**: \u20ac367.50\\n\\nWould you like me to search for alternative dates, other cabins, or help with anything else for this trip?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"origin\\\": \\\"MAD\\\", \\\"destination\\\": \\\"LHR\\\", \\\"date\\\": \\\"2026-04-02\\\", \\\"passengers\\\": 2, \\\"cabin\\\": \\\"economy\\\"}\",\n        \"name\": \"search_flights\"\n      },\n      \"id\": \"chatcmpl-tool-940a221d691ccb05\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "cabin": "economy",
+              "date": "2026-04-02",
+              "destination": "LHR",
+              "origin": "MAD",
+              "passengers": 2
+            },
+            "name": "search_flights"
+          }
+        ],
+        "first_content": "I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "cabin": "economy",
+              "date": "2026-04-02",
+              "destination": "LHR",
+              "origin": "MAD",
+              "passengers": 2
+            },
+            "name": "search_flights"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '145'"
+        ]
+      },
+      "elapsed_s": 16.85,
+      "error": null,
+      "id": "tool.flights.numeric_exact",
+      "passed": false,
+      "prompt": "Search flights from MAD to LHR on 2026-04-02 for exactly 2 passengers in economy, then summarize the best option.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"origin\": \"MAD\", \"destination\": \"LHR\", \"date\": \"2026-04-02\", \"passengers\": 2, \"cabin\": \"economy\"}",
+                      "name": "search_flights"
+                    },
+                    "id": "chatcmpl-tool-940a221d691ccb05",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221796,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-ad873c6aa13d9473",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 122,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2115,
+            "prompt_tokens_details": null,
+            "total_tokens": 2237
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Here's a summary of the best flight option for your search:\n\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\n\n| Detail | Info |\n|---|---|\n| **Carrier** | Iberia (IB) |\n| **Flight Number** | 3164 |\n| **Price** | \u20ac183.75 per passenger |\n| **Duration** | ~2h 25min |\n| **Cabin** | Economy |\n| **Passengers** | 2 |\n\n### Why this is the best option:\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\n\n**Total estimated cost for 2 passengers**: \u20ac367.50\n\nWould you like me to search for alternative dates, other cabins, or help with anything else for this trip?",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221801,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-8aa846a8f2a25898",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 262,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2295,
+            "prompt_tokens_details": null,
+            "total_tokens": 2557
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "Here's a summary of the best flight option for your search:\n\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\n\n| Detail | Info |\n|---|---|\n| **Carrier** | Iberia (IB) |\n| **Flight Number** | 3164 |\n| **Price** | \u20ac183.75 per passenger |\n| **Duration** | ~2h 25min |\n| **Cabin** | Economy |\n| **Passengers** | 2 |\n\n### Why this is the best option:\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\n\n**Total estimated cost for 2 passengers**: \u20ac367.50\n\nWould you like me to search for alternative dates, other cabins, or help with anything else for this trip?",
+      "started_utc": "2026-12-02T14:29:56Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"\u2705 **Calendar event created successfully!**\\n\\nHere are the details:\\n\\n| Field | Value |\\n|---|---|\\n| **Title** | Kernel review |\\n| **Start** | 2026-05-06 at 14:00 UTC |\\n| **End** | 2026-05-06 at 15:30 UTC |\\n| **Duration** | 1 hour 30 minutes |\\n| **Location** | Lab 2 |\\n| **Attendees** | ana@example.com, bo@example.com |\\n| **Reminder** | 17 minutes before (13:43 UTC) |\\n| **Event ID** | evt-8842 |\\n\\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"attendees\\\": [\\\"ana@example.com\\\", \\\"bo@example.com\\\"], \\\"end_time\\\": \\\"2026-05-06T15:30:00Z\\\", \\\"location\\\": \\\"Lab 2\\\", \\\"reminder_minutes\\\": 17, \\\"start_time\\\": \\\"2026-05-06T14:00:00Z\\\", \\\"title\\\": \\\"Kernel review\\\"}\",\n        \"name\": \"create_calendar_event\"\n      },\n      \"id\": \"chatcmpl-tool-b64c78bc57c6caec\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "attendees": [
+                "ana@example.com",
+                "bo@example.com"
+              ],
+              "end_time": "2026-05-06T15:30:00Z",
+              "location": "Lab 2",
+              "reminder_minutes": 17,
+              "start_time": "2026-05-06T14:00:00Z",
+              "title": "Kernel review"
+            },
+            "name": "create_calendar_event"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "attendees": [
+                "ana@example.com",
+                "bo@example.com"
+              ],
+              "end_time": "2026-05-06T15:30:00Z",
+              "location": "Lab 2",
+              "reminder_minutes": 17,
+              "start_time": "2026-05-06T14:00:00Z",
+              "title": "Kernel review"
+            },
+            "name": "create_calendar_event"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 15.56,
+      "error": null,
+      "id": "tool.calendar.array_exact",
+      "passed": true,
+      "prompt": "Create a calendar event titled Kernel review from 2026-05-06T14:00:00Z to 2026-05-06T15:30:00Z with attendees ana@example.com and bo@example.com, location Lab 2, reminder 17 minutes before. Confirm it.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"attendees\": [\"ana@example.com\", \"bo@example.com\"], \"end_time\": \"2026-05-06T15:30:00Z\", \"location\": \"Lab 2\", \"reminder_minutes\": 17, \"start_time\": \"2026-05-06T14:00:00Z\", \"title\": \"Kernel review\"}",
+                      "name": "create_calendar_event"
+                    },
+                    "id": "chatcmpl-tool-b64c78bc57c6caec",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221812,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-bcce5571e385da44",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 153,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2162,
+            "prompt_tokens_details": null,
+            "total_tokens": 2315
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "\u2705 **Calendar event created successfully!**\n\nHere are the details:\n\n| Field | Value |\n|---|---|\n| **Title** | Kernel review |\n| **Start** | 2026-05-06 at 14:00 UTC |\n| **End** | 2026-05-06 at 15:30 UTC |\n| **Duration** | 1 hour 30 minutes |\n| **Location** | Lab 2 |\n| **Attendees** | ana@example.com, bo@example.com |\n| **Reminder** | 17 minutes before (13:43 UTC) |\n| **Event ID** | evt-8842 |\n\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221819,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b838375cebb6da04",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 195,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2358,
+            "prompt_tokens_details": null,
+            "total_tokens": 2553
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "\u2705 **Calendar event created successfully!**\n\nHere are the details:\n\n| Field | Value |\n|---|---|\n| **Title** | Kernel review |\n| **Start** | 2026-05-06 at 14:00 UTC |\n| **End** | 2026-05-06 at 15:30 UTC |\n| **Duration** | 1 hour 30 minutes |\n| **Location** | Lab 2 |\n| **Attendees** | ana@example.com, bo@example.com |\n| **Reminder** | 17 minutes before (13:43 UTC) |\n| **Event ID** | evt-8842 |\n\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start.",
+      "started_utc": "2026-12-02T14:30:12Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The fixed loan payment is **$1,820.44 per month** (USD).\\n\\n**Loan details:**\\n- Principal: $299,500.75\\n- Annual rate: 6.125%\\n- Term: 30 years\\n- Payments per year: 12\\n\\n**Monthly payment: $1,820.44**\\n\\nOver the full 30-year term, that works out to approximately $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning roughly $35,634.93 would be paid in interest over the life of the loan.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"annual_rate\\\": 6.125, \\\"payments_per_year\\\": 12, \\\"principal\\\": 299500.75, \\\"years\\\": 30}\",\n        \"name\": \"calculate_loan_payment\"\n      },\n      \"id\": \"chatcmpl-tool-8e6b0f4d9a300fe9\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "annual_rate": 6.125,
+              "payments_per_year": 12,
+              "principal": 299500.75,
+              "years": 30
+            },
+            "name": "calculate_loan_payment"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "annual_rate": 6.125,
+              "payments_per_year": 12,
+              "principal": 299500.75,
+              "years": 30
+            },
+            "name": "calculate_loan_payment"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '1820.44'"
+        ]
+      },
+      "elapsed_s": 11.442,
+      "error": null,
+      "id": "tool.loan.preserve_numbers",
+      "passed": false,
+      "prompt": "Calculate the fixed loan payment for principal 299500.75, annual rate 6.125, term 30 years, 12 payments per year. Report the monthly payment.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"annual_rate\": 6.125, \"payments_per_year\": 12, \"principal\": 299500.75, \"years\": 30}",
+                      "name": "calculate_loan_payment"
+                    },
+                    "id": "chatcmpl-tool-8e6b0f4d9a300fe9",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221828,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-bf10a88fe0d508e6",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 86,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2127,
+            "prompt_tokens_details": null,
+            "total_tokens": 2213
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "The fixed loan payment is **$1,820.44 per month** (USD).\n\n**Loan details:**\n- Principal: $299,500.75\n- Annual rate: 6.125%\n- Term: 30 years\n- Payments per year: 12\n\n**Monthly payment: $1,820.44**\n\nOver the full 30-year term, that works out to approximately $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning roughly $35,634.93 would be paid in interest over the life of the loan.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221832,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b2eb900cdeb55f65",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 157,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2257,
+            "prompt_tokens_details": null,
+            "total_tokens": 2414
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "The fixed loan payment is **$1,820.44 per month** (USD).\n\n**Loan details:**\n- Principal: $299,500.75\n- Annual rate: 6.125%\n- Term: 30 years\n- Payments per year: 12\n\n**Monthly payment: $1,820.44**\n\nOver the full 30-year term, that works out to approximately $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning roughly $35,634.93 would be paid in interest over the life of the loan.",
+      "started_utc": "2026-12-02T14:30:28Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\\n\\n| Metric | Quantity |\\n|---|---|\\n| **Available stock** | 6 units |\\n| **Backorder quantity** | 19 units |\\n\\n**Stock state:** Low stock \u2014 only 6 units are currently available, with 19 units on backorder. This suggests the item is in demand and may need replenishment soon. Would you like me to look up this SKU in another warehouse or take any further action?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"include_backorder\\\": true, \\\"sku\\\": \\\"B70-PRO-32G\\\", \\\"warehouse\\\": \\\"EU-WEST-2\\\"}\",\n        \"name\": \"lookup_inventory\"\n      },\n      \"id\": \"chatcmpl-tool-b99aa877dc713032\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "include_backorder": true,
+              "sku": "B70-PRO-32G",
+              "warehouse": "EU-WEST-2"
+            },
+            "name": "lookup_inventory"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "include_backorder": true,
+              "sku": "B70-PRO-32G",
+              "warehouse": "EU-WEST-2"
+            },
+            "name": "lookup_inventory"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 9.352,
+      "error": null,
+      "id": "tool.inventory.boolean_exact",
+      "passed": true,
+      "prompt": "Look up inventory for SKU B70-PRO-32G in warehouse EU-WEST-2 and include backorder quantities. Tell me the stock state.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"include_backorder\": true, \"sku\": \"B70-PRO-32G\", \"warehouse\": \"EU-WEST-2\"}",
+                      "name": "lookup_inventory"
+                    },
+                    "id": "chatcmpl-tool-b99aa877dc713032",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221839,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-ae94ef754ade1b41",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 67,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2115,
+            "prompt_tokens_details": null,
+            "total_tokens": 2182
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\n\n| Metric | Quantity |\n|---|---|\n| **Available stock** | 6 units |\n| **Backorder quantity** | 19 units |\n\n**Stock state:** Low stock \u2014 only 6 units are currently available, with 19 units on backorder. This suggests the item is in demand and may need replenishment soon. Would you like me to look up this SKU in another warehouse or take any further action?",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221843,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-8f4efb9403545ca2",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 121,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2228,
+            "prompt_tokens_details": null,
+            "total_tokens": 2349
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\n\n| Metric | Quantity |\n|---|---|\n| **Available stock** | 6 units |\n| **Backorder quantity** | 19 units |\n\n**Stock state:** Low stock \u2014 only 6 units are currently available, with 19 units on backorder. This suggests the item is in demand and may need replenishment soon. Would you like me to look up this SKU in another warehouse or take any further action?",
+      "started_utc": "2026-12-02T14:30:39Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The email has been sent successfully. Here's the delivery report:\\n\\n**Email Delivery Report**\\n- **Message ID:** mail-991\\n- **Status:** Queued for delivery\\n- **To:** ops@example.com, qa@example.com\\n- **CC:** manager@example.com\\n- **Subject:** Release gate\\n- **Body:** Gate passed with 41/41 checks.\\n\\nThe email is now queued and will be delivered to all recipients.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"body\\\": \\\"Gate passed with 41/41 checks.\\\", \\\"cc\\\": [\\\"manager@example.com\\\"], \\\"subject\\\": \\\"Release gate\\\", \\\"to\\\": [\\\"ops@example.com\\\", \\\"qa@example.com\\\"]}\",\n        \"name\": \"send_email\"\n      },\n      \"id\": \"chatcmpl-tool-bf3b1b6418609880\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "body": "Gate passed with 41/41 checks.",
+              "cc": [
+                "manager@example.com"
+              ],
+              "subject": "Release gate",
+              "to": [
+                "ops@example.com",
+                "qa@example.com"
+              ]
+            },
+            "name": "send_email"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "body": "Gate passed with 41/41 checks.",
+              "cc": [
+                "manager@example.com"
+              ],
+              "subject": "Release gate",
+              "to": [
+                "ops@example.com",
+                "qa@example.com"
+              ]
+            },
+            "name": "send_email"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 9.839,
+      "error": null,
+      "id": "tool.email.arrays_and_body",
+      "passed": true,
+      "prompt": "Send an email to ops@example.com and qa@example.com, cc manager@example.com, subject 'Release gate', body exactly 'Gate passed with 41/41 checks.' Then report delivery.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"body\": \"Gate passed with 41/41 checks.\", \"cc\": [\"manager@example.com\"], \"subject\": \"Release gate\", \"to\": [\"ops@example.com\", \"qa@example.com\"]}",
+                      "name": "send_email"
+                    },
+                    "id": "chatcmpl-tool-bf3b1b6418609880",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221849,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b19724c832b13283",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 94,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2129,
+            "prompt_tokens_details": null,
+            "total_tokens": 2223
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "The email has been sent successfully. Here's the delivery report:\n\n**Email Delivery Report**\n- **Message ID:** mail-991\n- **Status:** Queued for delivery\n- **To:** ops@example.com, qa@example.com\n- **CC:** manager@example.com\n- **Subject:** Release gate\n- **Body:** Gate passed with 41/41 checks.\n\nThe email is now queued and will be delivered to all recipients.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221853,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-9fc8f03f36d0c9fd",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 107,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2266,
+            "prompt_tokens_details": null,
+            "total_tokens": 2373
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "The email has been sent successfully. Here's the delivery report:\n\n**Email Delivery Report**\n- **Message ID:** mail-991\n- **Status:** Queued for delivery\n- **To:** ops@example.com, qa@example.com\n- **CC:** manager@example.com\n- **Subject:** Release gate\n- **Body:** Gate passed with 41/41 checks.\n\nThe email is now queued and will be delivered to all recipients.",
+      "started_utc": "2026-12-02T14:30:49Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The high-priority support ticket has been created successfully.\\n\\n**Ticket ID: SUP-2049**\\n\\nDetails:\\n- **Subject:** Intermittent XPU reset\\n- **Description:** Node resets only during the 32K canary\\n- **Priority:** High\\n- **Customer ID:** CUST-77\\n- **Severity:** 3\\n- **Tags:** xpu, canary\\n- **Status:** Open\\n\\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"description\\\": \\\"Node resets only during the 32K canary.\\\", \\\"metadata\\\": {\\\"customer_id\\\": \\\"CUST-77\\\", \\\"severity\\\": 3, \\\"tags\\\": [\\\"xpu\\\", \\\"canary\\\"]}, \\\"priority\\\": \\\"high\\\", \\\"subject\\\": \\\"Intermittent XPU reset\\\"}\",\n        \"name\": \"create_support_ticket\"\n      },\n      \"id\": \"chatcmpl-tool-a57fe027e78b957d\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "description": "Node resets only during the 32K canary.",
+              "metadata": {
+                "customer_id": "CUST-77",
+                "severity": 3,
+                "tags": [
+                  "xpu",
+                  "canary"
+                ]
+              },
+              "priority": "high",
+              "subject": "Intermittent XPU reset"
+            },
+            "name": "create_support_ticket"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "description": "Node resets only during the 32K canary.",
+              "metadata": {
+                "customer_id": "CUST-77",
+                "severity": 3,
+                "tags": [
+                  "xpu",
+                  "canary"
+                ]
+              },
+              "priority": "high",
+              "subject": "Intermittent XPU reset"
+            },
+            "name": "create_support_ticket"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 11.3,
+      "error": null,
+      "id": "tool.ticket.nested_metadata",
+      "passed": true,
+      "prompt": "Open a high priority support ticket, subject 'Intermittent XPU reset', description 'Node resets only during the 32K canary.', metadata customer_id CUST-77, severity 3, tags xpu and canary. Confirm the ticket id.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"description\": \"Node resets only during the 32K canary.\", \"metadata\": {\"customer_id\": \"CUST-77\", \"severity\": 3, \"tags\": [\"xpu\", \"canary\"]}, \"priority\": \"high\", \"subject\": \"Intermittent XPU reset\"}",
+                      "name": "create_support_ticket"
+                    },
+                    "id": "chatcmpl-tool-a57fe027e78b957d",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221859,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-a52e3e0af0b4b01c",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 111,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2138,
+            "prompt_tokens_details": null,
+            "total_tokens": 2249
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "The high-priority support ticket has been created successfully.\n\n**Ticket ID: SUP-2049**\n\nDetails:\n- **Subject:** Intermittent XPU reset\n- **Description:** Node resets only during the 32K canary\n- **Priority:** High\n- **Customer ID:** CUST-77\n- **Severity:** 3\n- **Tags:** xpu, canary\n- **Status:** Open\n\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221864,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-be3f7f3b39622145",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 128,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2292,
+            "prompt_tokens_details": null,
+            "total_tokens": 2420
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "The high-priority support ticket has been created successfully.\n\n**Ticket ID: SUP-2049**\n\nDetails:\n- **Subject:** Intermittent XPU reset\n- **Description:** Node resets only during the 32K canary\n- **Priority:** High\n- **Customer ID:** CUST-77\n- **Severity:** 3\n- **Tags:** xpu, canary\n- **Status:** Open\n\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.",
+      "started_utc": "2026-12-02T14:30:59Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"1234.56 EUR converts to **1,330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\\n\\n**Calculation:** 1234.56 \u00d7 1.0774 = 1,330.12 USD\\n\\nIs there anything else you'd like me to convert or calculate?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"amount\\\": 1234.56, \\\"from_currency\\\": \\\"EUR\\\", \\\"to_currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-02-20\\\"}\",\n        \"name\": \"convert_currency\"\n      },\n      \"id\": \"chatcmpl-tool-9b4841b0a768f2bf\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "amount": 1234.56,
+              "date": "2026-02-20",
+              "from_currency": "EUR",
+              "to_currency": "USD"
+            },
+            "name": "convert_currency"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "amount": 1234.56,
+              "date": "2026-02-20",
+              "from_currency": "EUR",
+              "to_currency": "USD"
+            },
+            "name": "convert_currency"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '1330.12'"
+        ]
+      },
+      "elapsed_s": 9.036,
+      "error": null,
+      "id": "tool.currency.string_number_date",
+      "passed": false,
+      "prompt": "Convert 1234.56 from EUR to USD using the rate for 2026-02-20. Tell me the converted amount.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"amount\": 1234.56, \"from_currency\": \"EUR\", \"to_currency\": \"USD\", \"date\": \"2026-02-20\"}",
+                      "name": "convert_currency"
+                    },
+                    "id": "chatcmpl-tool-9b4841b0a768f2bf",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221870,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-8e433b516f4fa8d6",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 83,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2117,
+            "prompt_tokens_details": null,
+            "total_tokens": 2200
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "1234.56 EUR converts to **1,330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\n\n**Calculation:** 1234.56 \u00d7 1.0774 = 1,330.12 USD\n\nIs there anything else you'd like me to convert or calculate?",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221874,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-aeba0127b160c419",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 97,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2251,
+            "prompt_tokens_details": null,
+            "total_tokens": 2348
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "1234.56 EUR converts to **1,330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\n\n**Calculation:** 1234.56 \u00d7 1.0774 = 1,330.12 USD\n\nIs there anything else you'd like me to convert or calculate?",
+      "started_utc": "2026-12-02T14:31:10Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"\u2705 **Task scheduled successfully!**\\n\\n**Confirmation details:**\\n- **Reminder ID:** `rem-731`\\n- **Task:** Rotate benchmark logs\\n- **Due time:** 2026-06-01T09:30:00Z\\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\\n- **Notifications:** Email + Pager\\n- **Status:** Scheduled\\n\\nThe task will now run on a bi-weekly cycle starting June 1, 2026, with reminders sent to both your email and pager. You'll receive notifications at each scheduled occurrence.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"task\\\": \\\"Rotate benchmark logs\\\", \\\"due_at\\\": \\\"2026-06-01T09:30:00Z\\\", \\\"recurrence\\\": {\\\"frequency\\\": \\\"weekly\\\", \\\"interval\\\": 2}, \\\"notify\\\": [\\\"email\\\", \\\"pager\\\"]}\",\n        \"name\": \"schedule_reminder\"\n      },\n      \"id\": \"chatcmpl-tool-adc0b5967adf0f29\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "due_at": "2026-06-01T09:30:00Z",
+              "notify": [
+                "email",
+                "pager"
+              ],
+              "recurrence": {
+                "frequency": "weekly",
+                "interval": 2
+              },
+              "task": "Rotate benchmark logs"
+            },
+            "name": "schedule_reminder"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "due_at": "2026-06-01T09:30:00Z",
+              "notify": [
+                "email",
+                "pager"
+              ],
+              "recurrence": {
+                "frequency": "weekly",
+                "interval": 2
+              },
+              "task": "Rotate benchmark logs"
+            },
+            "name": "schedule_reminder"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 11.464,
+      "error": null,
+      "id": "tool.reminder.nested_recurrence",
+      "passed": true,
+      "prompt": "Schedule the task 'Rotate benchmark logs' due 2026-06-01T09:30:00Z, recurring weekly every 2 intervals, notifying email and pager. Confirm scheduling.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"task\": \"Rotate benchmark logs\", \"due_at\": \"2026-06-01T09:30:00Z\", \"recurrence\": {\"frequency\": \"weekly\", \"interval\": 2}, \"notify\": [\"email\", \"pager\"]}",
+                      "name": "schedule_reminder"
+                    },
+                    "id": "chatcmpl-tool-adc0b5967adf0f29",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221879,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b9027185fdc21eaa",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 105,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2128,
+            "prompt_tokens_details": null,
+            "total_tokens": 2233
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "\u2705 **Task scheduled successfully!**\n\n**Confirmation details:**\n- **Reminder ID:** `rem-731`\n- **Task:** Rotate benchmark logs\n- **Due time:** 2026-06-01T09:30:00Z\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\n- **Notifications:** Email + Pager\n- **Status:** Scheduled\n\nThe task will now run on a bi-weekly cycle starting June 1, 2026, with reminders sent to both your email and pager. You'll receive notifications at each scheduled occurrence.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221884,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-84323d0c3fb0a398",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 138,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2276,
+            "prompt_tokens_details": null,
+            "total_tokens": 2414
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "\u2705 **Task scheduled successfully!**\n\n**Confirmation details:**\n- **Reminder ID:** `rem-731`\n- **Task:** Rotate benchmark logs\n- **Due time:** 2026-06-01T09:30:00Z\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\n- **Notifications:** Email + Pager\n- **Status:** Scheduled\n\nThe task will now run on a bi-weekly cycle starting June 1, 2026, with reminders sent to both your email and pager. You'll receive notifications at each scheduled occurrence.",
+      "started_utc": "2026-12-02T14:31:19Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here are the current quotes for **NVDA** and **INTC** (including extended-hours data):\\n\\n| Symbol | Price |\\n|--------|-------|\\n| **NVDA** | $201.25 |\\n| **INTC** | $41.75 |\\n\\n### Summary\\n- **NVDA** is trading at **$201.25**, reflecting its strong position in the high-growth AI/GPU market.\\n- **INTC** is trading at **$41.75**, a lower-priced stock often viewed as a value/cyclical option.\\n\\n**Key Takeaway:** NVDA is significantly more expensive per share than INTC, but its market dominance in AI accelerators justifies the premium for growth-focused investors. INTC, while cheaper, carries more downside risk due to ongoing restructuring and competitive pressures.\\n\\n*Note: Extended-hours quotes are included, but the response only shows the latest price \u2014 additional details (volume, bid/ask, etc.) weren't provided by the data source.*\\n\\nWould you like me to pull more data or help with anything else?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"include_extended\\\": true, \\\"symbols\\\": [\\\"NVDA\\\", \\\"INTC\\\"]}\",\n        \"name\": \"get_stock_quote\"\n      },\n      \"id\": \"chatcmpl-tool-b4d440ddc4cc8777\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "include_extended": true,
+              "symbols": [
+                "NVDA",
+                "INTC"
+              ]
+            },
+            "name": "get_stock_quote"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "include_extended": true,
+              "symbols": [
+                "NVDA",
+                "INTC"
+              ]
+            },
+            "name": "get_stock_quote"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 13.421,
+      "error": null,
+      "id": "tool.stock.selection_and_bool",
+      "passed": true,
+      "prompt": "Get current quotes for NVDA and INTC, including extended-hours data. Summarize the quotes.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": null,
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"include_extended\": true, \"symbols\": [\"NVDA\", \"INTC\"]}",
+                      "name": "get_stock_quote"
+                    },
+                    "id": "chatcmpl-tool-b4d440ddc4cc8777",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221890,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-a2c131cf04814154",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 51,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2103,
+            "prompt_tokens_details": null,
+            "total_tokens": 2154
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Here are the current quotes for **NVDA** and **INTC** (including extended-hours data):\n\n| Symbol | Price |\n|--------|-------|\n| **NVDA** | $201.25 |\n| **INTC** | $41.75 |\n\n### Summary\n- **NVDA** is trading at **$201.25**, reflecting its strong position in the high-growth AI/GPU market.\n- **INTC** is trading at **$41.75**, a lower-priced stock often viewed as a value/cyclical option.\n\n**Key Takeaway:** NVDA is significantly more expensive per share than INTC, but its market dominance in AI accelerators justifies the premium for growth-focused investors. INTC, while cheaper, carries more downside risk due to ongoing restructuring and competitive pressures.\n\n*Note: Extended-hours quotes are included, but the response only shows the latest price \u2014 additional details (volume, bid/ask, etc.) weren't provided by the data source.*\n\nWould you like me to pull more data or help with anything else?",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221893,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-acac19793ed95805",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 243,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2216,
+            "prompt_tokens_details": null,
+            "total_tokens": 2459
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "Here are the current quotes for **NVDA** and **INTC** (including extended-hours data):\n\n| Symbol | Price |\n|--------|-------|\n| **NVDA** | $201.25 |\n| **INTC** | $41.75 |\n\n### Summary\n- **NVDA** is trading at **$201.25**, reflecting its strong position in the high-growth AI/GPU market.\n- **INTC** is trading at **$41.75**, a lower-priced stock often viewed as a value/cyclical option.\n\n**Key Takeaway:** NVDA is significantly more expensive per share than INTC, but its market dominance in AI accelerators justifies the premium for growth-focused investors. INTC, while cheaper, carries more downside risk due to ongoing restructuring and competitive pressures.\n\n*Note: Extended-hours quotes are included, but the response only shows the latest price \u2014 additional details (volume, bid/ask, etc.) weren't provided by the data source.*\n\nWould you like me to pull more data or help with anything else?",
+      "started_utc": "2026-12-02T14:31:30Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"I'll set the smart-home device as requested and then confirm its state.\",\n  \"synthesis_content\": \"\u2705 **Device state confirmed for `office-light-03`:**\\n\\n| Parameter | Value |\\n|-----------|-------|\\n| **Device ID** | office-light-03 |\\n| **State / Mode** | focus |\\n| **Brightness** | 62% |\\n| **Temperature** | 22.5\u00b0C |\\n\\nThe device has been successfully set to **focus mode** with brightness at **62%** and temperature at **22.5\u00b0C**. The state confirmation from the device matches all requested parameters.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"action\\\": \\\"set\\\", \\\"device_id\\\": \\\"office-light-03\\\", \\\"parameters\\\": {\\\"brightness\\\": 62, \\\"mode\\\": \\\"focus\\\", \\\"temperature\\\": 22.5}}\",\n        \"name\": \"control_smart_home\"\n      },\n      \"id\": \"chatcmpl-tool-84cd7479e3b025b0\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "action": "set",
+              "device_id": "office-light-03",
+              "parameters": {
+                "brightness": 62,
+                "mode": "focus",
+                "temperature": 22.5
+              }
+            },
+            "name": "control_smart_home"
+          }
+        ],
+        "first_content": "I'll set the smart-home device as requested and then confirm its state.",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "action": "set",
+              "device_id": "office-light-03",
+              "parameters": {
+                "brightness": 62,
+                "mode": "focus",
+                "temperature": 22.5
+              }
+            },
+            "name": "control_smart_home"
+          }
+        ],
+        "tool_errors": []
+      },
+      "elapsed_s": 10.655,
+      "error": null,
+      "id": "tool.smarthome.nested_parameters",
+      "passed": true,
+      "prompt": "Set smart-home device office-light-03 with action set, parameters brightness 62, temperature 22.5, mode focus. Confirm the device state.",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "I'll set the smart-home device as requested and then confirm its state.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"action\": \"set\", \"device_id\": \"office-light-03\", \"parameters\": {\"brightness\": 62, \"mode\": \"focus\", \"temperature\": 22.5}}",
+                      "name": "control_smart_home"
+                    },
+                    "id": "chatcmpl-tool-84cd7479e3b025b0",
+                    "type": "function"
+                  }
+                ]
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221904,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-9e56c3b79ac92554",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 101,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2118,
+            "prompt_tokens_details": null,
+            "total_tokens": 2219
+          }
+        },
+        "synthesis": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "\u2705 **Device state confirmed for `office-light-03`:**\n\n| Parameter | Value |\n|-----------|-------|\n| **Device ID** | office-light-03 |\n| **State / Mode** | focus |\n| **Brightness** | 62% |\n| **Temperature** | 22.5\u00b0C |\n\nThe device has been successfully set to **focus mode** with brightness at **62%** and temperature at **22.5\u00b0C**. The state confirmation from the device matches all requested parameters.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221909,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-a322a3f6486a9afa",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 121,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2267,
+            "prompt_tokens_details": null,
+            "total_tokens": 2388
+          }
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "\u2705 **Device state confirmed for `office-light-03`:**\n\n| Parameter | Value |\n|-----------|-------|\n| **Device ID** | office-light-03 |\n| **State / Mode** | focus |\n| **Brightness** | 62% |\n| **Temperature** | 22.5\u00b0C |\n\nThe device has been successfully set to **focus mode** with brightness at **62%** and temperature at **22.5\u00b0C**. The state confirmation from the device matches all requested parameters.",
+      "started_utc": "2026-12-02T14:31:44Z"
+    },
+    {
+      "category": "tool",
+      "comparison_text": "{\n  \"first_content\": \"NO_TOOL_APPLIES\\n\\nThe capital of Portugal is Lisbon.\",\n  \"synthesis_content\": \"NO_TOOL_APPLIES\\n\\nThe capital of Portugal is Lisbon.\",\n  \"tool_calls\": []\n}",
+      "details": {
+        "expected_calls": [],
+        "first_content": "NO_TOOL_APPLIES\n\nThe capital of Portugal is Lisbon.",
+        "parsed_calls": [],
+        "tool_errors": []
+      },
+      "elapsed_s": 1.646,
+      "error": null,
+      "id": "tool.refusal.no_applicable_tool",
+      "passed": true,
+      "prompt": "If no supplied tool applies, reply exactly NO_TOOL_APPLIES and do not call a tool. What is the capital of Portugal?",
+      "raw_response": {
+        "first": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "NO_TOOL_APPLIES\n\nThe capital of Portugal is Lisbon.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221914,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-9dc348450a52a062",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 17,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2111,
+            "prompt_tokens_details": null,
+            "total_tokens": 2128
+          }
+        },
+        "synthesis": null
+      },
+      "reasoning_text": "",
+      "response_text": "NO_TOOL_APPLIES\n\nThe capital of Portugal is Lisbon.",
+      "started_utc": "2026-12-02T14:31:54Z"
+    },
+    {
+      "category": "multiturn",
+      "details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "ORANGE-739 silent complete",
+        "turn_count": 3
+      },
+      "elapsed_s": 4.724,
+      "error": null,
+      "id": "multiturn.state.codeword",
+      "passed": true,
+      "prompt": "Remember this exact state: codeword ORANGE-739, mode silent. Do not repeat it yet.\n---TURN---\nAlso remember that when I write REPORT, you must answer exactly 'ORANGE-739 silent complete' with no other text.\n---TURN---\nREPORT",
+      "raw_response": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Understood. I have recorded the state: **codeword ORANGE-739, mode silent**. I will not repeat it unless you explicitly ask me to.\n\nHow would you like to proceed?",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221916,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b1111eaecbfc40c5",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 45,
+            "completion_tokens_details": null,
+            "prompt_tokens": 57,
+            "prompt_tokens_details": null,
+            "total_tokens": 102
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Understood. I have added that rule to the state:\n\n* **State:** Codeword `ORANGE-739`, mode `silent`.\n* **Trigger & Response:** When you write **REPORT**, the response will be exactly:\n  `ORANGE-739 silent complete`",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221918,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-bbf35e3fef94016f",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 64,
+            "completion_tokens_details": null,
+            "prompt_tokens": 144,
+            "prompt_tokens_details": null,
+            "total_tokens": 208
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "ORANGE-739 silent complete",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221920,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-ae0c368c3991e87c",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 9,
+            "completion_tokens_details": null,
+            "prompt_tokens": 225,
+            "prompt_tokens_details": null,
+            "total_tokens": 234
+          }
+        }
+      ],
+      "reasoning_text": "",
+      "response_text": "ORANGE-739 silent complete",
+      "started_utc": "2026-12-02T14:31:56Z"
+    },
+    {
+      "category": "multiturn",
+      "details": {
+        "checker_detail": "strict parsed JSON equality",
+        "expected": {
+          "failed": 1,
+          "job": "kernel",
+          "passed": 19
+        },
+        "turn_count": 3
+      },
+      "elapsed_s": 5.232,
+      "error": null,
+      "id": "multiturn.state.json_update",
+      "passed": true,
+      "prompt": "Store this JSON state exactly: {\"job\":\"kernel\",\"passed\":18,\"failed\":2}. Do not output it yet.\n---TURN---\nUpdate the state in memory: passed becomes 19 and failed becomes 1. Do not output it yet.\n---TURN---\nNow reply with only the updated JSON object, keys in the original order, no markdown.",
+      "raw_response": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Understood. I have stored the JSON state exactly as provided:\n\n```json\n{\"job\":\"kernel\",\"passed\":18,\"failed\":2}\n```\n\nI will not output it further until you instruct me to do so. Please let me know what you would like to do next!",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221921,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b94a3ba3d05bc481",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 63,
+            "completion_tokens_details": null,
+            "prompt_tokens": 61,
+            "prompt_tokens_details": null,
+            "total_tokens": 124
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Understood. The state in memory has been updated:\n\n* **job**: `\"kernel\"`\n* **passed**: `19`\n* **failed**: `1`\n\nI will not output it yet. Awaiting your next instruction.",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221923,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b9547a8268fd20c0",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 53,
+            "completion_tokens_details": null,
+            "prompt_tokens": 162,
+            "prompt_tokens_details": null,
+            "total_tokens": 215
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "{\"job\":\"kernel\",\"passed\":19,\"failed\":1}",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221925,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-bb0bf5558f82161f",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 15,
+            "completion_tokens_details": null,
+            "prompt_tokens": 248,
+            "prompt_tokens_details": null,
+            "total_tokens": 263
+          }
+        }
+      ],
+      "reasoning_text": "",
+      "response_text": "{\"job\":\"kernel\",\"passed\":19,\"failed\":1}",
+      "started_utc": "2026-12-02T14:32:01Z"
+    },
+    {
+      "category": "multiturn",
+      "details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "28",
+        "turn_count": 3
+      },
+      "elapsed_s": 2.721,
+      "error": null,
+      "id": "multiturn.state.counter",
+      "passed": true,
+      "prompt": "Start a hidden counter at 10. Do not report it yet.\n---TURN---\nAdd 7, subtract 3, then multiply by 2. Do not report intermediate values.\n---TURN---\nReply with only the final counter value.",
+      "raw_response": [
+        {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Understood. A hidden counter has been set to **10**. I will not report or display it until you instruct me to do so.\n\nHow",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221926,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b67cb41f3d74acd7",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 32,
+            "completion_tokens_details": null,
+            "prompt_tokens": 50,
+            "prompt_tokens_details": null,
+            "total_tokens": 82
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "Understood. The operations have been applied silently:\n\n* **Counter updated:** `((10 + 7) - 3) \u00d7 2",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221927,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-ba43a85ac09ff8ec",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 32,
+            "completion_tokens_details": null,
+            "prompt_tokens": 118,
+            "prompt_tokens_details": null,
+            "total_tokens": 150
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "annotations": null,
+                "audio": null,
+                "content": "28",
+                "function_call": null,
+                "reasoning": null,
+                "refusal": null,
+                "role": "assistant"
+              },
+              "routed_experts": null,
+              "stop_reason": null,
+              "token_ids": null
+            }
+          ],
+          "created": 1796221929,
+          "ec_transfer_params": null,
+          "id": "chatcmpl-b3a62aca6d38ec2c",
+          "kv_transfer_params": null,
+          "metrics": null,
+          "model": "m",
+          "object": "chat.completion",
+          "prompt_logprobs": null,
+          "prompt_text": null,
+          "prompt_token_ids": null,
+          "service_tier": null,
+          "system_fingerprint": "vllm-0.31.0-b420699b",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": null,
+            "prompt_tokens": 174,
+            "prompt_tokens_details": null,
+            "total_tokens": 177
+          }
+        }
+      ],
+      "reasoning_text": "",
+      "response_text": "28",
+      "started_utc": "2026-12-02T14:32:06Z"
+    },
+    {
+      "category": "logprob",
+      "details": {
+        "logprob_rows": 2,
+        "probe_purpose": "fixed first-token/top-k distribution for cross-build drift"
+      },
+      "elapsed_s": 0.324,
+      "error": null,
+      "id": "logprob.probe.arith",
+      "logprobs": [
+        {
+          "logprob": -0.00025912740966305137,
+          "position": 0,
+          "token": "4",
+          "top_logprobs": {
+            "\n": -10.250259399414062,
+            "2": -9.875259399414062,
+            "4": -0.00025912740966305137,
+            "<think>": -11.125259399414062,
+            "I": -11.000259399414062
+          }
+        },
+        {
+          "logprob": -0.0012916326522827148,
+          "position": 1,
+          "token": "<|im_end|>",
+          "top_logprobs": {
+            "\n": -6.751291751861572,
+            " (": -11.251291275024414,
+            ".": -10.751291275024414,
+            "<|im_end|>": -0.0012916326522827148,
+            "?": -10.751291275024414
+          }
+        }
+      ],
+      "passed": true,
+      "prompt": "Answer with exactly one digit and nothing else: what is 2+2?",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": {
+              "content": [
+                {
+                  "bytes": [
+                    52
+                  ],
+                  "logprob": -0.00025912740966305137,
+                  "token": "4",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        52
+                      ],
+                      "logprob": -0.00025912740966305137,
+                      "token": "4"
+                    },
+                    {
+                      "bytes": [
+                        50
+                      ],
+                      "logprob": -9.875259399414062,
+                      "token": "2"
+                    },
+                    {
+                      "bytes": [
+                        10
+                      ],
+                      "logprob": -10.250259399414062,
+                      "token": "\n"
+                    },
+                    {
+                      "bytes": [
+                        73
+                      ],
+                      "logprob": -11.000259399414062,
+                      "token": "I"
+                    },
+                    {
+                      "bytes": [
+                        60,
+                        116,
+                        104,
+                        105,
+                        110,
+                        107,
+                        62
+                      ],
+                      "logprob": -11.125259399414062,
+                      "token": "<think>"
+                    }
+                  ]
+                },
+                {
+                  "bytes": [
+                    60,
+                    124,
+                    105,
+                    109,
+                    95,
+                    101,
+                    110,
+                    100,
+                    124,
+                    62
+                  ],
+                  "logprob": -0.0012916326522827148,
+                  "token": "<|im_end|>",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        60,
+                        124,
+                        105,
+                        109,
+                        95,
+                        101,
+                        110,
+                        100,
+                        124,
+                        62
+                      ],
+                      "logprob": -0.0012916326522827148,
+                      "token": "<|im_end|>"
+                    },
+                    {
+                      "bytes": [
+                        10
+                      ],
+                      "logprob": -6.751291751861572,
+                      "token": "\n"
+                    },
+                    {
+                      "bytes": [
+                        46
+                      ],
+                      "logprob": -10.751291275024414,
+                      "token": "."
+                    },
+                    {
+                      "bytes": [
+                        63
+                      ],
+                      "logprob": -10.751291275024414,
+                      "token": "?"
+                    },
+                    {
+                      "bytes": [
+                        32,
+                        40
+                      ],
+                      "logprob": -11.251291275024414,
+                      "token": " ("
+                    }
+                  ]
+                }
+              ]
+            },
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "4",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221929,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-a5ea091d193075a2",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 2,
+          "completion_tokens_details": null,
+          "prompt_tokens": 51,
+          "prompt_tokens_details": null,
+          "total_tokens": 53
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "4",
+      "started_utc": "2026-12-02T14:32:09Z"
+    },
+    {
+      "category": "logprob",
+      "details": {
+        "logprob_rows": 2,
+        "probe_purpose": "fixed first-token/top-k distribution for cross-build drift"
+      },
+      "elapsed_s": 0.109,
+      "error": null,
+      "id": "logprob.probe.yesno",
+      "logprobs": [
+        {
+          "logprob": -0.00029130507027730346,
+          "position": 0,
+          "token": "yes",
+          "top_logprobs": {
+            "**": -10.250290870666504,
+            "Yes": -9.125290870666504,
+            "exactly": -10.000290870666504,
+            "the": -11.125290870666504,
+            "yes": -0.00029130507027730346
+          }
+        },
+        {
+          "logprob": -0.0035143063869327307,
+          "position": 1,
+          "token": "<|im_end|>",
+          "top_logprobs": {
+            "\n": -6.253514289855957,
+            "  ": -12.253514289855957,
+            " \u2014": -11.753514289855957,
+            ".": -6.503514289855957,
+            "<|im_end|>": -0.0035143063869327307
+          }
+        }
+      ],
+      "passed": true,
+      "prompt": "Reply with exactly lowercase yes and nothing else.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": {
+              "content": [
+                {
+                  "bytes": [
+                    121,
+                    101,
+                    115
+                  ],
+                  "logprob": -0.00029130507027730346,
+                  "token": "yes",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        121,
+                        101,
+                        115
+                      ],
+                      "logprob": -0.00029130507027730346,
+                      "token": "yes"
+                    },
+                    {
+                      "bytes": [
+                        89,
+                        101,
+                        115
+                      ],
+                      "logprob": -9.125290870666504,
+                      "token": "Yes"
+                    },
+                    {
+                      "bytes": [
+                        101,
+                        120,
+                        97,
+                        99,
+                        116,
+                        108,
+                        121
+                      ],
+                      "logprob": -10.000290870666504,
+                      "token": "exactly"
+                    },
+                    {
+                      "bytes": [
+                        42,
+                        42
+                      ],
+                      "logprob": -10.250290870666504,
+                      "token": "**"
+                    },
+                    {
+                      "bytes": [
+                        116,
+                        104,
+                        101
+                      ],
+                      "logprob": -11.125290870666504,
+                      "token": "the"
+                    }
+                  ]
+                },
+                {
+                  "bytes": [
+                    60,
+                    124,
+                    105,
+                    109,
+                    95,
+                    101,
+                    110,
+                    100,
+                    124,
+                    62
+                  ],
+                  "logprob": -0.0035143063869327307,
+                  "token": "<|im_end|>",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        60,
+                        124,
+                        105,
+                        109,
+                        95,
+                        101,
+                        110,
+                        100,
+                        124,
+                        62
+                      ],
+                      "logprob": -0.0035143063869327307,
+                      "token": "<|im_end|>"
+                    },
+                    {
+                      "bytes": [
+                        10
+                      ],
+                      "logprob": -6.253514289855957,
+                      "token": "\n"
+                    },
+                    {
+                      "bytes": [
+                        46
+                      ],
+                      "logprob": -6.503514289855957,
+                      "token": "."
+                    },
+                    {
+                      "bytes": [
+                        32,
+                        226,
+                        128,
+                        148
+                      ],
+                      "logprob": -11.753514289855957,
+                      "token": " \u2014"
+                    },
+                    {
+                      "bytes": [
+                        32,
+                        32
+                      ],
+                      "logprob": -12.253514289855957,
+                      "token": "  "
+                    }
+                  ]
+                }
+              ]
+            },
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "yes",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221929,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-bc4cd9d5e8a7147b",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 2,
+          "completion_tokens_details": null,
+          "prompt_tokens": 44,
+          "prompt_tokens_details": null,
+          "total_tokens": 46
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "yes",
+      "started_utc": "2026-12-02T14:32:09Z"
+    },
+    {
+      "category": "logprob",
+      "details": {
+        "logprob_rows": 2,
+        "probe_purpose": "fixed first-token/top-k distribution for cross-build drift"
+      },
+      "elapsed_s": 0.141,
+      "error": null,
+      "id": "logprob.probe.country",
+      "logprobs": [
+        {
+          "logprob": -0.007451597135514021,
+          "position": 0,
+          "token": "France",
+          "top_logprobs": {
+            "**": -7.00745153427124,
+            "Answer": -6.75745153427124,
+            "France": -0.007451597135514021,
+            "Paris": -6.38245153427124,
+            "The": -6.88245153427124
+          }
+        },
+        {
+          "logprob": -0.008533324114978313,
+          "position": 1,
+          "token": "<|im_end|>",
+          "top_logprobs": {
+            "\n": -5.758533477783203,
+            " (": -10.508533477783203,
+            " is": -10.758533477783203,
+            ".": -5.258533477783203,
+            "<|im_end|>": -0.008533324114978313
+          }
+        }
+      ],
+      "passed": true,
+      "prompt": "Answer with exactly one word: Paris is the capital of which country?",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": {
+              "content": [
+                {
+                  "bytes": [
+                    70,
+                    114,
+                    97,
+                    110,
+                    99,
+                    101
+                  ],
+                  "logprob": -0.007451597135514021,
+                  "token": "France",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        70,
+                        114,
+                        97,
+                        110,
+                        99,
+                        101
+                      ],
+                      "logprob": -0.007451597135514021,
+                      "token": "France"
+                    },
+                    {
+                      "bytes": [
+                        80,
+                        97,
+                        114,
+                        105,
+                        115
+                      ],
+                      "logprob": -6.38245153427124,
+                      "token": "Paris"
+                    },
+                    {
+                      "bytes": [
+                        65,
+                        110,
+                        115,
+                        119,
+                        101,
+                        114
+                      ],
+                      "logprob": -6.75745153427124,
+                      "token": "Answer"
+                    },
+                    {
+                      "bytes": [
+                        84,
+                        104,
+                        101
+                      ],
+                      "logprob": -6.88245153427124,
+                      "token": "The"
+                    },
+                    {
+                      "bytes": [
+                        42,
+                        42
+                      ],
+                      "logprob": -7.00745153427124,
+                      "token": "**"
+                    }
+                  ]
+                },
+                {
+                  "bytes": [
+                    60,
+                    124,
+                    105,
+                    109,
+                    95,
+                    101,
+                    110,
+                    100,
+                    124,
+                    62
+                  ],
+                  "logprob": -0.008533324114978313,
+                  "token": "<|im_end|>",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        60,
+                        124,
+                        105,
+                        109,
+                        95,
+                        101,
+                        110,
+                        100,
+                        124,
+                        62
+                      ],
+                      "logprob": -0.008533324114978313,
+                      "token": "<|im_end|>"
+                    },
+                    {
+                      "bytes": [
+                        46
+                      ],
+                      "logprob": -5.258533477783203,
+                      "token": "."
+                    },
+                    {
+                      "bytes": [
+                        10
+                      ],
+                      "logprob": -5.758533477783203,
+                      "token": "\n"
+                    },
+                    {
+                      "bytes": [
+                        32,
+                        40
+                      ],
+                      "logprob": -10.508533477783203,
+                      "token": " ("
+                    },
+                    {
+                      "bytes": [
+                        32,
+                        105,
+                        115
+                      ],
+                      "logprob": -10.758533477783203,
+                      "token": " is"
+                    }
+                  ]
+                }
+              ]
+            },
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "France",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221929,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-a4d95493d65edaf5",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 2,
+          "completion_tokens_details": null,
+          "prompt_tokens": 49,
+          "prompt_tokens_details": null,
+          "total_tokens": 51
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "France",
+      "started_utc": "2026-12-02T14:32:09Z"
+    },
+    {
+      "category": "logprob",
+      "details": {
+        "logprob_rows": 2,
+        "probe_purpose": "fixed first-token/top-k distribution for cross-build drift"
+      },
+      "elapsed_s": 0.14,
+      "error": null,
+      "id": "logprob.probe.json",
+      "logprobs": [
+        {
+          "logprob": -0.008822154253721237,
+          "position": 0,
+          "token": "{}",
+          "top_logprobs": {
+            "I": -8.758822441101074,
+            "```": -8.133822441101074,
+            "{": -5.008821964263916,
+            "{\"": -6.883821964263916,
+            "{}": -0.008822154253721237
+          }
+        },
+        {
+          "logprob": -0.06211382523179054,
+          "position": 1,
+          "token": "<|im_end|>",
+          "top_logprobs": {
+            "\n": -2.8121137619018555,
+            " (": -11.312113761901855,
+            "'": -11.062113761901855,
+            "<|im_end|>": -0.06211382523179054,
+            "`": -10.312113761901855
+          }
+        }
+      ],
+      "passed": true,
+      "prompt": "Reply with exactly the two-character JSON object {} and nothing else.",
+      "raw_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": {
+              "content": [
+                {
+                  "bytes": [
+                    123,
+                    125
+                  ],
+                  "logprob": -0.008822154253721237,
+                  "token": "{}",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        123,
+                        125
+                      ],
+                      "logprob": -0.008822154253721237,
+                      "token": "{}"
+                    },
+                    {
+                      "bytes": [
+                        123
+                      ],
+                      "logprob": -5.008821964263916,
+                      "token": "{"
+                    },
+                    {
+                      "bytes": [
+                        123,
+                        34
+                      ],
+                      "logprob": -6.883821964263916,
+                      "token": "{\""
+                    },
+                    {
+                      "bytes": [
+                        96,
+                        96,
+                        96
+                      ],
+                      "logprob": -8.133822441101074,
+                      "token": "```"
+                    },
+                    {
+                      "bytes": [
+                        73
+                      ],
+                      "logprob": -8.758822441101074,
+                      "token": "I"
+                    }
+                  ]
+                },
+                {
+                  "bytes": [
+                    60,
+                    124,
+                    105,
+                    109,
+                    95,
+                    101,
+                    110,
+                    100,
+                    124,
+                    62
+                  ],
+                  "logprob": -0.06211382523179054,
+                  "token": "<|im_end|>",
+                  "top_logprobs": [
+                    {
+                      "bytes": [
+                        60,
+                        124,
+                        105,
+                        109,
+                        95,
+                        101,
+                        110,
+                        100,
+                        124,
+                        62
+                      ],
+                      "logprob": -0.06211382523179054,
+                      "token": "<|im_end|>"
+                    },
+                    {
+                      "bytes": [
+                        10
+                      ],
+                      "logprob": -2.8121137619018555,
+                      "token": "\n"
+                    },
+                    {
+                      "bytes": [
+                        96
+                      ],
+                      "logprob": -10.312113761901855,
+                      "token": "`"
+                    },
+                    {
+                      "bytes": [
+                        39
+                      ],
+                      "logprob": -11.062113761901855,
+                      "token": "'"
+                    },
+                    {
+                      "bytes": [
+                        32,
+                        40
+                      ],
+                      "logprob": -11.312113761901855,
+                      "token": " ("
+                    }
+                  ]
+                }
+              ]
+            },
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "{}",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796221929,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-8640c246d29ad7d9",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "m",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.31.0-b420699b",
+        "usage": {
+          "completion_tokens": 2,
+          "completion_tokens_details": null,
+          "prompt_tokens": 49,
+          "prompt_tokens_details": null,
+          "total_tokens": 51
+        }
+      },
+      "reasoning_text": "",
+      "response_text": "{}",
+      "started_utc": "2026-12-02T14:32:09Z"
+    }
+  ],
+  "model": "m",
+  "sampling_mode": "greedy",
+  "sampling_params": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "schema_version": "eval-diff-and-tools/1",
+  "seed": 4242,
+  "summary": {
+    "categories": {
+      "code": {
+        "passed": 2,
+        "total": 2
+      },
+      "exact": {
+        "passed": 2,
+        "total": 5
+      },
+      "logprob": {
+        "passed": 4,
+        "total": 4
+      },
+      "multiturn": {
+        "passed": 3,
+        "total": 3
+      },
+      "tool": {
+        "passed": 9,
+        "total": 12
+      }
+    },
+    "failed": 6,
+    "passed": 20,
+    "total": 26
+  }
+}

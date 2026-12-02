@@ -23,6 +23,15 @@ not share a numeric authority or an interchangeable patch list.
 | OpenVINO GenAI | One B70 | INT4-GDN8 + grafted MTP5: single-card short-ctx champion (79 t/s @512); draft off ≥98K, full-protocol ceiling 128K | [OPENVINO-CASCADIA-REPORT.md](OPENVINO-CASCADIA-REPORT.md) · [Tuning](OPENVINO-B70-TUNING.md) |
 | Cascadia (separate engine) | One B70 | Rust server + IR surgery; `qwen35` ~5 t/s measured — multi-node pipeline-parallel research path, not a B70 speed path | [Architecture](../architecture/openvino-and-cascadia.md) |
 
+**Compressed KV cache on the HF-INT4-G16 checkpoint (2026-12-02, `vllm-hf-int4-g16-xpu@v0.5.0`):** on one B70,
+`--kv-cache-dtype turboquant_k8v4` holds 227,651 KV tokens at a 32K maximum against 96,779 for BF16, matched in both boots it ran,
+and moves served PPL at cached positions by +0.06% (CI [−0.09%, +0.22%]); greedy decode costs 7.7% at 32K
+(26.01 against 28.19 tok/s). `turboquant_4bit_nc` served `--max-model-len 262144` (394,688 KV tokens) and found a needle at
+262,044 tokens (prompt 261,950, TTFT 367.9 s, decode 6.73 tok/s), but decodes 24% slower at 32K and its scores change from boot to boot
+(up to 0.11% WikiText-2 PPL, also on vLLM's own TurboQuant backend; cause unexplained, `DNR-053`). Keep `HF_INT4_G16_MODE=auto` for this
+dense model (`DNR-052`). Serve with `--enable-auto-tool-choice --tool-call-parser qwen3_xml`.
+[Receipts](../../results/qwen38-27b/hf-int4-g16-v050-20261202/SUMMARY.md).
+
 **Draft heads (2026-11-30):** a reduced 32,768-row INT4 draft head (`C-INT4`, 0.089 GB of weights per draft
 step against 0.336 GB for the BF16 32K head) and an INT4 DFlash2 body were measured on the GPTQ route at the
 model card's thinking sampling. Champion `cint4-mtp2` reaches 57.09 / 53.35 / 45.19 / 34.12 tok/s at depth
