@@ -212,9 +212,10 @@ def main():
     extra = shlex.split(a.extra)  # the serve command runs under bash, so tokenize like a shell
     tps = []
     for i, x in enumerate(extra):
-        m = re.fullmatch(r"(--tensor-parallel-size|-tp)(=|(?<=-tp))?(.*)", x)
+        m = re.fullmatch(r"--tensor-parallel-size(?:=(.*))?|-tp=?(.*)", x)
         if m:
-            tps.append(m.group(3) if m.group(3) else (extra[i + 1] if i + 1 < len(extra) else ""))
+            value = m.group(1) if m.group(1) is not None else m.group(2)
+            tps.append(value if value else (extra[i + 1] if i + 1 < len(extra) else ""))
     if len(tps) > 1 or (tps and not tps[0].isdigit()):
         ap.error(f"--extra must give --tensor-parallel-size once with a number; got {tps}")
     tp = tps[0] if tps else "1"
