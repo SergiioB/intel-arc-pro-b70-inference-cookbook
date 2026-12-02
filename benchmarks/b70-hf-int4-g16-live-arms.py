@@ -202,10 +202,15 @@ def main():
                                                    "eval_diff_and_tools_greedy_nothink.py"))
     ap.add_argument("--port", type=int, default=8096)
     a = ap.parse_args()
+    extra = a.extra.split()
+    tp = extra[extra.index("--tensor-parallel-size") + 1] if "--tensor-parallel-size" in extra[:-1] else "1"
+    if len(a.device) != 2 * int(a.cards) or tp != a.cards:
+        ap.error(f"--cards {a.cards} needs {2 * int(a.cards)} --device nodes (card and render node per GPU) and "
+                 f"--tensor-parallel-size {a.cards} in --extra; got {len(a.device)} nodes and TP {tp}")
     a.base = f"http://127.0.0.1:{a.port}"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     env = dict(kv.split("=", 1) for kv in a.env.split(",") if kv)
-    rec = {"arm": a.arm, "env": env, "kv": a.kv, "max_len": a.max_len, "cards": a.cards, "model": a.model,
+    rec = {"arm": a.arm, "env": env, "kv": a.kv, "max_len": a.max_len, "cards": a.cards, "tensor_parallel_size": int(tp), "extra": a.extra, "model": a.model,
            "plugin_head": sh(["git", "-C", a.plugin, "rev-parse", "HEAD"]).stdout.strip(),
            "plugin_dirty_diff_sha": sh(["bash", "-c", f"git -C {a.plugin} diff | sha256sum"]).stdout.split()[0],
            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
