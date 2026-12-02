@@ -108,6 +108,7 @@ Boot times in `arms_sanitized.json` are polled every 3 s, so arms often share a 
 - `battery/`: sanitized battery runs (`B*.battery.json`, `base_url` replaced) and paired diffs (`*_vs_*.md` verbatim, `.json` machine-readable).
 - `arms_sanitized.json`: every arm: env, KV dtype, maximum context, vLLM KV capacity lines, served PPL, each ladder run, needles, `ok` and any error.
 - `paired_ppl_vs_G1_bf16kv.txt` and `.json`: paired PPL with CIs for every arm against `G1`.
+- `campaign_checks.json`: plugin test-suite result lines, the tensor-manifest check, corpus metadata hashes and compile-artifact sizes.
 - `paired_ppl_repeats.txt` and `.json`: repeat-boot and same-boot comparisons. Every paired JSON also records, per domain, how many positions differ from its reference (for `long4k`, how many never read the cache) and each arm's SHA-256 of per-position NLL.
 - `paired_ppl_rotation.txt`: rotated against unrotated V, same KV dtype.
 - PPL corpus: `corpus_gemma4_chatcal.pt`, SHA-256 `af88667311fc872137b0f662e1af0fec3adc4eecfb2a13bbdd6cb784167d6db4`, the `--chat-template` corpus of the published checkpoint (`eval_start_pos = 19`). Published as `ppl_rows.json` (SHA-256 `c7e6b7299fb8e041b48a3c9450cb54fe9b34b6c5180caca1c4afca86a1c4957c`): the exact rows the PPL step reads (the first 64 calibration rows that build `long4k`, and the WT2 and Code eval rows). Pass it to the harness as `--corpus`.
