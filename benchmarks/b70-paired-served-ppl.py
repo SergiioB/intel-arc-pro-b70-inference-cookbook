@@ -2,12 +2,17 @@
 """Paired served-PPL comparison between arms of one model (same rows, same positions).
 
 usage: b70-paired-served-ppl.py <arms_dir> <reference_arm> [arm ...]
+An arm written as <arm>@ppl2 reads that arm's second PPL pass from the same boot.
 For each arm and domain: PPL, relative PPL change vs the reference, mean per-token NLL
 difference (nats) with a 95% block-bootstrap CI (32-token blocks, 2,000 resamples, seed 0).
 Reads <arms_dir>/<arm>.json written by b70-hf-int4-g16-live-arms.py (per-token NLL kept).
 Prints one text line per arm and domain, then the whole result as JSON on the last line.
+The JSON also records position identity, so bit-equality claims can be checked from the record:
+per domain, how many positions differ from the reference (for long4k, how many of those never read
+the cache, and the first differing scored index), and per arm the SHA-256 of its per-position NLL
+(float64 little-endian, wt2 then code then long4k).
 """
-import json, math, random, sys
+import hashlib, json, math, random, struct, sys
 from pathlib import Path
 
 
@@ -18,13 +23,28 @@ ROW, FIRST, CHUNK = 4096, 512, 2048
 
 
 def load(d, arm):
-    ppl = json.loads((Path(d) / f"{arm}.json").read_text())["ppl"]
+    name, _, key = arm.partition("@")
+    ppl = json.loads((Path(d) / f"{name}.json").read_text())[key or "ppl"]
     if "long4k" in ppl:
         nll, per = ppl["long4k"]["nll"], ROW - FIRST
         assert len(nll) % per == 0, len(nll)
         sub = [x for i in range(0, len(nll), per) for x in nll[i + CHUNK - FIRST:i + per]]
         ppl["long4k_cached"] = {"ppl": math.exp(sum(sub) / len(sub)), "nll": sub}
     return ppl
+
+
+def nll_sha256(ppl):
+    vals = [v for dom in ("wt2", "code", "long4k") if dom in ppl for v in ppl[dom]["nll"]]
+    return hashlib.sha256(struct.pack(f"<{len(vals)}d", *vals)).hexdigest()
+
+
+def identity(dom, x, y):
+    idx = [i for i, (p, q) in enumerate(zip(x, y)) if p != q]
+    out = {"positions_differing": len(idx), "positions": len(x)}
+    if dom == "long4k":
+        out["uncached_positions_differing"] = sum(1 for i in idx if i % (ROW - FIRST) < CHUNK - FIRST)
+        out["first_differing_index"] = idx[0] if idx else None
+    return out
 
 
 def boot_ci(diff, block=32, n=2000, seed=0):
@@ -44,10 +64,11 @@ def boot_ci(diff, block=32, n=2000, seed=0):
 def main():
     d, ref, arms = sys.argv[1], sys.argv[2], sys.argv[3:]
     r = load(d, ref)
-    out = {"reference": ref, "arms": {}}
+    out = {"reference": ref, "reference_nll_sha256": nll_sha256(r), "arms": {}, "nll_sha256": {}}
     for arm in arms:
         a = load(d, arm)
         out["arms"][arm] = {}
+        out["nll_sha256"][arm] = nll_sha256(a)
         for dom in ("wt2", "code", "long4k", "long4k_cached"):
             if dom not in a or dom not in r:
                 continue
@@ -60,6 +81,8 @@ def main():
             out["arms"][arm][dom] = {"ppl": round(a[dom]["ppl"], 5), "ref_ppl": round(r[dom]["ppl"], 5),
                                      "rel_ppl": round(rel, 6), "mean_dnll": round(mean, 6),
                                      "ci95": [round(lo, 6), round(hi, 6)], "n_tokens": len(diff)}
+            if dom != "long4k_cached":
+                out["arms"][arm][dom]["identity"] = identity(dom, x, y)
             print(f"{arm:24s} {dom:7s} ppl {a[dom]['ppl']:9.5f} vs {r[dom]['ppl']:9.5f} "
                   f"({rel:+.3%})  dNLL {mean:+.5f} [{lo:+.5f}, {hi:+.5f}]  n={len(diff)}")
     print(json.dumps(out))

@@ -203,7 +203,11 @@ def main():
     ap.add_argument("--port", type=int, default=8096)
     a = ap.parse_args()
     extra = a.extra.split()
-    tp = extra[extra.index("--tensor-parallel-size") + 1] if "--tensor-parallel-size" in extra[:-1] else "1"
+    tps = [x.split("=", 1)[1] for x in extra if x.startswith("--tensor-parallel-size=")]
+    tps += [extra[i + 1] if i + 1 < len(extra) else "" for i, x in enumerate(extra) if x in ("--tensor-parallel-size", "-tp")]
+    if len(tps) > 1 or (tps and not tps[0].isdigit()):
+        ap.error(f"--extra must give --tensor-parallel-size once with a number; got {tps}")
+    tp = tps[0] if tps else "1"
     if len(a.device) != 2 * int(a.cards) or tp != a.cards:
         ap.error(f"--cards {a.cards} needs {2 * int(a.cards)} --device nodes (card and render node per GPU) and "
                  f"--tensor-parallel-size {a.cards} in --extra; got {len(a.device)} nodes and TP {tp}")
