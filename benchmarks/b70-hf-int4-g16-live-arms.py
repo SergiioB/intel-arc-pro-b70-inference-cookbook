@@ -226,7 +226,8 @@ def main():
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     env = dict(kv.split("=", 1) for kv in a.env.split(",") if kv)
     rec = {"arm": a.arm, "env": env, "kv": a.kv, "max_len": a.max_len, "cards": a.cards, "tensor_parallel_size": int(tp), "extra": a.extra, "model": a.model,
-           "plugin_head": sh(["git", "-C", a.plugin, "rev-parse", "HEAD"]).stdout.strip(),
+           "plugin_head": subprocess.run(["git", "-C", a.plugin, "rev-parse", "HEAD"], capture_output=True, text=True,
+                                         check=True).stdout.strip(),
            "plugin_dirty_diff_sha": hashlib.sha256(subprocess.run(["git", "-C", a.plugin, "diff"], capture_output=True,
                                                                    check=True).stdout).hexdigest(),
            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}

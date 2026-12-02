@@ -69,6 +69,8 @@ def boot_ci(diff, block=32, n=2000, seed=0):
 
 
 def main():
+    if len(sys.argv) < 3:
+        sys.exit("usage: b70-paired-served-ppl.py <arms_dir> <reference_arm> [arm ...]")
     d, ref, arms = sys.argv[1], sys.argv[2], sys.argv[3:]
     r = load(d, ref)
     out = {"reference": ref, "reference_nll_sha256": nll_sha256(r), "arms": {}, "nll_sha256": {}}
