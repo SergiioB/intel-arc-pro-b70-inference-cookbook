@@ -91,7 +91,7 @@ The campaign ran on plugin tree diff `5ac2e3cb…`. The release tree adds the fi
 
 On this MoE model `w4a16` and `auto` differ by −0.50% WT2 (CI [−1.64%, +0.64%]) and −0.07% at cached `long4k` positions (CI includes 0), with TTFT +2% at 8K. Keep `auto`.
 
-Full GPU test suite on one B70 inside the pinned image: `1064 passed, 1 skipped, 0 failed` in 508 s on the tree of arms `F1`–`F4`, and `1066 passed, 1 skipped, 0 failed` in 516 s on the `v0.5.0` release branch, which adds the XPU-only attention-backend registration and its test (`campaign_checks.json`; the skip needs a file from the cookbook checkout).
+Full GPU test suite on one B70 inside the pinned image: `1064 passed, 1 skipped, 0 failed` in 508 s on the tree of arms `F1`–`F4`, `1066 passed, 1 skipped, 0 failed` in 516 s once the release branch added the XPU-only attention-backend registration and its test, and `1067 passed, 1 skipped, 0 failed` in 500 s at the release head, which adds a compiled-graph test of the call-time mode fix (`campaign_checks.json`; the skip needs a file from the cookbook checkout).
 
 ## 7. Findings
 
