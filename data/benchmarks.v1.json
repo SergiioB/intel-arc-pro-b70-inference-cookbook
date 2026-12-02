@@ -6098,7 +6098,7 @@
         "context_limit_tokens": 32768,
         "kv_cache": "turboquant_k8v4",
         "cache": "disabled",
-        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; HF_INT4_G16_MODE=auto; plugin defaults (XMX decode, rotated V, Digit-DPAS)"
+        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; HF_INT4_G16_MODE=auto; plugin defaults (XMX decode, rotated V, Digit-DPAS); measured on the pre-release campaign tree (plugin base a10410267b1e plus a diff with SHA-256 5ac2e3cb986c); on Gemma-4 the v0.5.0 release tree reproduced the BF16 and k8v4 served scores at every position"
       },
       "sampling": {
         "mode": "greedy",
@@ -6143,8 +6143,8 @@
         "samples": 3
       },
       "evidence": {
-        "commit": "0772aac3fdd2463f4e72822d077984034096b87e",
-        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0772aac3fdd2463f4e72822d077984034096b87e/results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/SUMMARY.md"
+        "commit": "f5e81344ce3a1b095ea80dc6bfcdb523ccb90006",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/f5e81344ce3a1b095ea80dc6bfcdb523ccb90006/results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/README.md"
       }
     },
     {
@@ -6178,7 +6178,7 @@
         "context_limit_tokens": 262144,
         "kv_cache": "turboquant_k8v4",
         "cache": "disabled",
-        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; n=1"
+        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; n=1; this arm's 262,144-token needle step failed with HTTP 400 (ok false), its 128K ladder and 32K/128K needles completed; the 262K needle was rerun in GL_k8v4_niah262k and found; measured on the pre-release campaign tree (plugin base a10410267b1e plus a diff with SHA-256 5ac2e3cb986c); on Gemma-4 the v0.5.0 release tree reproduced the BF16 and k8v4 served scores at every position"
       },
       "sampling": {
         "mode": "greedy",
@@ -6203,8 +6203,8 @@
         "samples": 1
       },
       "evidence": {
-        "commit": "0772aac3fdd2463f4e72822d077984034096b87e",
-        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0772aac3fdd2463f4e72822d077984034096b87e/results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/SUMMARY.md"
+        "commit": "f5e81344ce3a1b095ea80dc6bfcdb523ccb90006",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/f5e81344ce3a1b095ea80dc6bfcdb523ccb90006/results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/README.md"
       }
     },
     {
@@ -6238,7 +6238,7 @@
         "context_limit_tokens": 32768,
         "kv_cache": "turboquant_k8v4",
         "cache": "disabled",
-        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; HF_INT4_G16_MODE=auto"
+        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; HF_INT4_G16_MODE=auto; measured on the pre-release campaign tree (plugin base a10410267b1e plus a diff with SHA-256 5ac2e3cb986c); on Gemma-4 the v0.5.0 release tree reproduced the BF16 and k8v4 served scores at every position"
       },
       "sampling": {
         "mode": "greedy",
@@ -6283,8 +6283,8 @@
         "samples": 3
       },
       "evidence": {
-        "commit": "0772aac3fdd2463f4e72822d077984034096b87e",
-        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0772aac3fdd2463f4e72822d077984034096b87e/results/qwen38-27b/hf-int4-g16-v050-20261202/SUMMARY.md"
+        "commit": "f5e81344ce3a1b095ea80dc6bfcdb523ccb90006",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/f5e81344ce3a1b095ea80dc6bfcdb523ccb90006/results/qwen38-27b/hf-int4-g16-v050-20261202/README.md"
       }
     },
     {
@@ -6318,7 +6318,7 @@
         "context_limit_tokens": 262144,
         "kv_cache": "turboquant_4bit_nc",
         "cache": "disabled",
-        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; n=1"
+        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; n=1; measured on the pre-release campaign tree (plugin base a10410267b1e plus a diff with SHA-256 5ac2e3cb986c); on Gemma-4 the v0.5.0 release tree reproduced the BF16 and k8v4 served scores at every position"
       },
       "sampling": {
         "mode": "greedy",
@@ -6343,8 +6343,8 @@
         "samples": 1
       },
       "evidence": {
-        "commit": "0772aac3fdd2463f4e72822d077984034096b87e",
-        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0772aac3fdd2463f4e72822d077984034096b87e/results/qwen38-27b/hf-int4-g16-v050-20261202/SUMMARY.md"
+        "commit": "f5e81344ce3a1b095ea80dc6bfcdb523ccb90006",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/f5e81344ce3a1b095ea80dc6bfcdb523ccb90006/results/qwen38-27b/hf-int4-g16-v050-20261202/README.md"
       }
     },
     {
@@ -6378,7 +6378,7 @@
         "context_limit_tokens": 32768,
         "kv_cache": "turboquant_k8v4",
         "cache": "disabled",
-        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; HF_INT4_G16_MODE=auto"
+        "note": "one idle B70 at 230 W; max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; HF_INT4_G16_MODE=auto; measured on the pre-release campaign tree (plugin base a10410267b1e plus a diff with SHA-256 5ac2e3cb986c); on Gemma-4 the v0.5.0 release tree reproduced the BF16 and k8v4 served scores at every position"
       },
       "sampling": {
         "mode": "greedy",
@@ -6423,8 +6423,8 @@
         "samples": 3
       },
       "evidence": {
-        "commit": "0772aac3fdd2463f4e72822d077984034096b87e",
-        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0772aac3fdd2463f4e72822d077984034096b87e/results/nanbeige43-33b/hf-int4-g16-v050-20261202/SUMMARY.md"
+        "commit": "f5e81344ce3a1b095ea80dc6bfcdb523ccb90006",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/f5e81344ce3a1b095ea80dc6bfcdb523ccb90006/results/nanbeige43-33b/hf-int4-g16-v050-20261202/README.md"
       }
     }
   ]
