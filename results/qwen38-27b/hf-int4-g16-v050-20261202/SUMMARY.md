@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Date | `2026-12-02` |
-| Hardware | `1× Intel Arc Pro B70 (32 GB)`, `230 W` power cap, idle host, one request at a time |
+| Hardware | `1× Intel Arc Pro B70 (32 GB)`, `230 W` power cap, one request at a time. Idle host for arms started before 15:04 CET (+0100); later arms (repeat boots, release-tree checks, the battery) ran while an unrelated vLLM server was resident on the other card |
 | Engine image | `vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7` (stock, no patches) |
 | Plugin | `vllm-hf-int4-g16-xpu` v0.5.0 campaign tree: base `a10410267b1ecf008fafffe98bcd05216fa6cb1d` plus a working-tree diff with SHA-256 `5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa` |
 | Model | [`SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ`](https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ) revision `6f9d85979264f248c360957e17994a20ca4ce5dd`. Every tensor checked against the published `tensor_sha256_manifest.json`: `2,191/2,191` match |
@@ -30,7 +30,7 @@ The 32K prompt is 32,230 tokens. `k8v4` holds 2.35× the BF16 tokens and costs 7
 
 ## 2. Served perplexity, paired against `Q0` (`paired_ppl_vs_Q0_bf16kv.{txt,json}`)
 
-Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), and 8 `long4k` rows of 4,096 tokens scored from position 512. Only `long4k` positions ≥ 2,048 read K/V back from the cache (`long4k_cached`, 16,384 tokens); the 512-token rows never do. 95% CIs: 32-token block bootstrap, 2,000 resamples.
+Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), and 8 `long4k` rows of 4,096 tokens scored from position 512. Only `long4k` positions ≥ 2,048 read K/V back from the cache (`long4k_cached`, 16,384 tokens); the 512-token rows never do. 95% CIs: 32-token block bootstrap, 2,000 resamples. The campaign's KV quality gate (`1% gate` below): the upper bound of this CI for `long4k_cached` must stay at or below +1.0%.
 
 | Arm | WT2 | Code | `long4k_cached` | `long4k_cached` vs `Q0` |
 |---|---:|---:|---:|---|
@@ -46,7 +46,7 @@ Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), an
 
 ## 3. Reproducibility
 
-- **Within one boot, scoring is bit-identical.** `QD4` scored every row twice in the same boot: 0 of 32,760 positions differ between the passes (`paired_ppl_repeats.json`).
+- **Within one boot, scoring repeats exactly** (per-token NLL stored to 1e-5 nats). `QD4` scored every row twice in the same boot: 0 of 32,760 positions differ between the passes (`paired_ppl_repeats.json`).
 - **Across boots, `turboquant_4bit_nc` changes at every position.** Five boots gave five WT2 values (7.88349 to 7.89234), and they differ from the first scored position on, including the 512-token rows that never read the cache. vLLM's own TurboQuant backend (`QD2`, `HF_INT4_G16_XE2_TQ_ATTN=0`) varies the same way. Something set at boot outside the cache read path changes; the cause has not been found (`DNR-053`).
 - **`turboquant_k8v4` varied much less, but did vary.** `Q2` equals `Q0` on every WT2 and Code position, and its first `long4k` difference from `Q0` is at scored index 1,537 (position 2,049), the first cached position. A second boot (`QD3`) agrees with `Q2` to 5 decimals on every domain but differs at 41 of 32,760 positions (WT2 4, Code 1, `long4k` 36), 15 of which never read the cache (`paired_ppl_repeats.json`). On Nanbeige4.3-33B one of two `k8v4` boots differed at almost every position.
 - Every `long4k_cached` CI above includes 0, so the boot-to-boot spread is inside the measured noise. Compare KV dtypes with paired CIs, not by bit equality of single boots.
@@ -68,7 +68,7 @@ A 262K `k8v4` boot was not run. At a 32K maximum `k8v4` counts 227,651 tokens, s
 
 26 items (exact answers, code, 12 tool-call round trips, multi-turn, logprob probes), greedy, seed 4242, thinking off, with [`tools/eval-diff/eval_diff_and_tools_greedy_nothink.py`](../../../tools/eval-diff/eval_diff_and_tools_greedy_nothink.py). Each arm is a fresh boot with the plugin defaults and the route's tool parser (`--enable-auto-tool-choice --tool-call-parser qwen3_xml`). The prompts are short, so this tests the compressed-KV decode path at shallow depth, not at 32K. Files: `battery/`.
 
-| Arm | Passed | Against BF16: broken / fixed | McNemar p | Logprob top-1 | Mean top-k KL |
+| Arm | Passed | Against BF16: broken / fixed | McNemar p | Logprob top-1 (positions) | Mean top-k KL |
 |---|---:|---|---:|---:|---:|
 | `BQ_bf16` | 22/26 | reference | | | |
 | `BQ_k8v4` | 22/26 | 0 / 0 | 1.0 | 8/8 | 1.44e-4 |
@@ -78,7 +78,7 @@ No item changes pass state under either compressed KV dtype. Verbatim outputs: `
 
 ## 6. Findings
 
-1. **Use `turboquant_k8v4` up to about 220K tokens.** 2.35× the BF16 capacity, scores equal to 5 decimals in both boots, PPL at cached positions +0.06% (CI includes 0), 7.7% slower decode at 32K.
+1. **Use `turboquant_k8v4` up to about 220K tokens (inferred; a 262K `k8v4` boot was not run).** 2.35× the BF16 capacity, scores equal to 5 decimals in both boots, PPL at cached positions +0.06% (CI includes 0), 7.7% slower decode at 32K.
 2. **Use `turboquant_4bit_nc` only past that.** It served 262,144 tokens and found the needle at 262,044, but decodes 24% slower than BF16 KV at 32K (18% slower than `k8v4`) and its scores change from boot to boot (by up to 0.11% WT2 PPL).
 3. **Keep `HF_INT4_G16_MODE=auto` for dense models** (`DNR-052`). `w4a16` prefill is 42% slower at 8K (1,384 against 2,393 tok/s) for −0.15% PPL at cached positions.
 

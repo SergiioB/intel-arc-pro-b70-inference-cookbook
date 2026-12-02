@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Date | `2026-12-02` |
-| Hardware | `1× Intel Arc Pro B70 (32 GB)`, `230 W` power cap, idle host, one request at a time |
+| Hardware | `1× Intel Arc Pro B70 (32 GB)`, `230 W` power cap, one request at a time. Idle host for arms started before 15:04 CET (+0100); later arms (repeat boots, release-tree checks, the battery) ran while an unrelated vLLM server was resident on the other card |
 | Engine image | `vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7` (stock, no patches) |
 | Plugin | `vllm-hf-int4-g16-xpu` v0.5.0 campaign tree: base `a10410267b1ecf008fafffe98bcd05216fa6cb1d` plus a working-tree diff with SHA-256 `5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa` |
 | Model | [`SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ`](https://huggingface.co/SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ) revision `51a0a8570b82715f057f47e700ceb03e1fbb781a` (base `Nanbeige/Nanbeige4.3-33B` revision `df919e1e2cf077a22204c78b6c826bf3db18bc08`). Every tensor checked against the published manifest before the campaign: `1,199/1,199` match |
@@ -39,7 +39,7 @@ The 32K prompt is 32,221 tokens. At 32K, `4bit` decodes 24% slower than `k8v4` (
 
 ## 3. Served perplexity, paired against `N0` (`paired_ppl_vs_N0_bf16kv.{txt,json}`)
 
-Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), and 8 `long4k` rows of 4,096 tokens scored from position 512. Only `long4k` positions ≥ 2,048 read K/V back from the cache (`long4k_cached`, 16,384 tokens); the 512-token rows never do. 95% CIs: 32-token block bootstrap, 2,000 resamples, shown as exp(ΔNLL) − 1.
+Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), and 8 `long4k` rows of 4,096 tokens scored from position 512. Only `long4k` positions ≥ 2,048 read K/V back from the cache (`long4k_cached`, 16,384 tokens); the 512-token rows never do. 95% CIs: 32-token block bootstrap, 2,000 resamples, shown as exp(ΔNLL) − 1. The campaign's KV quality gate (`1% gate` below): the upper bound of this CI for `long4k_cached` must stay at or below +1.0%.
 
 | Arm | WT2 | Code | `long4k_cached` | `long4k_cached` vs `N0` |
 |---|---:|---:|---:|---|
@@ -53,7 +53,7 @@ Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), an
 
 Two `4bit` arms fail the 1% gate on the CI upper bound: the plugin backend without rotation (`N3`, +1.14%) and vLLM's own TurboQuant backend (`ND1`, +1.01%). Both CIs exclude 0. The plugin's rotated `4bit` (`N4`) passes.
 
-**Reproducibility.** Five of six compressed-KV boots (`N3`, `N4`, `ND1`, `ND2`, `ND3`) give the same score as the BF16 boot `N0` on every WT2 and Code position, which never read the cache. `ND2`'s first `long4k` difference from `N0` is at scored index 1,537 (position 2,049), the first cached position. The first `k8v4` boot (`N2`) is the exception: it differs from its repeat `ND2` at 2,023 of 2,044 WT2 positions and 28,295 of 28,672 `long4k` positions (`paired_ppl_repeats.json`), so its whole forward pass changed, not only the cache reads. The same per-boot variation shows on Qwen3.8-27B, where two passes inside one boot were bit-identical; the cause has not been found (`DNR-053`). `N2` and `ND2` land on opposite sides of BF16 (+0.16% and +0.01% at cached positions) with overlapping CIs that include 0.
+**Reproducibility.** Five of six compressed-KV boots (`N3`, `N4`, `ND1`, `ND2`, `ND3`) give the same score as the BF16 boot `N0` on every WT2 and Code position, which never read the cache. `ND2`'s first `long4k` difference from `N0` is at scored index 1,537 (position 2,049), the first cached position. The first `k8v4` boot (`N2`) is the exception: it differs from its repeat `ND2` at 2,023 of 2,044 WT2 positions and 28,295 of 28,672 `long4k` positions (`paired_ppl_repeats.json`), so its whole forward pass changed, not only the cache reads. The same per-boot variation shows on Qwen3.8-27B, where two passes inside one boot were bit-identical; the cause has not been found (`DNR-053`). `N2` and `ND2` both land slightly above BF16 (+0.16% and +0.01% at cached positions) with overlapping CIs that include 0.
 
 `ND3` shows that the plugin backend is the better `k8v4` path: vLLM's own TurboQuant backend moves PPL at cached positions by +0.58% with a CI that excludes 0.
 
@@ -73,7 +73,7 @@ Two `4bit` arms fail the 1% gate on the CI upper bound: the plugin backend witho
 
 26 items (exact answers, code, 12 tool-call round trips, multi-turn, logprob probes), greedy, seed 4242, thinking off, with [`tools/eval-diff/eval_diff_and_tools_greedy_nothink.py`](../../../tools/eval-diff/eval_diff_and_tools_greedy_nothink.py). Each arm is a fresh boot with the plugin defaults and the route's tool parser (`--enable-auto-tool-choice --tool-call-parser qwen3_coder`). The prompts are short, so this tests the compressed-KV decode path at shallow depth, not at 32K. Files: `battery/`.
 
-| Arm | Passed | Against BF16: broken / fixed | McNemar p | Logprob top-1 | Mean top-k KL |
+| Arm | Passed | Against BF16: broken / fixed | McNemar p | Logprob top-1 (positions) | Mean top-k KL |
 |---|---:|---|---:|---:|---:|
 | `BN_bf16_16k` (16K maximum) | 21/26 | reference | | | |
 | `BN_k8v4` | 20/26 | 1 / 0 | 1.0 | 8/8 | 2.89e-5 |

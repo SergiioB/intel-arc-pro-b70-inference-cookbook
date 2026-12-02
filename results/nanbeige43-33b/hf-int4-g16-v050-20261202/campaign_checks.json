@@ -1,0 +1,35 @@
+{
+ "note": "Copies of checks whose raw logs stay private: lines copied verbatim from the pytest log, the tensor-manifest verifier output, the corpus metadata and the vLLM server log line 'artifacts: ... bytes total'.",
+ "image": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7",
+ "plugin_gpu_tests": [
+  {
+   "tree": "pre-release candidate: base a10410267b1ecf008fafffe98bcd05216fa6cb1d plus diff SHA-256 114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa (the tree of arms F1-F4)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1064 passed, 1 skipped, 45 warnings in 508.11s (0:08:28)"
+  },
+  {
+   "tree": "release/v0.5.0 at 4e3715c0433c1500bef70273ef15294de97d30a0 (adds the XPU-only attention-backend registration and tests/test_plugin_register.py; later commits change README only)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1066 passed, 1 skipped, 45 warnings in 515.88s (0:08:35)"
+  }
+ ],
+ "checkpoint_tensor_manifest_check": {
+  "repo": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ",
+  "revision": "51a0a8570b82715f057f47e700ceb03e1fbb781a",
+  "manifest_tensors": 1199,
+  "local_tensors": 1199,
+  "missing": 0,
+  "extra": 0,
+  "mismatched": 0,
+  "match": true
+ },
+ "ppl_corpus": {
+  "file": "corpus_512x512.pt",
+  "sha256": "5261e747c3db8491ab5f59ff3de4027663b04353a0f07c276a41065932748b75",
+  "meta": {
+   "cal_sha256": "3249386aa2b812341b6ee89163e03a8f01a39451cbe4d0910238332138c18a90",
+   "wt_eval_sha256": "0570e8947e05d0d292f70a498b258e14bac76b57bcdfe3f2901b7e81dfab91e9",
+   "code_eval_sha256": "f905ad47b04189e10704f153343cb0df0a7dfeeaa72f3fc02535e33e3efeca70"
+  }
+ }
+}

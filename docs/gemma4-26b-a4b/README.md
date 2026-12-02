@@ -42,7 +42,7 @@ This generation is a candidate: release gates R4 (no mean and tail KLD) and R6 (
 
 
 - **`turboquant_k8v4` is faster at depth.** The plugin's Xe2 TurboQuant backend decodes with XMX: 68.69 against 40.58 tok/s at 32K (1.69×) and 48.86 against 23.72 at 128K (2.06×), greedy, same session. TTFT at 32K falls from 181.5 s to 44.9 s because the plugin backend replaces vLLM's `TRITON_ATTN` prefill for this model.
-- **Quality holds at cached positions.** Served PPL on positions that read K/V back from the cache: −0.33% against BF16 KV (CI [−1.10%, +0.44%]). Rotating V (default) moves it by −1.09% against unrotated `k8v4`.
+- **Served PPL at cached positions stays inside the CI of BF16 KV** (battery: 2 items broken on `k8v4`; mean and tail KLD not measured). Served PPL on positions that read K/V back from the cache: −0.33% against BF16 KV (CI [−1.10%, +0.44%]). Rotating V (default) moves it by −1.09% against unrotated `k8v4`.
 - **Not a capacity route on Gemma-4 (`DNR-051`).** vLLM keeps the first two and last two layers at BF16 under TurboQuant, and the total ends below BF16.
 - **Digit-DPAS MoE prefill is on by default:** TTFT at 8K 12.03 s against 14.16 s, decode unchanged.
 - **Separate compile caches per A/B arm (`DNR-050`).** A shared cache replayed the first arm's `HF_INT4_G16_MODE`; v0.5.0 reads the mode at call time.

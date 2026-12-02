@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Date | `2026-12-02` |
-| Hardware | `1× Intel Arc Pro B70 (32 GB)`, `230 W` power cap, idle host, one request at a time |
+| Hardware | `1× Intel Arc Pro B70 (32 GB)`, `230 W` power cap, one request at a time. Idle host for arms started before 15:04 CET (+0100); later arms (repeat boots, release-tree checks, the battery) ran while an unrelated vLLM server was resident on the other card |
 | Engine image | `vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7` (stock, no patches) |
 | Plugin | `vllm-hf-int4-g16-xpu` v0.5.0 campaign tree: base `a10410267b1ecf008fafffe98bcd05216fa6cb1d` plus a working-tree diff with SHA-256 `5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa` (recorded per arm in `arms_sanitized.json`) |
 | Model | [`SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ`](https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ) revision `f216daa33b3b58263e8f168c53cbbcaf9755dc31` (base `google/gemma-4-26B-A4B-it` revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`). Every tensor checked against the published `tensor_sha256_manifest.json` before the campaign: `35,923/35,923` match |
@@ -28,20 +28,20 @@ KV arm names: `k8v4` is `--kv-cache-dtype turboquant_k8v4` (8-bit K, 4-bit V). `
 | `G5` rot0 xmx1 | `4bit` | 87.37 / 72.45 / 60.64 | 4.31 / 44.90 s | 718.4 |
 | `G4` rot1 xmx1 | `4bit` | 83.87 / 70.01 / 58.84 | 4.37 / 45.08 s | 715.5 |
 
-The 32K prompt is 32,258 tokens (ladder target 32,368). At 32K, the XMX decode kernel adds 52% over the Triton decode of the same backend (`G6` 71.94 against `G2` 47.17). Rotating V costs 4.5% (`G3` against `G6`) at 32K. The TTFT gain (181.55 s to 44.90 s) is the plugin backend's chunked prefill against `TRITON_ATTN`, not the KV format.
+The 32K prompt is 32,258 tokens (ladder target 32,368). At 32K, the XMX decode kernel adds 52.5% over the Triton decode of the same backend (`G6` 71.94 against `G2` 47.17). Rotating V costs 4.5% (`G3` against `G6`) at 32K. The TTFT gain (181.55 s to 44.90 s) is the plugin backend's chunked prefill against `TRITON_ATTN`, not the KV format.
 
 ## 2. KV capacity counted by vLLM
 
 | Maximum context | BF16 | `k8v4` | `4bit` |
 |---|---:|---:|---:|
-| 32,768 | 207,414 tokens | 198,486 to 198,872 (varies by arm) | 198,171 |
-| 262,144 | 447,574 tokens (10.21 GiB) | 278,859 (10.16 GiB) | not run |
+| 32,768 | 207,414 to 208,486 (varies by arm) | 198,486 to 198,872 (varies by arm) | 198,171 |
+| 262,144 | 447,574 tokens (10.21 GiB) | 278,859 (10.16 GiB); 279,314 in `GL_k8v4_xmx0` | not run |
 
 TurboQuant holds **fewer** tokens than BF16 on this model (`DNR-051`). vLLM 0.31 keeps the first 2 and last 2 layers of a non-hybrid model at BF16 under TurboQuant and offers no opt-out. Why the total falls below BF16 was not isolated. On Gemma-4 compressed KV is a speed route, not a capacity route.
 
 ## 3. Served perplexity, paired against `G1` (`paired_ppl_vs_G1_bf16kv.{txt,json}`)
 
-Rows: 4 WikiText-2 and 4 code windows of 512 tokens (chat-template wrapped, scored from position 19), and 8 `long4k` rows of 4,096 tokens scored from position 512. The server prefills in 2,048-token chunks, so only `long4k` positions ≥ 2,048 attend over K/V read back from the cache (`long4k_cached`, 16,384 tokens). The 512-token rows never read the cache. 95% CIs: 32-token block bootstrap, 2,000 resamples.
+Rows: 4 WikiText-2 and 4 code windows of 512 tokens (chat-template wrapped, scored from position 19), and 8 `long4k` rows of 4,096 tokens scored from position 512. The server prefills in 2,048-token chunks, so only `long4k` positions ≥ 2,048 attend over K/V read back from the cache (`long4k_cached`, 16,384 tokens). The 512-token rows never read the cache. 95% CIs: 32-token block bootstrap, 2,000 resamples. The campaign's KV quality gate (`1% gate` below): the upper bound of this CI for `long4k_cached` must stay at or below +1.0%.
 
 | Arm | WT2 | Code | `long4k_cached` | `long4k_cached` vs `G1` |
 |---|---:|---:|---:|---|
@@ -51,7 +51,7 @@ Rows: 4 WikiText-2 and 4 code windows of 512 tokens (chat-template wrapped, scor
 | `G5` `4bit` rot0 | 24.80806 | 12.22381 | 12.44283 | +0.80% [−0.33%, +1.90%] |
 | `G4` `4bit` rot1 | 24.80806 | 12.22381 | 12.34309 | −0.01% [−0.72%, +0.71%] |
 
-CIs are on mean per-token NLL, shown as relative PPL (exp(ΔNLL) − 1). Every CI includes 0. The upper bound of the two unrotated arms passes 1% by 0.9 points; the rotated arms stay inside ±1.10%. Paired rotation effect on `long4k_cached`: `k8v4` −1.09% (CI [−2.13%, −0.004%], `G3` against `G6`), `4bit` −0.80% (CI [−1.80%, +0.32%], `G4` against `G5`); see `paired_ppl_rotation.txt`.
+CIs are on mean per-token NLL, shown as relative PPL (exp(ΔNLL) − 1). Every CI includes 0. The two unrotated arms fail the 1% gate (upper bounds +1.92% and +1.90%); the rotated arms pass (+0.44% and +0.71%). Paired rotation effect on `long4k_cached`: `k8v4` −1.09% (CI [−2.13%, −0.004%], `G3` against `G6`), `4bit` −0.80% (CI [−1.80%, +0.32%], `G4` against `G5`); see `paired_ppl_rotation.txt`.
 
 All TurboQuant arms give the same WT2 and Code PPL to 5 decimals: those rows never read the cache, and every TurboQuant arm runs the same plugin prefill. They differ from `G1` by −0.06% and −0.26% because `G1` runs `TRITON_ATTN`. `G6` equals `G2` on every scored position: the XMX decode kernel is not used during prompt scoring.
 
@@ -64,13 +64,13 @@ All TurboQuant arms give the same WT2 and Code PPL to 5 decimals: those rows nev
 | `GL_k8v4_niah262k` | 262,016 | 45.24 (24 tokens) | 2,948.8 s | found |
 | `GL_k8v4_xmx0` (Triton decode) | 131,072 | 20.13 | 713.0 s | |
 
-`GL_k8v4_defaults` records `ok: false`: its third needle prompt, aimed at 262,144, was 100 tokens too long and the server returned HTTP 400. The harness now tokenizes and trims the needle prompt; `GL_k8v4_niah262k` is the rerun.
+`GL_k8v4_defaults` records `ok: false`: its third needle prompt, aimed at 262,144, was rejected with HTTP 400. The prompt was sized from a per-line token estimate; that it overshot the maximum is inferred from the fix, which tokenizes and trims the prompt and then succeeded. The harness now tokenizes and trims the needle prompt; `GL_k8v4_niah262k` is the rerun.
 
 ## 5. Per-item greedy battery
 
 26 items (exact answers, code, 12 tool-call round trips, multi-turn, logprob probes), greedy, seed 4242, thinking off, with [`tools/eval-diff/eval_diff_and_tools_greedy_nothink.py`](../../../tools/eval-diff/eval_diff_and_tools_greedy_nothink.py). Each arm is a fresh boot with the plugin defaults and the route's tool parser (`--enable-auto-tool-choice --tool-call-parser gemma4`). The prompts are short, so this tests the compressed-KV decode path at shallow depth, not at 32K. Files: `battery/`.
 
-| Arm | Passed | Against BF16: broken / fixed | McNemar p | Logprob top-1 | Mean top-k KL |
+| Arm | Passed | Against BF16: broken / fixed | McNemar p | Logprob top-1 (positions) | Mean top-k KL |
 |---|---:|---|---:|---:|---:|
 | `BG_bf16` | 20/26 | reference | | | |
 | `BG_k8v4` | 19/26 | 2 / 1 | 1.0 | 8/8 | 2.97e-8 |
@@ -91,7 +91,7 @@ The campaign ran on plugin tree diff `5ac2e3cb…`. The release tree adds the fi
 
 On this MoE model `w4a16` and `auto` differ by −0.50% WT2 (CI [−1.64%, +0.64%]) and −0.07% at cached `long4k` positions (CI includes 0), with TTFT +2% at 8K. Keep `auto`.
 
-Full GPU test suite of the release tree on one B70 inside the pinned image: `1064 passed, 1 skipped, 0 failed` in 508 s (the skip needs a file from the cookbook checkout).
+Full GPU test suite on one B70 inside the pinned image: `1064 passed, 1 skipped, 0 failed` in 508 s on the tree of arms `F1`–`F4`, and `1066 passed, 1 skipped, 0 failed` in 516 s on the `v0.5.0` release branch, which adds the XPU-only attention-backend registration and its test (`campaign_checks.json`; the skip needs a file from the cookbook checkout).
 
 ## 7. Findings
 
