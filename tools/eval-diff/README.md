@@ -8,7 +8,7 @@ Python 3.11+, no `pip install`.
 |---|---|---|
 | `eval_diff_and_tools.py` | R4 | Per-item exact answers, a structured tool-call round trip, and logprob drift between two OpenAI-compatible endpoints |
 | `verify_public_hf_checkpoint.py` | R7 | Every tensor and every non-weight file of a downloaded safetensors checkpoint matches a published SHA-256 manifest |
-| `eval_diff_and_tools_greedy_nothink.py` | R4 | The same 26 items at schema `eval-diff-and-tools/1`, with `enable_thinking: false` sent in greedy mode, lenient key order on one multi-turn JSON item, and no strict-JSON parsing. Used by the `vllm-hf-int4-g16-xpu` v0.5.0 KV-cache diffs. Compare its results only with runs of the same file (SHA-256 `904b7aaf41afaac67d98771740c2c3610ed397d21863a5413817b1078a923f89`) |
+| `eval_diff_and_tools_greedy_nothink.py` | R4 | The same 26 items at schema `eval-diff-and-tools/1`, with `enable_thinking: false` sent in greedy mode, lenient key order on one multi-turn JSON item, and no strict-JSON parsing. Used by the `vllm-hf-int4-g16-xpu` v0.5.0 KV-cache diffs; kept frozen to reproduce them. It lacks the main script's hardening: `diff` does not refuse unpaired runs (different seed, sampling or battery), KL is not limited to shared probes, and the code items run `exec()` in-process without the subprocess sandbox. Run it only on outputs you trust, and check pairing yourself. Compare its results only with runs of the same file (SHA-256 `904b7aaf41afaac67d98771740c2c3610ed397d21863a5413817b1078a923f89`) |
 
 ## 1. Diff two endpoints (exactness, tool calling, logprob drift)
 

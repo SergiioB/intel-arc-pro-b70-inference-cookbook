@@ -15,7 +15,7 @@ Example (one card; pass each DRM node of the card with --device):
     --arm Q2_k8v4 --kv turboquant_k8v4 --env HF_INT4_G16_MODE=auto --steps ppl,ladder
 Each arm gets its own VLLM_CACHE_ROOT (/cache/vllm-<arm>): vLLM's compile cache key omits plugin env (DNR-050).
 """
-import argparse, json, math, os, shlex, subprocess, sys, time, urllib.request
+import argparse, hashlib, json, math, os, re, shlex, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 IMAGE = "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7"
@@ -134,6 +134,11 @@ def served_ppl(a, corpus):
     # calibration rows (4,096 tokens), scored only at positions >= 512, so most scored
     # tokens attend over a cached (compressed) prefix.  Same rows in every arm.
     cal = [list(map(int, r)) for r in c["cal_rows"][:64]]
+    if len(cal) < 64 or any(len(r) != 512 for r in cal):
+        raise ValueError(f"corpus needs 64 cal_rows of 512 tokens for long4k; got {len(cal)} rows")
+    for key in ("wt_eval_rows", "code_eval_rows"):
+        if not c[key] or any(len(r) <= start for r in c[key]):
+            raise ValueError(f"corpus {key} is empty or has a row no longer than eval_start_pos {start}")
     domains = (("wt2", [list(map(int, r)) for r in c["wt_eval_rows"]], start),
                ("code", [list(map(int, r)) for r in c["code_eval_rows"]], start),
                ("long4k", [sum(cal[8 * i:8 * i + 8], []) for i in range(8)], 512))
@@ -142,8 +147,10 @@ def served_ppl(a, corpus):
         for row in rows:
             plp = post(a.base, "/v1/completions", {"model": "m", "prompt": row, "max_tokens": 1,
                                                    "temperature": 0.0, "prompt_logprobs": 1})["choices"][0]["prompt_logprobs"]
-            assert len(plp) == len(row), (len(plp), len(row))
+            if len(plp) != len(row):
+                raise RuntimeError(f"server returned {len(plp)} prompt logprobs for a {len(row)}-token row")
             nll += [-float(plp[p][str(row[p])]["logprob"]) for p in range(first, len(row))]
+        # Stored rounded to 1e-5 nats: identity checks on these arrays are exact at that resolution.
         res[dom] = {"ppl": math.exp(sum(nll) / len(nll)), "n_tokens": len(nll), "nll": [round(x, 5) for x in nll]}
         print(f"  ppl {dom}: {res[dom]['ppl']:.5f} ({len(nll)} tok)", flush=True)
     return res
@@ -202,21 +209,25 @@ def main():
                                                    "eval_diff_and_tools_greedy_nothink.py"))
     ap.add_argument("--port", type=int, default=8096)
     a = ap.parse_args()
-    extra = a.extra.split()
-    tps = [x.split("=", 1)[1] for x in extra if x.startswith("--tensor-parallel-size=")]
-    tps += [extra[i + 1] if i + 1 < len(extra) else "" for i, x in enumerate(extra) if x in ("--tensor-parallel-size", "-tp")]
+    extra = shlex.split(a.extra)  # the serve command runs under bash, so tokenize like a shell
+    tps = []
+    for i, x in enumerate(extra):
+        m = re.fullmatch(r"(--tensor-parallel-size|-tp)(=|(?<=-tp))?(.*)", x)
+        if m:
+            tps.append(m.group(3) if m.group(3) else (extra[i + 1] if i + 1 < len(extra) else ""))
     if len(tps) > 1 or (tps and not tps[0].isdigit()):
         ap.error(f"--extra must give --tensor-parallel-size once with a number; got {tps}")
     tp = tps[0] if tps else "1"
-    if len(a.device) != 2 * int(a.cards) or tp != a.cards:
+    if len(set(a.device)) != len(a.device) or len(a.device) != 2 * int(a.cards) or tp != a.cards:
         ap.error(f"--cards {a.cards} needs {2 * int(a.cards)} --device nodes (card and render node per GPU) and "
-                 f"--tensor-parallel-size {a.cards} in --extra; got {len(a.device)} nodes and TP {tp}")
+                 f"--tensor-parallel-size {a.cards} in --extra; got {len(set(a.device))} distinct nodes and TP {tp}")
     a.base = f"http://127.0.0.1:{a.port}"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     env = dict(kv.split("=", 1) for kv in a.env.split(",") if kv)
     rec = {"arm": a.arm, "env": env, "kv": a.kv, "max_len": a.max_len, "cards": a.cards, "tensor_parallel_size": int(tp), "extra": a.extra, "model": a.model,
            "plugin_head": sh(["git", "-C", a.plugin, "rev-parse", "HEAD"]).stdout.strip(),
-           "plugin_dirty_diff_sha": sh(["bash", "-c", f"git -C {a.plugin} diff | sha256sum"]).stdout.split()[0],
+           "plugin_dirty_diff_sha": hashlib.sha256(subprocess.run(["git", "-C", a.plugin, "diff"], capture_output=True,
+                                                                   check=True).stdout).hexdigest(),
            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     name = None
     try:

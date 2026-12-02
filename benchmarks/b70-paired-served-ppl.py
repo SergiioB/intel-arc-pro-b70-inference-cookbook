@@ -10,7 +10,8 @@ Prints one text line per arm and domain, then the whole result as JSON on the la
 The JSON also records position identity, so bit-equality claims can be checked from the record:
 per domain, how many positions differ from the reference (for long4k, how many of those never read
 the cache, and the first differing scored index), and per arm the SHA-256 of its per-position NLL
-(float64 little-endian, wt2 then code then long4k).
+(float64 little-endian, wt2 then code then long4k). The harness stores NLL rounded to 1e-5 nats, so
+"identical" means identical at that resolution.
 """
 import hashlib, json, math, random, struct, sys
 from pathlib import Path
@@ -20,16 +21,22 @@ from pathlib import Path
 # prefills in 2,048-token chunks, so only positions >= 2,048 attend over KV read back from the cache;
 # earlier positions see fresh K/V and cannot show a KV-cache effect.  long4k_cached keeps just those.
 ROW, FIRST, CHUNK = 4096, 512, 2048
+DOMAINS = ("wt2", "code", "long4k")
 
 
 def load(d, arm):
-    name, _, key = arm.partition("@")
+    name, at, key = arm.partition("@")
+    if at and not key:
+        raise ValueError(f"{arm}: name the pass after '@' (e.g. @ppl2)")
     ppl = json.loads((Path(d) / f"{name}.json").read_text())[key or "ppl"]
-    if "long4k" in ppl:
-        nll, per = ppl["long4k"]["nll"], ROW - FIRST
-        assert len(nll) % per == 0, len(nll)
-        sub = [x for i in range(0, len(nll), per) for x in nll[i + CHUNK - FIRST:i + per]]
-        ppl["long4k_cached"] = {"ppl": math.exp(sum(sub) / len(sub)), "nll": sub}
+    missing = [dom for dom in DOMAINS if not ppl.get(dom, {}).get("nll")]
+    if missing:
+        raise ValueError(f"{arm}: no per-token NLL for {missing}")
+    nll, per = ppl["long4k"]["nll"], ROW - FIRST
+    if len(nll) % per:
+        raise ValueError(f"{arm}: long4k has {len(nll)} scored tokens, not a multiple of {per}")
+    sub = [x for i in range(0, len(nll), per) for x in nll[i + CHUNK - FIRST:i + per]]
+    ppl["long4k_cached"] = {"ppl": math.exp(sum(sub) / len(sub)), "nll": sub}
     return ppl
 
 
@@ -70,10 +77,9 @@ def main():
         out["arms"][arm] = {}
         out["nll_sha256"][arm] = nll_sha256(a)
         for dom in ("wt2", "code", "long4k", "long4k_cached"):
-            if dom not in a or dom not in r:
-                continue
             x, y = a[dom]["nll"], r[dom]["nll"]
-            assert len(x) == len(y), (arm, dom, len(x), len(y))
+            if len(x) != len(y):
+                raise ValueError(f"{arm} {dom}: {len(x)} scored tokens against {len(y)} in {ref}")
             diff = [p - q for p, q in zip(x, y)]
             mean = sum(diff) / len(diff)
             lo, hi = boot_ci(diff)
