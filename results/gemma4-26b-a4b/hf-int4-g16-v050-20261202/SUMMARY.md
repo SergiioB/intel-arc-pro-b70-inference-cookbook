@@ -28,7 +28,7 @@ KV arm names: `k8v4` is `--kv-cache-dtype turboquant_k8v4` (8-bit K, 4-bit V). `
 | `G5` rot0 xmx1 | `4bit` | 87.37 / 72.45 / 60.64 | 4.31 / 44.90 s | 718.4 |
 | `G4` rot1 xmx1 | `4bit` | 83.87 / 70.01 / 58.84 | 4.37 / 45.08 s | 715.5 |
 
-The 32K prompt is 32,368 tokens. At 32K, the XMX decode kernel adds 52% over the Triton decode of the same backend (`G6` 71.94 against `G2` 47.17). Rotating V costs 4.5% (`G3` against `G6`) at 32K. The TTFT gain (181.55 s to 44.90 s) is the plugin backend's chunked prefill against `TRITON_ATTN`, not the KV format.
+The 32K prompt is 32,258 tokens (ladder target 32,368). At 32K, the XMX decode kernel adds 52% over the Triton decode of the same backend (`G6` 71.94 against `G2` 47.17). Rotating V costs 4.5% (`G3` against `G6`) at 32K. The TTFT gain (181.55 s to 44.90 s) is the plugin backend's chunked prefill against `TRITON_ATTN`, not the KV format.
 
 ## 2. KV capacity counted by vLLM
 
@@ -109,4 +109,4 @@ Boot times in `arms_sanitized.json` are polled every 3 s, so arms often share a 
 - `arms_sanitized.json`: every arm: env, KV dtype, maximum context, vLLM KV capacity lines, served PPL, each ladder run, needles, `ok` and any error.
 - `paired_ppl_vs_G1_bf16kv.txt` and `.json`: paired PPL with CIs for every arm against `G1`.
 - `paired_ppl_rotation.txt`: rotated against unrotated V, same KV dtype.
-- PPL corpus: `corpus_gemma4_chatcal.pt`, SHA-256 `af88667311fc872137b0f662e1af0fec3adc4eecfb2a13bbdd6cb784167d6db4`, the `--chat-template` corpus of the published checkpoint (`eval_start_pos = 19`). Not published; rebuild it with the plugin's corpus builder.
+- PPL corpus: `corpus_gemma4_chatcal.pt`, SHA-256 `af88667311fc872137b0f662e1af0fec3adc4eecfb2a13bbdd6cb784167d6db4`, the `--chat-template` corpus of the published checkpoint (`eval_start_pos = 19`). Published as `ppl_rows.json` (SHA-256 `c7e6b7299fb8e041b48a3c9450cb54fe9b34b6c5180caca1c4afca86a1c4957c`): the exact rows the PPL step reads (the first 64 calibration rows that build `long4k`, and the WT2 and Code eval rows). Pass it to the harness as `--corpus`.

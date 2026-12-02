@@ -20,7 +20,9 @@ and catalog record `nanbeige43-33b-vllm-hf-int4-g16-v2-think-32k-20261130`. Trea
 separate generation under evaluation, not as a drop-in replacement for the compressed-tensors
 W4A16 rows above.
 
-## Compressed KV cache on the HF-INT4-G16 checkpoint (2026-12-02)
+## Compressed KV cache on the HF-INT4-G16 checkpoint (2026-12-02, candidate)
+
+Release gates R4 and R6 are partial ([gate record](../../results/nanbeige43-33b/hf-int4-g16-v050-20261202/README.md)), so this is a candidate, not the current route.
 
 With [`vllm-hf-int4-g16-xpu@v0.5.0`](https://github.com/SergiioB/vllm-hf-int4-g16-xpu) on one B70, measured on
 `SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ` rev `51a0a85` (every tensor matched the published manifest before the run):

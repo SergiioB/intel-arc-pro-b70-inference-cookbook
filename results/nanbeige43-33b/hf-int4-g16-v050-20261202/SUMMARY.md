@@ -91,4 +91,4 @@ The one broken item, `tool.currency.string_number_date`, makes the exact tool ca
 - `battery/`: sanitized battery runs (`B*.battery.json`, `base_url` replaced) and paired diffs (`*_vs_*.md` verbatim, `.json` machine-readable).
 - `arms_sanitized.json`: every arm, including the three that did not boot, with vLLM's capacity error.
 - `paired_ppl_vs_N0_bf16kv.txt` and `.json`: paired PPL with CIs for every arm against `N0`.
-- PPL corpus: `corpus_512x512.pt`, SHA-256 `5261e747c3db8491ab5f59ff3de4027663b04353a0f07c276a41065932748b75` (WT2 eval rows SHA-256 `0570e894…`, code eval rows `f905ad47…`, as recorded in the corpus metadata). Not published; rebuild it with the plugin's corpus builder.
+- PPL corpus: `corpus_512x512.pt`, SHA-256 `5261e747c3db8491ab5f59ff3de4027663b04353a0f07c276a41065932748b75` (WT2 eval rows SHA-256 `0570e894…`, code eval rows `f905ad47…`, as recorded in the corpus metadata). Published as `ppl_rows.json` (SHA-256 `9ea520aad843592d8c1cebae321f0e7e0ea755cd2c8aa7a47d93e608ebd13c79`): the exact rows the PPL step reads (the first 64 calibration rows that build `long4k`, and the WT2 and Code eval rows). Pass it to the harness as `--corpus`.

@@ -37,7 +37,7 @@ Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), an
 | `Q0` BF16 | 7.89374 | 2.51488 | 4.12978 | reference |
 | `Q1w` BF16, W4A16 prefill | 7.88823 | 2.51845 | 4.12353 | −0.15% [−0.29%, −0.01%] |
 | **`Q2` `k8v4` rot1** | **7.89374** | **2.51488** | **4.13240** | **+0.06% [−0.09%, +0.22%]** |
-| `QD3` `k8v4` rot1, second boot | 7.89374 | 2.51488 | 4.13240 | +0.06% (identical to `Q2`) |
+| `QD3` `k8v4` rot1, second boot | 7.89374 | 2.51488 | 4.13240 | +0.06% [−0.09%, +0.22%] (equal to `Q2` to 5 decimals; 41 of 32,760 positions differ) |
 | `Q3` `4bit` rot0 | 7.89234 | 2.51790 | 4.13041 | +0.02% [−0.19%, +0.23%] |
 | `Q4` `4bit` rot1 | 7.88866 | 2.52157 | 4.12574 | −0.10% [−0.28%, +0.08%] |
 | `QD1` `4bit` rot1, second boot | 7.88565 | 2.52540 | 4.12953 | −0.01% [−0.19%, +0.17%] |
@@ -48,7 +48,7 @@ Rows: 4 WikiText-2 and 4 code windows of 512 tokens (scored from position 1), an
 
 - **Within one boot, scoring is bit-identical.** `QD4` scored every row twice in the same boot: 0 of 32,760 positions differ between the passes.
 - **Across boots, `turboquant_4bit_nc` changes at every position.** Five boots gave five WT2 values (7.88349 to 7.89234), and they differ from the first scored position on, including the 512-token rows that never read the cache. vLLM's own TurboQuant backend (`QD2`, `HF_INT4_G16_XE2_TQ_ATTN=0`) varies the same way. Something set at boot outside the cache read path changes; the cause has not been found (`DNR-053`).
-- **`turboquant_k8v4` matched in both boots.** `Q2` equals `Q0` on every WT2 and Code position, and its first `long4k` difference from `Q0` is at scored index 1,537 (position 2,049), the first cached position. A second boot (`QD3`) equals `Q2` on every scored position. Two boots do not prove it never varies: on Nanbeige4.3-33B one of two `k8v4` boots varied.
+- **`turboquant_k8v4` varied much less, but did vary.** `Q2` equals `Q0` on every WT2 and Code position, and its first `long4k` difference from `Q0` is at scored index 1,537 (position 2,049), the first cached position. A second boot (`QD3`) agrees with `Q2` to 5 decimals on every domain but differs at 41 of 32,760 positions (WT2 4, Code 1, `long4k` 36), 15 of which never read the cache. On Nanbeige4.3-33B one of two `k8v4` boots differed at almost every position.
 - Every `long4k_cached` CI above includes 0, so the boot-to-boot spread is inside the measured noise. Compare KV dtypes with paired CIs, not by bit equality of single boots.
 
 ## 4. 262,144 context on one B70 (`QL_4bit_defaults`)
@@ -78,7 +78,7 @@ No item changes pass state under either compressed KV dtype. Verbatim outputs: `
 
 ## 6. Findings
 
-1. **Use `turboquant_k8v4` up to about 220K tokens.** 2.35× the BF16 capacity, same scores in both boots, PPL at cached positions +0.06% (CI includes 0), 7.7% slower decode at 32K.
+1. **Use `turboquant_k8v4` up to about 220K tokens.** 2.35× the BF16 capacity, scores equal to 5 decimals in both boots, PPL at cached positions +0.06% (CI includes 0), 7.7% slower decode at 32K.
 2. **Use `turboquant_4bit_nc` only past that.** It served 262,144 tokens and found the needle at 262,044, but decodes 24% slower than BF16 KV at 32K (18% slower than `k8v4`) and its scores change from boot to boot (by up to 0.11% WT2 PPL).
 3. **Keep `HF_INT4_G16_MODE=auto` for dense models** (`DNR-052`). `w4a16` prefill is 42% slower at 8K (1,384 against 2,393 tok/s) for −0.15% PPL at cached positions.
 
@@ -87,4 +87,4 @@ No item changes pass state under either compressed KV dtype. Verbatim outputs: `
 - `battery/`: sanitized battery runs (`B*.battery.json`, `base_url` replaced) and paired diffs (`*_vs_*.md` verbatim, `.json` machine-readable).
 - `arms_sanitized.json`: every arm: env, KV dtype, maximum context, vLLM KV capacity lines, served PPL, each ladder run, needles, `ok` and any error.
 - `paired_ppl_vs_Q0_bf16kv.txt` and `.json`: paired PPL with CIs for every arm against `Q0`.
-- PPL corpus: `corpus_256k_pinned.pt`, SHA-256 `33a4626c98ecfee70c3116df20470ef9bb50e5431f9845e3f983169bb3712c26` (WT2 eval rows SHA-256 `14049ba0…`, code eval rows `6c3a613f…`, as recorded in the corpus metadata). Not published; rebuild it with the plugin's corpus builder.
+- PPL corpus: `corpus_256k_pinned.pt`, SHA-256 `33a4626c98ecfee70c3116df20470ef9bb50e5431f9845e3f983169bb3712c26` (WT2 eval rows SHA-256 `14049ba0…`, code eval rows `6c3a613f…`, as recorded in the corpus metadata). Published as `ppl_rows.json` (SHA-256 `10392617d5f7157ea1e200457aa71a151e0bc734b88720835a6d1b1a006b87bd`): the exact rows the PPL step reads (the first 64 calibration rows that build `long4k`, and the WT2 and Code eval rows). Pass it to the harness as `--corpus`.
