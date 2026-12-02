@@ -27,7 +27,7 @@ not share a numeric authority or an interchangeable patch list.
 `--kv-cache-dtype turboquant_k8v4` holds 227,651 KV tokens at a 32K maximum against 96,779 for BF16, matched in both boots it ran,
 and moves served PPL at cached positions by +0.06% (CI [−0.09%, +0.22%]); greedy decode costs 7.7% at 32K
 (26.01 against 28.19 tok/s). `turboquant_4bit_nc` served `--max-model-len 262144` (394,688 KV tokens) and found a needle at
-262,044 tokens (prompt 261,950, TTFT 367.9 s, decode 6.73 tok/s), but decodes 24% slower at 32K and its scores change from boot to boot
+262,044 tokens (prompt 261,950, TTFT 367.9 s, decode 6.73 tok/s), but decodes 24% slower than BF16 KV at 32K (18% slower than `k8v4`) and its scores change from boot to boot
 (up to 0.11% WikiText-2 PPL, also on vLLM's own TurboQuant backend; cause unexplained, `DNR-053`). Keep `HF_INT4_G16_MODE=auto` for this
 dense model (`DNR-052`). Serve with `--enable-auto-tool-choice --tool-call-parser qwen3_xml`.
 [Receipts](../../results/qwen38-27b/hf-int4-g16-v050-20261202/SUMMARY.md).

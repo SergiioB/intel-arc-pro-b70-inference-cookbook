@@ -79,7 +79,7 @@ No item changes pass state under either compressed KV dtype. Verbatim outputs: `
 ## 6. Findings
 
 1. **Use `turboquant_k8v4` up to about 220K tokens.** 2.35× the BF16 capacity, same scores in both boots, PPL at cached positions +0.06% (CI includes 0), 7.7% slower decode at 32K.
-2. **Use `turboquant_4bit_nc` only past that.** It served 262,144 tokens and found the needle at 262,044, but decodes 24% slower at 32K and its scores change from boot to boot (by up to 0.11% WT2 PPL).
+2. **Use `turboquant_4bit_nc` only past that.** It served 262,144 tokens and found the needle at 262,044, but decodes 24% slower than BF16 KV at 32K (18% slower than `k8v4`) and its scores change from boot to boot (by up to 0.11% WT2 PPL).
 3. **Keep `HF_INT4_G16_MODE=auto` for dense models** (`DNR-052`). `w4a16` prefill is 42% slower at 8K (1,384 against 2,393 tok/s) for −0.15% PPL at cached positions.
 
 ## Files
