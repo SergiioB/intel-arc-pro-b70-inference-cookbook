@@ -6,6 +6,7 @@ This directory is the family hub for Gemma-4-26B-A4B-it serving on one Intel Arc
 
 | Route | Hardware | Artifact and serving goal | Start here |
 |---|---|---|---|
+| Candidate (2026-12-03 full measurement, release gate R6 partial: the other card was not empty): same `v0.5.0` route, `--kv-cache-dtype turboquant_k8v4` | One B70 (230 W) | Model-card sampled decode, interleaved with three BF16-KV boots: **78.54 / 75.08 / 64.81 tok/s** at 0 / 8K / 32K against **87.83-88.14 / 56.07-56.16 / 39.08-39.13**; TTFT at 32K 45.3 s against 182 s. Top-100 KLD against BF16 KV 0.024 nats per cached position, 0.014 of it from the attention backend. On two B70s (TP2 + expert parallel) `k8v4` misses the 1% KV gate on its CI (+0.63% [−0.05%, +1.33%], one boot per arm) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-v050-fullmeasure-20261203/SUMMARY.md), catalog records `gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-sampled-32k-20261203` and `gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-tp2-32k-20261203` |
 | Candidate (2026-12-02, release gates R4 and R6 partial): vLLM XPU + `vllm-hf-int4-g16-xpu@v0.5.0`, same checkpoint, `--kv-cache-dtype turboquant_k8v4` with the plugin's Xe2 TurboQuant attention backend | One B70 (230 W) | Same checkpoint (`rev f216daa33b3b58263e8f168c53cbbcaf9755dc31`). Greedy decode **90.04 / 78.93 / 68.69 tok/s** at 0 / 8K / 32K against **92.19 / 58.57 / 40.58** with BF16 KV in the same session; **48.86 against 23.72 tok/s at 128K**; needle found at 262,016 tokens. Served PPL at cached positions **−0.33%** against BF16 KV (CI [−1.10%, +0.44%]). Holds fewer KV tokens than BF16 (`DNR-051`) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/SUMMARY.md), catalog records `gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-32k-20261202` and `gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-128k-20261202` |
 | **Current (2026-12-01):** vLLM XPU + `vllm-hf-int4-g16-xpu@v0.4.1`, HF-INT4-G16 v2 MoE Full-H GPTQ (`--chat-template` calibrated, `--kv-cache-dtype auto`) | One B70 (230 W) | Public bit-verified checkpoint [`SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ`](https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ) (`rev f216daa33b3b58263e8f168c53cbbcaf9755dc31`), 32,768 ctx, `--kv-cache-dtype auto`: **86.04 / 58.24 / 40.49 tok/s** decode at 0 / 8K / 32K, served-vs-offline PPL parity **PASS** (`0.74%` WT2 / `0.76%` Code), paired 26-item diff **17/26 -> 20/26** vs plain RTN (`3` fixed, `0` broken) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-v2-20261201/SUMMARY.md), catalog record `gemma4-26b-a4b-vllm-hf-int4-g16-v2-chatcal-auto-kv-32k-20261201` |
 | Superseded (2026-11-30): BOS-less GPTQ staging + `fp8` KV | One B70 (230 W) | Historical first-MoE generation (BOS-less calibration + `fp8` KV; superseded by `2026-12-01` and `DNR-049`) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-moe-gptq-20261130/SUMMARY.md), catalog record `gemma4-26b-a4b-vllm-hf-int4-g16-moe-gptq-32k-20261130` |
@@ -36,6 +37,14 @@ HF_INT4_G16_BACKEND=native HF_INT4_G16_MODE=auto vllm serve SergiioB/gemma-4-26B
 
 After upgrading from `0.4.x`, clear the vLLM compile cache once (`VLLM_CACHE_ROOT`, default `~/.cache/vllm`), see `DNR-050`. Use `--kv-cache-dtype auto` instead when you need the most KV tokens rather than speed at depth (447,574 against 278,859 at a 262K maximum).
 
+## What changed on 2026-12-03 (`v0.5.0`, full measurement, candidate)
+
+R4 now passes on one card and R6 is partial only because an unrelated, idle vLLM server stayed on the other card ([gate record](../../results/gemma4-26b-a4b/hf-int4-g16-v050-fullmeasure-20261203/README.md)).
+
+- **Model-card sampled rates, interleaved `BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16`, with telemetry.** `k8v4` decodes 64.81 tok/s at 32K against 39.08 to 39.13 for the three BF16-KV boots (1.66×), and 11% slower at depth 0. The card stays below the 230 W cap at about 2.7 GHz in every arm.
+- **Mean and tail KLD against BF16 KV.** 0.0236 nats per cached position for `k8v4` (p99.9 4.07) and 0.0210 for `4bit_nc`. Both show 0.0143 at positions that never read the cache, so most of the drift is the attention backend, not the KV format; the tail sits at chat-segment starts of the test rows.
+- **Two B70s.** TP2 with expert parallelism serves and halves 32K prefill time with BF16 KV (361 against 178 tok/s), but adds only 3% to 14% to single-request decode. `k8v4` under TP2 misses the 1% PPL gate on its CI; use one card for `k8v4` until a repeat pair says otherwise.
+
 ## What changed on 2026-12-02 (`v0.5.0`, candidate)
 
 This generation is a candidate: release gates R4 (no mean and tail KLD) and R6 (no per-cell telemetry, greedy rates, no interleaved session) are partial. See the [gate record](../../results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/README.md).
@@ -64,6 +73,7 @@ HF_INT4_G16_BACKEND=native HF_INT4_G16_MODE=auto vllm serve SergiioB/gemma-4-26B
 
 ## Do not mix
 
+- The `2026-12-03` model-card sampled rates with the `2026-12-02` greedy rates, or the `2026-12-03` TP2 greedy filler-prompt rates with either.
 - The `2026-12-02` greedy rates (`exactness-only`) with the `2026-12-01` model-card sampling rates: greedy runs faster at `0K` (`92.19` against `86.04 tok/s` with BF16 KV).
 - The `0K` decode rate (`86.04 tok/s`) with deep-context rates (`58.24` at `8K`, `40.49` at `32K`, where `32K` TTFT is `152.3 s`).
 - The superseded `2026-11-30` BOS-less / `fp8` KV numbers with the `2026-12-01` `v0.4.1` / `auto` KV numbers.
@@ -71,6 +81,8 @@ HF_INT4_G16_BACKEND=native HF_INT4_G16_MODE=auto vllm serve SergiioB/gemma-4-26B
 - The `20/26` greedy battery with a clean quality pass: `6/26` items (five `tool.*` items and `exact.arith.sumsq384`) still miss, and no same-session BF16 26-item run was executed on a single 32 GB card.
 
 ## Claim boundary
+
+`v0.5.0` full measurement (2026-12-03): one B70 for the sampled rates and KLD, to 32K, C1; two B70s with TP2 + expert parallelism for PPL and greedy comparisons only, one boot per arm.
 
 `v0.5.0` (2026-12-02): one B70, `--tensor-parallel-size 1`, greedy rates, `turboquant_k8v4` and `turboquant_4bit_nc` measured to 32K (`n=3`), `k8v4` at 128K and 262,016 (`n=1`). Multi-card serving is not part of this record.
 
