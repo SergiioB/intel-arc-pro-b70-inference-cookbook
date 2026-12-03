@@ -8,9 +8,10 @@ Per arm (all optional, selected by --steps):
   kld    top-k prompt logprobs (--kld-topk) at every scored long4k position, written to <arm>.topk.json.gz;
          b70-paired-kld.py turns two arms into mean/tail KLD and top-1 agreement
   ladder_sampled  decode tok/s / TTFT at the same depths on natural corpus text (no filler), with the model's
-         own generation_config sampling (the request sets no temperature/top_p/top_k), fixed seed per rep
+         generation_config sampling plus any --sampling values (required when generation_config has none),
+         fixed seed per rep
   longqa 12 exact-answer questions over one ~--longqa-depth-token record table (direct, two-hop and reverse
-         lookups), greedy; verbatim answers kept for a per-item diff
+         lookups), chat template with thinking off, greedy, 128 tokens; verbatim answers kept for a per-item diff
 With --telemetry-card (DRM card name, repeatable), a thread reads sysfs once a second into <arm>.telemetry.csv:
 energy (uJ; power is its derivative), act_freq of gt0, package and VRAM temperature; the arm JSON records the
 power cap and the wall-clock window of every step.
