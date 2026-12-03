@@ -14,10 +14,16 @@ What the release bot does, what a maintainer does, and the one command that ship
    release PR `chore(master): release X.Y.Z`, which bumps `.release-please-manifest.json` and writes
    the new section of `CHANGELOG.md`. `release-please-config.json` owns the version policy; change
    the bump there, never by hand-editing a tag.
-3. The same job starts the release PR's own checks and, when the repository allows auto-merge,
-   arms auto-merge for it.
-4. A maintainer merges the release PR. That push makes release-please tag `vX.Y.Z` and publish the
-   GitHub release, with the generated `CHANGELOG.md` section as its body.
+3. The same job starts the release PR's own checks, waits for `ci` to pass, and merges the release
+   PR itself.
+4. It then dispatches `release-please.yml` on `master`. That run tags `vX.Y.Z` and publishes the
+   GitHub release, with the generated `CHANGELOG.md` section as its body, and relabels the PR
+   `autorelease: tagged`. No maintainer step is needed.
+
+Why the dispatch: a merge made with `GITHUB_TOKEN` starts no workflow, so the merge push alone
+would never run release-please and the PR would stay `autorelease: pending` with no tag. Until
+2026-12-03 the job only armed auto-merge, which this repository does not allow, so every release PR
+waited for a maintainer to merge it by hand.
 
 ## Why the checks on the release PR need a nudge
 
@@ -36,7 +42,11 @@ GitHub App token with `contents: write`, `pull-requests: write`, and `actions: w
 `RELEASE_PLEASE_TOKEN` secret. The release PR is then authored by a user, and its runs start without
 approval.
 
-## The one command that cuts the release
+## Merging a release PR by hand
+
+Only needed when the job ends red. A failed or cancelled `ci` run leaves the release PR open: merge it with
+the commands below. If the PR merged but the tag is missing (the dispatch failed), start the bot on
+`master` with `gh workflow run release-please.yml --repo "$REPO" --ref master`.
 
 ```bash
 REPO=SergiioB/intel-arc-pro-b70-inference-cookbook
@@ -45,10 +55,8 @@ gh pr checks <number> --repo "$REPO"     # wait for green
 gh pr merge <number> --repo "$REPO" --merge
 ```
 
-Release PRs are merged as merge commits, matching the v1.3.0 - v1.4.1 history.
-
-Hands-off option: enable **Settings -> General -> Allow auto-merge**. The workflow then arms
-auto-merge for the release PR, and the merge happens as soon as the checks pass.
+Release PRs are merged as merge commits, matching the v1.3.0 - v1.4.1 history. A merge by a
+maintainer token starts release-please on its own; no dispatch is needed.
 
 ## Cutting a release by hand
 

@@ -24,6 +24,8 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    # Covers the wait for the release PR's checks (about 2 minutes today).
+    timeout-minutes: 45
     steps:
       - uses: googleapis/release-please-action@v4
         id: release
@@ -98,7 +100,11 @@ jobs:
             done
           fi
 
-      - name: Arm auto-merge for the release PR when the repository allows it
+      # The repository does not allow auto-merge, so nobody merged the release PR
+      # and it sat at "autorelease: pending". Merge it here once its checks pass.
+      # A merge made with GITHUB_TOKEN starts no workflow, so the push it creates
+      # would never run release-please to tag the release; dispatch it instead.
+      - name: Merge the release PR when its checks pass, then tag
         if: ${{ steps.release.outputs.pr != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -106,14 +112,39 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          branch=$(jq -r '.headBranchName' <<<"$PR_JSON")
           number=$(jq -r '.number' <<<"$PR_JSON")
-          if [ "$(gh api "repos/$REPO" --jq .allow_auto_merge)" != "true" ]; then
-            echo "auto-merge is disabled on $REPO; merge release PR #$number once its checks are green:"
-            echo "    gh pr merge $number --repo $REPO --merge"
-            exit 0
+          sha=$(gh api "repos/$REPO/commits/$branch" --jq .sha)
+
+          # Newest run of a workflow on the release PR head that is not the held copy.
+          run_id() {
+            gh api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" --jq \
+              "[.workflow_runs[] | select(.path == \".github/workflows/$1\" and .conclusion != \"action_required\")]
+               | sort_by(.created_at) | last | .id // empty"
+          }
+
+          # pr-precheck skips release-please branches, so ci is the gate.
+          run=""
+          for _ in $(seq 1 30); do
+            run=$(run_id ci.yml)
+            [ -n "$run" ] && break
+            sleep 10
+          done
+          if [ -z "$run" ]; then
+            echo "::error::no ci run started on $sha; release PR #$number stays open"
+            exit 1
           fi
-          if gh pr merge "$number" --repo "$REPO" --auto --merge; then
-            echo "auto-merge armed for release PR #$number; it merges when the checks pass"
-          else
-            echo "::warning::auto-merge was not armed for release PR #$number; merge it after the checks pass (see RELEASING.md)"
+          gh run watch "$run" --repo "$REPO" --interval 15 >/dev/null || true
+          conclusion=$(gh api "repos/$REPO/actions/runs/$run" --jq .conclusion)
+          if [ "$conclusion" != "success" ]; then
+            echo "::error::ci run $run ended $conclusion; release PR #$number stays open"
+            exit 1
           fi
+          echo "ci run $run passed"
+
+          # --match-head-commit: a newer push to master rewrites the release PR, and
+          # the run that push starts merges that version instead.
+          gh pr merge "$number" --repo "$REPO" --merge --match-head-commit "$sha"
+          echo "merged release PR #$number at $sha"
+          gh workflow run release-please.yml --repo "$REPO" --ref master
+          echo "dispatched release-please on master to tag and publish the release"
