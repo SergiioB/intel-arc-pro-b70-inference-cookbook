@@ -36,8 +36,12 @@ Canonical engineering method distilled from measured B70 campaigns across vLLM X
     Check the incumbent route for silent slow fallbacks (Triton or eager paths, CPU graph splits, the FP32 casts from item 4), match its single-stream decode at the same shape, and prove speculation lossless (drafted == serial greedy at the same server config). A gain over a degraded incumbent is not a gain.
 15. **Separate portable math from chip-specific speed.**
     Rate-distortion, KLD, and per-item task diffs carry across hardware. An Xe2 kernel speedup covers B60/B70 only until another device is measured live. Label each claim with its kind.
+16. **Freeze the benchmark harness and disclose all three precisions before trusting a speedup.**
+    Never let one automated loop mutate both the engine and the benchmark constraints. Freeze the prompt file (SHA-256), output length (`>= 128` tokens for sustained decode), sampling settings, and timing script before tuning; treat baseline and candidate identically. Disclose weights, activations, and KV cache precision side-by-side (paired with served PPL/quality delta whenever KV precision drops below BF16), and keep repetitive NIAH retrieval probes separate from representative real-text speed and speculative-acceptance rates.
 
 ## 2. DON'Ts: Closed Traps (See [DO-NOT-REPEAT.md](DO-NOT-REPEAT.md))
+
+- **DON'T trust a headline `tok/s` from a loop that also wrote the test:** audit workload representativeness (no repetitive prompts inflating speculative acceptance), all three precisions (weights/activations/KV), and numerator/denominator math (no short 20-token bursts, no folded prefill+decode, no batch aggregate presented as single-user latency).
 
 - **DON'T convert native NVFP4/MXFP8 MoE checkpoints to GPTQ INT4 or larger Q8/BF16 GGUFs** (`DNR-009`, `DNR-040`, `DNR-041`): double-quantization hurts accuracy without beating native storage density.
 - **DON'T infer tensor storage formats from filenames or friendly labels** (`DNR-014`): always read the safetensors/GGUF tensor header census.
