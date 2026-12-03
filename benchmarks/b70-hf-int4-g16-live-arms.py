@@ -345,6 +345,7 @@ def main():
                                                    "eval_diff_and_tools_greedy_nothink.py"))
     ap.add_argument("--port", type=int, default=8096)
     ap.add_argument("--kld-topk", type=int, default=100)
+    ap.add_argument("--sampling", default="", help="ladder_sampled request overrides, e.g. temperature=0.6,top_p=0.95")
     ap.add_argument("--longqa-depth", type=int, default=16000)
     ap.add_argument("--telemetry-card", action="append", default=[], help="DRM card name to sample, e.g. card1 (repeat)")
     a = ap.parse_args()
@@ -422,12 +423,14 @@ def main():
             window("ladder_sampled")
             c = load_corpus(a.corpus)
             rec["sampling_defaults"] = generation_defaults(a.model)
+            # --sampling sets the model card's values when generation_config.json does not carry them.
+            rec["sampling_request"] = {k: float(v) for k, v in (kv.split("=", 1) for kv in a.sampling.split(",") if kv)}
             stream(a.base, {"model": "m", "prompt": "Hello", "max_tokens": 16, "temperature": 0})  # warm
             rec["ladder_sampled"] = {}
             for d in [min(int(x), a.max_len - 400) for x in a.depths.split(",") if x]:
                 prompt = natural_prompt(c, d) if d else "Write a long story about a lighthouse keeper."
                 runs = [stream(a.base, {"model": "m", "prompt": prompt, "max_tokens": 256, "ignore_eos": True,
-                                        "seed": 1000 + k, "stream": True,
+                                        "seed": 1000 + k, "stream": True, **rec["sampling_request"],
                                         "stream_options": {"include_usage": True}}) for k in range(a.reps)]
                 for r in runs:
                     r.pop("text")
