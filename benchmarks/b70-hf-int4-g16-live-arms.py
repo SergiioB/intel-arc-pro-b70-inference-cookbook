@@ -5,6 +5,15 @@ Per arm (all optional, selected by --steps):
   ppl    served PPL on the frozen WT2 + code eval windows (prompt_logprobs), same rows every arm
   ladder decode tok/s / TTFT / prefill tok/s at fixed prompt depths, greedy, ignore_eos, n reps
   niah   needle at 50% depth for each requested context, exact-string hit
+  kld    top-k prompt logprobs (--kld-topk) at every scored long4k position, written to <arm>.topk.json.gz;
+         b70-paired-kld.py turns two arms into mean/tail KLD and top-1 agreement
+  ladder_sampled  decode tok/s / TTFT at the same depths on natural corpus text (no filler), with the model's
+         own generation_config sampling (the request sets no temperature/top_p/top_k), fixed seed per rep
+  longqa 12 exact-answer questions over one ~--longqa-depth-token record table (direct, two-hop and reverse
+         lookups), greedy; verbatim answers kept for a per-item diff
+With --telemetry-card (DRM card name, repeatable), a thread reads sysfs once a second into <arm>.telemetry.csv:
+energy (uJ; power is its derivative), act_freq of gt0, package and VRAM temperature; the arm JSON records the
+power cap and the wall-clock window of every step.
 
 Writes <out>/<arm>.json and keeps the server log at <out>/<arm>.server.log.
 Run on the host (not in a container); it drives docker.
@@ -15,7 +24,7 @@ Example (one card; pass each DRM node of the card with --device):
     --arm Q2_k8v4 --kv turboquant_k8v4 --env HF_INT4_G16_MODE=auto --steps ppl,ladder
 Each arm gets its own VLLM_CACHE_ROOT (/cache/vllm-<arm>): vLLM's compile cache key omits plugin env (DNR-050).
 """
-import argparse, hashlib, json, math, os, re, shlex, subprocess, sys, time, urllib.request
+import argparse, glob, gzip, hashlib, json, math, os, random, re, shlex, subprocess, sys, threading, time, urllib.request
 from pathlib import Path
 
 IMAGE = "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7"
@@ -126,6 +135,13 @@ def load_corpus(path):
     return json.loads(p.stdout)
 
 
+def cal_rows(c):
+    cal = [list(map(int, r)) for r in c["cal_rows"][:64]]
+    if len(cal) < 64 or any(len(r) != 512 for r in cal):
+        raise ValueError(f"corpus needs 64 cal_rows of 512 tokens for long4k; got {len(cal)} rows")
+    return cal
+
+
 def served_ppl(a, corpus):
     c = load_corpus(corpus)
     start = int(c.get("meta", {}).get("eval_start_pos", 1))
@@ -133,9 +149,7 @@ def served_ppl(a, corpus):
     # wt2/code: the frozen 512-token eval windows.  long4k: 8 sequences of 8 concatenated
     # calibration rows (4,096 tokens), scored only at positions >= 512, so most scored
     # tokens attend over a cached (compressed) prefix.  Same rows in every arm.
-    cal = [list(map(int, r)) for r in c["cal_rows"][:64]]
-    if len(cal) < 64 or any(len(r) != 512 for r in cal):
-        raise ValueError(f"corpus needs 64 cal_rows of 512 tokens for long4k; got {len(cal)} rows")
+    cal = cal_rows(c)
     for key in ("wt_eval_rows", "code_eval_rows"):
         if not c[key] or any(len(r) <= start for r in c[key]):
             raise ValueError(f"corpus {key} is empty or has a row no longer than eval_start_pos {start}")
@@ -153,6 +167,124 @@ def served_ppl(a, corpus):
         # Stored rounded to 1e-5 nats: identity checks on these arrays are exact at that resolution.
         res[dom] = {"ppl": math.exp(sum(nll) / len(nll)), "n_tokens": len(nll), "nll": [round(x, 5) for x in nll]}
         print(f"  ppl {dom}: {res[dom]['ppl']:.5f} ({len(nll)} tok)", flush=True)
+    return res
+
+
+def topk_long4k(a, corpus, out):
+    """Top-k prompt logprobs at every scored long4k position (the rows and positions of served_ppl)."""
+    cal = cal_rows(load_corpus(corpus))
+    rows = []
+    for i in range(8):
+        row = sum(cal[8 * i:8 * i + 8], [])
+        plp = post(a.base, "/v1/completions", {"model": "m", "prompt": row, "max_tokens": 1, "temperature": 0.0,
+                                               "prompt_logprobs": a.kld_topk})["choices"][0]["prompt_logprobs"]
+        if len(plp) != len(row):
+            raise RuntimeError(f"server returned {len(plp)} prompt logprobs for a {len(row)}-token row")
+        pos = []
+        for p in range(512, len(row)):
+            # The server returns its top k plus the actual token.  Keep the k most likely: when the actual token
+            # ties the k-th logprob (BF16 logits tie often), ranks alone would give k+1 entries.
+            top = sorted(((int(t), v["logprob"]) for t, v in plp[p].items()), key=lambda x: -x[1])[:a.kld_topk]
+            if len(top) != a.kld_topk:
+                raise RuntimeError(f"row {i} position {p}: {len(top)} tokens returned, expected {a.kld_topk}")
+            pos.append([[t for t, _ in top], [round(x, 5) for _, x in top], round(plp[p][str(row[p])]["logprob"], 5), int(row[p])])
+        rows.append(pos)
+    f = out / f"{a.arm}.topk.json.gz"
+    with gzip.open(f, "wt") as g:
+        json.dump({"k": a.kld_topk, "first": 512, "row_len": 4096, "prefill_chunk": 2048,
+                   "format": "rows[row][position-512] = [top-k token ids, their logprobs, actual-token logprob, actual-token id]",
+                   "rows": rows}, g)
+    nll = [-p[2] for r in rows for p in r]
+    print(f"  topk k={a.kld_topk}: {len(nll)} positions, long4k ppl {math.exp(sum(nll) / len(nll)):.5f}", flush=True)
+    return {"file": f.name, "k": a.kld_topk, "positions": len(nll), "long4k_ppl": math.exp(sum(nll) / len(nll)),
+            "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+
+
+def natural_prompt(c, depth):
+    """`depth` tokens of corpus text (calibration rows, then the eval windows), not repeated filler."""
+    pool = [t for r in cal_rows(c) for t in r] + [int(t) for k in ("wt_eval_rows", "code_eval_rows") for r in c[k] for t in r]
+    if depth > len(pool):
+        raise ValueError(f"corpus has {len(pool)} tokens; natural prompt of {depth} requested")
+    return pool[:depth]
+
+
+def generation_defaults(model):
+    g = Path(model) / "generation_config.json"
+    d = json.loads(g.read_text()) if g.exists() else {}
+    return {k: d[k] for k in ("temperature", "top_p", "top_k", "min_p", "repetition_penalty") if k in d}
+
+
+LONGQA_N = 12
+
+
+def sysfs_paths(card):
+    dev = f"/sys/class/drm/{card}/device"
+    hw = glob.glob(f"{dev}/hwmon/hwmon*")
+    if not hw:
+        raise ValueError(f"{card}: no hwmon under {dev}")
+    labels = {Path(f).read_text().strip(): f.replace("_label", "_input") for f in glob.glob(f"{hw[0]}/temp*_label")}
+    return {"energy_uj": f"{hw[0]}/energy1_input", "act_freq_mhz": f"{dev}/tile0/gt0/freq0/act_freq",
+            "pkg_c_milli": labels.get("pkg"), "vram_c_milli": labels.get("vram"), "power_cap_uw": f"{hw[0]}/power1_cap"}
+
+
+def telemetry(cards, path, stop):
+    cols = {c: sysfs_paths(c) for c in cards}
+    with open(path, "w") as f:
+        f.write("t," + ",".join(f"{c}_{k}" for c in cards for k in ("energy_uj", "act_freq_mhz", "pkg_c_milli", "vram_c_milli")) + "\n")
+        while not stop.is_set():
+            vals = []
+            for c in cards:
+                for k in ("energy_uj", "act_freq_mhz", "pkg_c_milli", "vram_c_milli"):
+                    try:
+                        vals.append(Path(cols[c][k]).read_text().strip())
+                    except (OSError, TypeError):
+                        vals.append("")
+            f.write(f"{time.time():.3f}," + ",".join(vals) + "\n"); f.flush()
+            stop.wait(1.0)
+
+
+def longqa(a, depth):
+    """One record table of ~depth tokens; 6 direct, 3 two-hop and 3 reverse lookups with exact answers."""
+    def table(n):  # same seed every call: the table depends only on n
+        r = random.Random(4242)
+        codes, seen = [], set()
+        while len(codes) < n:
+            c = "".join(r.choice("ABCDEFGHJKLMNPQRSTUVWXYZ") for _ in range(3)) + "-" + str(r.randint(100, 999))
+            if c not in seen:
+                seen.add(c); codes.append(c)
+        vals = r.sample(range(10000, 99999), n)
+        links = [codes[(i * 7 + 3) % n] for i in range(n)]
+        lines = [f"Record {codes[i]}: assigned value {vals[i]}; linked record {links[i]}." for i in range(n)]
+        return codes, vals, links, lines
+    per = post(a.base, "/tokenize", {"model": "m", "prompt": "\n".join(table(50)[3])})["count"] / 50.0
+    n = max(24, int((depth - 200) / per))
+    while True:
+        codes, vals, links, lines = table(n)
+        doc = "\n".join(lines)
+        size = post(a.base, "/tokenize", {"model": "m", "prompt": doc})["count"]
+        if size <= depth - 200:
+            break
+        n -= int((size - depth + 200) / per) + 1
+    idx = [int(n * f) for f in (0.03, 0.15, 0.3, 0.5, 0.7, 0.92, 0.1, 0.45, 0.8, 0.25, 0.6, 0.97)]
+    val = dict(zip(codes, vals))
+    items = []
+    for j, i in enumerate(idx[:6]):
+        items.append((f"direct-{j}", f"What is the assigned value of record {codes[i]}?", str(vals[i])))
+    for j, i in enumerate(idx[6:9]):
+        items.append((f"twohop-{j}", f"Record {codes[i]} has a linked record. What is the assigned value of that linked record?",
+                      str(val[links[i]])))
+    for j, i in enumerate(idx[9:]):
+        items.append((f"reverse-{j}", f"Which record has assigned value {vals[i]}? Give the record code.", codes[i]))
+    res = {"doc_tokens": size, "records": n, "items": []}
+    for iid, q, want in items:
+        prompt = ("Below is a table of records. Answer the question at the end with only the answer.\n\n" + doc +
+                  f"\n\nQuestion: {q}\nAnswer:")
+        r = stream(a.base, {"model": "m", "prompt": prompt, "max_tokens": 16, "temperature": 0,
+                            "stream": True, "stream_options": {"include_usage": True}})
+        res["items"].append({"id": iid, "question": q, "expected": want, "output": r["text"],
+                             "passed": want in r["text"], "prompt_tokens": r["prompt_tokens"], "ttft_s": r["ttft_s"]})
+    res["passed"] = sum(i["passed"] for i in res["items"])
+    print(f"  longqa {size} tok: {res['passed']}/{len(items)}", flush=True)
     return res
 
 
@@ -208,6 +340,9 @@ def main():
     ap.add_argument("--battery-script", default=str(Path(__file__).resolve().parent.parent / "tools" / "eval-diff" /
                                                    "eval_diff_and_tools_greedy_nothink.py"))
     ap.add_argument("--port", type=int, default=8096)
+    ap.add_argument("--kld-topk", type=int, default=100)
+    ap.add_argument("--longqa-depth", type=int, default=16000)
+    ap.add_argument("--telemetry-card", action="append", default=[], help="DRM card name to sample, e.g. card1 (repeat)")
     a = ap.parse_args()
     extra = shlex.split(a.extra)  # the serve command runs under bash, so tokenize like a shell
     tps = []
@@ -223,6 +358,12 @@ def main():
         ap.error(f"--cards {a.cards} needs {2 * int(a.cards)} --device nodes (card and render node per GPU) and "
                  f"--tensor-parallel-size {a.cards} in --extra; got {len(set(a.device))} distinct nodes and TP {tp}")
     a.base = f"http://127.0.0.1:{a.port}"
+    steps = a.steps.split(",")
+    unknown = set(steps) - {"ppl", "ppl2", "ladder", "battery", "niah", "kld", "ladder_sampled", "longqa"}
+    if unknown:
+        ap.error(f"unknown --steps {sorted(unknown)}")
+    if "kld" in steps:  # the server refuses prompt_logprobs above --max-logprobs (default 20)
+        a.extra += f" --max-logprobs {a.kld_topk}"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     env = dict(kv.split("=", 1) for kv in a.env.split(",") if kv)
     rec = {"arm": a.arm, "env": env, "kv": a.kv, "max_len": a.max_len, "cards": a.cards, "tensor_parallel_size": int(tp), "extra": a.extra, "model": a.model,
@@ -230,8 +371,19 @@ def main():
                                          check=True).stdout.strip(),
            "plugin_dirty_diff_sha": hashlib.sha256(subprocess.run(["git", "-C", a.plugin, "diff"], capture_output=True,
                                                                    check=True).stdout).hexdigest(),
-           "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+           "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "step_windows": {}}
     name = None
+    tele = None
+    if a.telemetry_card:
+        rec["power_cap_w"] = {c: int(Path(sysfs_paths(c)["power_cap_uw"]).read_text()) / 1e6 for c in a.telemetry_card}
+        rec["telemetry_file"] = f"{a.arm}.telemetry.csv"
+        stop_tele = threading.Event()
+        tele = threading.Thread(target=telemetry, args=(a.telemetry_card, out / rec["telemetry_file"], stop_tele), daemon=True)
+        tele.start()
+    def window(step):
+        rec["step_windows"][step] = [time.strftime("%Y-%m-%dT%H:%M:%S%z")]
+    def close(step):
+        rec["step_windows"][step].append(time.strftime("%Y-%m-%dT%H:%M:%S%z"))
     try:
         name, rec["boot_s"] = boot(a, a.arm, env, a.kv, a.max_len, a.util, out)
         print(f"[{a.arm}] booted in {rec['boot_s']} s", flush=True)
@@ -239,12 +391,12 @@ def main():
         txt = logs.stdout + logs.stderr
         for key in ("Maximum concurrency", "XPU KV cache size"):
             rec[key] = [l.split("]")[-1].strip() for l in txt.splitlines() if key in l][-1:]
-        steps = a.steps.split(",")
         if "ppl" in steps:
-            rec["ppl"] = served_ppl(a, a.corpus)
+            window("ppl"); rec["ppl"] = served_ppl(a, a.corpus); close("ppl")
         if "ppl2" in steps:  # second pass in the same boot: separates per-boot from per-run variation
             rec["ppl2"] = served_ppl(a, a.corpus)
         if "ladder" in steps:
+            window("ladder")
             stream(a.base, {"model": "m", "prompt": "Hello", "max_tokens": 16, "temperature": 0})  # warm
             rec["ladder"] = {}
             for d in [min(int(x), a.max_len - 400) for x in a.depths.split(",") if x]:
@@ -259,6 +411,30 @@ def main():
                                          "median_ttft_s": med("ttft_s"), "median_prefill_tps": med("prefill_tps")}
                 print(f"  depth {d}: prompt {runs[0]['prompt_tokens']} decode {med('decode_tps')} tok/s "
                       f"ttft {med('ttft_s')} s prefill {med('prefill_tps')} tok/s", flush=True)
+            close("ladder")
+        if "kld" in steps:
+            window("kld"); rec["kld"] = topk_long4k(a, a.corpus, out); close("kld")
+        if "ladder_sampled" in steps:
+            window("ladder_sampled")
+            c = load_corpus(a.corpus)
+            rec["sampling_defaults"] = generation_defaults(a.model)
+            stream(a.base, {"model": "m", "prompt": "Hello", "max_tokens": 16, "temperature": 0})  # warm
+            rec["ladder_sampled"] = {}
+            for d in [min(int(x), a.max_len - 400) for x in a.depths.split(",") if x]:
+                prompt = natural_prompt(c, d) if d else "Write a long story about a lighthouse keeper."
+                runs = [stream(a.base, {"model": "m", "prompt": prompt, "max_tokens": 256, "ignore_eos": True,
+                                        "seed": 1000 + k, "stream": True,
+                                        "stream_options": {"include_usage": True}}) for k in range(a.reps)]
+                for r in runs:
+                    r.pop("text")
+                med = lambda k: sorted(r[k] for r in runs)[len(runs) // 2]
+                rec["ladder_sampled"][str(d)] = {"runs": runs, "median_decode_tps": med("decode_tps"),
+                                                 "median_ttft_s": med("ttft_s"), "median_prefill_tps": med("prefill_tps")}
+                print(f"  sampled depth {d}: prompt {runs[0]['prompt_tokens']} decode {med('decode_tps')} tok/s "
+                      f"ttft {med('ttft_s')} s", flush=True)
+            close("ladder_sampled")
+        if "longqa" in steps:
+            window("longqa"); rec["longqa"] = longqa(a, min(a.longqa_depth, a.max_len - 200)); close("longqa")
         if "battery" in steps:
             # 26-item greedy quality battery (verbatim outputs + top-k logprobs); decode reads the KV cache, so
             # this is the per-item diff that covers the compressed-KV decode path.
@@ -287,6 +463,8 @@ def main():
         rec["ok"] = False; rec["error"] = repr(e)
         print(f"[{a.arm}] FAILED: {e!r}", flush=True)
     finally:
+        if tele:
+            stop_tele.set(); tele.join(10)
         if name:
             logs = sh(["docker", "logs", name], 120)
             (out / f"{a.arm}.server.log").write_text(logs.stdout + logs.stderr)
