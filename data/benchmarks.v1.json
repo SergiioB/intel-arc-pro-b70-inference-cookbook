@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "source": {
     "repository": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook",
     "branch": "master"
@@ -6425,6 +6425,772 @@
       "evidence": {
         "commit": "0029eb5a0559bda71297f5d25a63893d863f90e7",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/0029eb5a0559bda71297f5d25a63893d863f90e7/results/nanbeige43-33b/hf-int4-g16-v050-20261202/README.md"
+      }
+    },
+    {
+      "id": "gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-sampled-32k-20261203",
+      "kind": "benchmark",
+      "title": "Gemma-4-26B-A4B-it HF-INT4-G16 (v0.5.0, turboquant_k8v4 KV) model-card sampled 32K ladder, interleaved with BF16 KV",
+      "summary": "One B70, model-card sampling, interleaved BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16, this arm turboquant_k8v4: decode 78.54 / 75.08 / 64.81 tok/s at 0 / 8K / 32K against BF16 KV boots 87.83-88.14 / 56.07-56.16 / 39.08-39.13; top-100 KL lower bound against BF16 KV 0.0236 nats per cached position (p99.9 4.07), top-1 agreement 96.6%; 198,486 KV tokens.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623)"
+      },
+      "model": {
+        "id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "artifact": "https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ (rev f216daa33b3b58263e8f168c53cbbcaf9755dc31)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32368,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_k8v4",
+        "cache": "disabled",
+        "note": "one B70 at 230 W, card 2 of 2, while an unrelated idle vLLM server was resident on the other card; weights INT4 g16, activations HF_INT4_G16_MODE=auto (W4A8 prefill, W4A16 decode); max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; non-repetitive corpus prompts (SHA-256 in prompt_sha256.json); ignore_eos; per-cell sysfs telemetry; prompt_tokens is the deepest cell"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "seed_base": 1000,
+        "note": "seeds 1000-1002, one per run"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 78.54,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 75.08,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 64.81,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 4.428,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 45.25,
+          "unit": "s"
+        },
+        {
+          "name": "kld_lb_mean_cached_vs_bf16kv",
+          "value": 0.02358,
+          "unit": "nats"
+        },
+        {
+          "name": "kld_lb_p999_cached_vs_bf16kv",
+          "value": 4.0694,
+          "unit": "nats"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/gemma4-26b-a4b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "gemma4-26b-a4b-vllm-hf-int4-g16-v050-4bitnc-sampled-32k-20261203",
+      "kind": "benchmark",
+      "title": "Gemma-4-26B-A4B-it HF-INT4-G16 (v0.5.0, turboquant_4bit_nc KV) model-card sampled 32K ladder, interleaved with BF16 KV",
+      "summary": "One B70, model-card sampling, interleaved BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16, this arm turboquant_4bit_nc: decode 80.78 / 66.71 / 55.86 tok/s at 0 / 8K / 32K against BF16 KV boots 87.83-88.14 / 56.07-56.16 / 39.08-39.13; top-100 KL lower bound against BF16 KV 0.0209 nats per cached position (p99.9 2.40), top-1 agreement 96.5%; 198,171 KV tokens.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623)"
+      },
+      "model": {
+        "id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "artifact": "https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ (rev f216daa33b3b58263e8f168c53cbbcaf9755dc31)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32368,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_4bit_nc",
+        "cache": "disabled",
+        "note": "one B70 at 230 W, card 2 of 2, while an unrelated idle vLLM server was resident on the other card; weights INT4 g16, activations HF_INT4_G16_MODE=auto (W4A8 prefill, W4A16 decode); max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; non-repetitive corpus prompts (SHA-256 in prompt_sha256.json); ignore_eos; per-cell sysfs telemetry; prompt_tokens is the deepest cell"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "seed_base": 1000,
+        "note": "seeds 1000-1002, one per run"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 80.78,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 66.71,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 55.86,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 4.482,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 45.363,
+          "unit": "s"
+        },
+        {
+          "name": "kld_lb_mean_cached_vs_bf16kv",
+          "value": 0.02095,
+          "unit": "nats"
+        },
+        {
+          "name": "kld_lb_p999_cached_vs_bf16kv",
+          "value": 2.3963,
+          "unit": "nats"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/gemma4-26b-a4b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-tp2-32k-20261203",
+      "kind": "benchmark",
+      "title": "Gemma-4-26B-A4B-it HF-INT4-G16 (v0.5.0, turboquant_k8v4 KV) on two B70s, TP2, 32K greedy ladder",
+      "summary": "Two B70s (--tensor-parallel-size 2 --enable-expert-parallel): greedy decode 99.14 / 86.38 / 73.84 tok/s at 0 / 8K / 32K against BF16 KV 103.52 / 66.45 / 41.82; served PPL at cached positions +0.63% [-0.05%, +1.33%] against BF16 KV; 602,763 KV tokens; one boot per arm.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 2,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623) + cookbook patch_vllm_worker_affinity.py (docs/DUAL-B70-TP2.md)"
+      },
+      "model": {
+        "id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "artifact": "https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ (rev f216daa33b3b58263e8f168c53cbbcaf9755dc31)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32258,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_k8v4",
+        "cache": "disabled",
+        "note": "--tensor-parallel-size 2 --enable-expert-parallel; gpu_memory_utilization 0.85; weights INT4 g16, activations HF_INT4_G16_MODE=auto; max_num_seqs 4; max_num_batched_tokens 2048; prefix cache off; repetitive filler prompts; no telemetry; prompt_tokens is the 32K cell"
+      },
+      "sampling": {
+        "mode": "greedy",
+        "use": "exactness-only",
+        "temperature": 0.0,
+        "note": "greedy with ignore_eos for a fixed 256-token decode on filler prompts; rates are not model-card sampling"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 99.14,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 86.38,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 73.84,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 3.032,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 25.076,
+          "unit": "s"
+        },
+        {
+          "name": "served_ppl_change_cached_vs_bf16kv",
+          "value": 0.627,
+          "unit": "%"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/gemma4-26b-a4b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "qwen38-27b-vllm-hf-int4-g16-v050-k8v4-sampled-32k-20261203",
+      "kind": "benchmark",
+      "title": "Qwen3.8-27B HF-INT4-G16 (v0.5.0, turboquant_k8v4 KV) model-card sampled 32K ladder, interleaved with BF16 KV",
+      "summary": "One B70, model-card sampling, interleaved BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16, this arm turboquant_k8v4: decode 30.68 / 29.14 / 25.7 tok/s at 0 / 8K / 32K against BF16 KV boots 31.43-31.5 / 30.14-30.2 / 27.78-27.83; top-100 KL lower bound against BF16 KV 0.0035 nats per cached position (p99.9 0.22), top-1 agreement 97.8%; 227,651 KV tokens.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623)"
+      },
+      "model": {
+        "id": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ",
+        "revision": "6f9d85979264f248c360957e17994a20ca4ce5dd",
+        "artifact": "https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ (rev 6f9d85979264f248c360957e17994a20ca4ce5dd)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32368,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_k8v4",
+        "cache": "disabled",
+        "note": "one B70 at 230 W, card 2 of 2, while an unrelated idle vLLM server was resident on the other card; weights INT4 g16, activations HF_INT4_G16_MODE=auto (W4A8 prefill, W4A16 decode); max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; non-repetitive corpus prompts (SHA-256 in prompt_sha256.json); ignore_eos; per-cell sysfs telemetry; prompt_tokens is the deepest cell"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "seed_base": 1000,
+        "note": "seeds 1000-1002, one per run"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 30.68,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 29.14,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 25.7,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 3.491,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 16.884,
+          "unit": "s"
+        },
+        {
+          "name": "kld_lb_mean_cached_vs_bf16kv",
+          "value": 0.00354,
+          "unit": "nats"
+        },
+        {
+          "name": "kld_lb_p999_cached_vs_bf16kv",
+          "value": 0.2205,
+          "unit": "nats"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/qwen38-27b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "qwen38-27b-vllm-hf-int4-g16-v050-4bitnc-sampled-32k-20261203",
+      "kind": "benchmark",
+      "title": "Qwen3.8-27B HF-INT4-G16 (v0.5.0, turboquant_4bit_nc KV) model-card sampled 32K ladder, interleaved with BF16 KV",
+      "summary": "One B70, model-card sampling, interleaved BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16, this arm turboquant_4bit_nc: decode 30.34 / 27.29 / 21.15 tok/s at 0 / 8K / 32K against BF16 KV boots 31.43-31.5 / 30.14-30.2 / 27.78-27.83; top-100 KL lower bound against BF16 KV 0.0036 nats per cached position (p99.9 0.18), top-1 agreement 97.9%; 313,636 KV tokens.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623)"
+      },
+      "model": {
+        "id": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ",
+        "revision": "6f9d85979264f248c360957e17994a20ca4ce5dd",
+        "artifact": "https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ (rev 6f9d85979264f248c360957e17994a20ca4ce5dd)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32368,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_4bit_nc",
+        "cache": "disabled",
+        "note": "one B70 at 230 W, card 2 of 2, while an unrelated idle vLLM server was resident on the other card; weights INT4 g16, activations HF_INT4_G16_MODE=auto (W4A8 prefill, W4A16 decode); max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; non-repetitive corpus prompts (SHA-256 in prompt_sha256.json); ignore_eos; per-cell sysfs telemetry; prompt_tokens is the deepest cell"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "seed_base": 1000,
+        "note": "seeds 1000-1002, one per run"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 30.34,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 27.29,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 21.15,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 3.502,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 17.037,
+          "unit": "s"
+        },
+        {
+          "name": "kld_lb_mean_cached_vs_bf16kv",
+          "value": 0.00364,
+          "unit": "nats"
+        },
+        {
+          "name": "kld_lb_p999_cached_vs_bf16kv",
+          "value": 0.1751,
+          "unit": "nats"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/qwen38-27b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "qwen38-27b-vllm-hf-int4-g16-v050-k8v4-tp2-32k-20261203",
+      "kind": "benchmark",
+      "title": "Qwen3.8-27B HF-INT4-G16 (v0.5.0, turboquant_k8v4 KV) on two B70s, TP2, 32K greedy ladder",
+      "summary": "Two B70s (--tensor-parallel-size 2): greedy decode 51.36 / 47.63 / 38.9 tok/s at 0 / 8K / 32K against BF16 KV 53.1 / 50.65 / 46.17; served PPL at cached positions +0.08% [-0.06%, +0.23%] against BF16 KV; 1,007,184 KV tokens; one boot per arm.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 2,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623) + cookbook patch_vllm_worker_affinity.py (docs/DUAL-B70-TP2.md)"
+      },
+      "model": {
+        "id": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ",
+        "revision": "6f9d85979264f248c360957e17994a20ca4ce5dd",
+        "artifact": "https://huggingface.co/SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ (rev 6f9d85979264f248c360957e17994a20ca4ce5dd)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32230,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_k8v4",
+        "cache": "disabled",
+        "note": "--tensor-parallel-size 2; gpu_memory_utilization 0.85; weights INT4 g16, activations HF_INT4_G16_MODE=auto; max_num_seqs 4; max_num_batched_tokens 2048; prefix cache off; repetitive filler prompts; no telemetry; prompt_tokens is the 32K cell"
+      },
+      "sampling": {
+        "mode": "greedy",
+        "use": "exactness-only",
+        "temperature": 0.0,
+        "note": "greedy with ignore_eos for a fixed 256-token decode on filler prompts; rates are not model-card sampling"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 51.36,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 47.63,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 38.9,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 3.459,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 15.275,
+          "unit": "s"
+        },
+        {
+          "name": "served_ppl_change_cached_vs_bf16kv",
+          "value": 0.083,
+          "unit": "%"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/qwen38-27b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "nanbeige43-33b-vllm-hf-int4-g16-v050-k8v4-sampled-16k-20261203",
+      "kind": "benchmark",
+      "title": "Nanbeige4.3-33B HF-INT4-G16 (v0.5.0, turboquant_k8v4 KV) model-card sampled 16K ladder, interleaved with BF16 KV",
+      "summary": "One B70, model-card sampling, interleaved BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16, this arm turboquant_k8v4: decode 26.69 / 23.67 / 21.48 tok/s at 0 / 8K / 16K against BF16 KV boots 28.08-28.13 / 25.63-25.69 / 23.85-23.89; top-100 KL lower bound against BF16 KV 0.0126 nats per cached position (p99.9 1.42), top-1 agreement 96.5%; 52,704 KV tokens.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623)"
+      },
+      "model": {
+        "id": "Nanbeige/Nanbeige4.3-33B",
+        "revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+        "artifact": "https://huggingface.co/SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ (rev 51a0a8570b82715f057f47e700ceb03e1fbb781a)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 15984,
+        "output_tokens": 256,
+        "context_limit_tokens": 16384,
+        "kv_cache": "turboquant_k8v4",
+        "cache": "disabled",
+        "note": "one B70 at 230 W, card 2 of 2, while an unrelated idle vLLM server was resident on the other card; weights INT4 g16, activations HF_INT4_G16_MODE=auto (W4A8 prefill, W4A16 decode); max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; non-repetitive corpus prompts (SHA-256 in prompt_sha256.json); ignore_eos; per-cell sysfs telemetry; prompt_tokens is the deepest cell"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "seed_base": 1000,
+        "note": "seeds 1000-1002, one per run"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 26.69,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 23.67,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_16k",
+          "value": 21.48,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 4.408,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_16k",
+          "value": 10.054,
+          "unit": "s"
+        },
+        {
+          "name": "kld_lb_mean_cached_vs_bf16kv",
+          "value": 0.01257,
+          "unit": "nats"
+        },
+        {
+          "name": "kld_lb_p999_cached_vs_bf16kv",
+          "value": 1.4211,
+          "unit": "nats"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/nanbeige43-33b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "nanbeige43-33b-vllm-hf-int4-g16-v050-4bitnc-sampled-16k-20261203",
+      "kind": "benchmark",
+      "title": "Nanbeige4.3-33B HF-INT4-G16 (v0.5.0, turboquant_4bit_nc KV) model-card sampled 16K ladder, interleaved with BF16 KV",
+      "summary": "One B70, model-card sampling, interleaved BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16, this arm turboquant_4bit_nc: decode 25.84 / 21.06 / 18.08 tok/s at 0 / 8K / 16K against BF16 KV boots 28.08-28.13 / 25.63-25.69 / 23.85-23.89; top-100 KL lower bound against BF16 KV 0.0147 nats per cached position (p99.9 1.71), top-1 agreement 96.1%; 70,624 KV tokens.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623)"
+      },
+      "model": {
+        "id": "Nanbeige/Nanbeige4.3-33B",
+        "revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+        "artifact": "https://huggingface.co/SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ (rev 51a0a8570b82715f057f47e700ceb03e1fbb781a)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 15984,
+        "output_tokens": 256,
+        "context_limit_tokens": 16384,
+        "kv_cache": "turboquant_4bit_nc",
+        "cache": "disabled",
+        "note": "one B70 at 230 W, card 2 of 2, while an unrelated idle vLLM server was resident on the other card; weights INT4 g16, activations HF_INT4_G16_MODE=auto (W4A8 prefill, W4A16 decode); max_num_seqs 4; max_num_batched_tokens 2048; gpu_memory_utilization 0.90; prefix cache off; non-repetitive corpus prompts (SHA-256 in prompt_sha256.json); ignore_eos; per-cell sysfs telemetry; prompt_tokens is the deepest cell"
+      },
+      "sampling": {
+        "mode": "model-card sampling",
+        "use": "public-speed",
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "seed_base": 1000,
+        "note": "seeds 1000-1002, one per run"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 25.84,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 21.06,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_16k",
+          "value": 18.08,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 4.449,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_16k",
+          "value": 10.171,
+          "unit": "s"
+        },
+        {
+          "name": "kld_lb_mean_cached_vs_bf16kv",
+          "value": 0.01469,
+          "unit": "nats"
+        },
+        {
+          "name": "kld_lb_p999_cached_vs_bf16kv",
+          "value": 1.7063,
+          "unit": "nats"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/nanbeige43-33b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "nanbeige43-33b-vllm-hf-int4-g16-v050-k8v4-tp2-32k-20261203",
+      "kind": "benchmark",
+      "title": "Nanbeige4.3-33B HF-INT4-G16 (v0.5.0, turboquant_k8v4 KV) on two B70s, TP2, 32K greedy ladder",
+      "summary": "Two B70s (--tensor-parallel-size 2): greedy decode 46.23 / 38.85 / 25.69 tok/s at 0 / 8K / 32K against BF16 KV 50.55 / 45.79 / 37.89; served PPL at cached positions +0.13% [-0.19%, +0.47%] against BF16 KV; 328,864 KV tokens; one boot per arm.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-03",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 2,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "vLLM XPU",
+        "version": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7 + vllm-hf-int4-g16-xpu@v0.5.0 (9200c4541c25e19c77c45438dfa418b60c94a623) + cookbook patch_vllm_worker_affinity.py (docs/DUAL-B70-TP2.md)"
+      },
+      "model": {
+        "id": "Nanbeige/Nanbeige4.3-33B",
+        "revision": "df919e1e2cf077a22204c78b6c826bf3db18bc08",
+        "artifact": "https://huggingface.co/SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ (rev 51a0a8570b82715f057f47e700ceb03e1fbb781a)",
+        "quantization": "HF-INT4-G16-GPTQ (hf_int4_g16, xe2_dpas_native_v1)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32221,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "turboquant_k8v4",
+        "cache": "disabled",
+        "note": "--tensor-parallel-size 2; gpu_memory_utilization 0.85; weights INT4 g16, activations HF_INT4_G16_MODE=auto; max_num_seqs 4; max_num_batched_tokens 2048; prefix cache off; repetitive filler prompts; no telemetry; prompt_tokens is the 32K cell"
+      },
+      "sampling": {
+        "mode": "greedy",
+        "use": "exactness-only",
+        "temperature": 0.0,
+        "note": "greedy with ignore_eos for a fixed 256-token decode on filler prompts; rates are not model-card sampling"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_depth_0",
+          "value": 46.23,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_8k",
+          "value": 38.85,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_depth_32k",
+          "value": 25.69,
+          "unit": "tok/s"
+        },
+        {
+          "name": "ttft_s_depth_8k",
+          "value": 4.219,
+          "unit": "s"
+        },
+        {
+          "name": "ttft_s_depth_32k",
+          "value": 21.169,
+          "unit": "s"
+        },
+        {
+          "name": "served_ppl_change_cached_vs_bf16kv",
+          "value": 0.134,
+          "unit": "%"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/nanbeige43-33b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
       }
     }
   ]
