@@ -425,6 +425,8 @@ def main():
             rec["sampling_defaults"] = generation_defaults(a.model)
             # --sampling sets the model card's values when generation_config.json does not carry them.
             rec["sampling_request"] = {k: float(v) for k, v in (kv.split("=", 1) for kv in a.sampling.split(",") if kv)}
+            if not rec["sampling_defaults"] and not rec["sampling_request"]:
+                raise ValueError("generation_config.json has no sampling values; pass the model card's with --sampling")
             stream(a.base, {"model": "m", "prompt": "Hello", "max_tokens": 16, "temperature": 0})  # warm
             rec["ladder_sampled"] = {}
             for d in [min(int(x), a.max_len - 400) for x in a.depths.split(",") if x]:
