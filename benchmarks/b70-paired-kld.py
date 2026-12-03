@@ -9,7 +9,8 @@ and id of the actual next token.
 The server returns only the top k of each distribution, so the full KL(ref || arm) is not known.
 This script reports a lower bound that needs no guessing: it partitions the vocabulary into
   - one cell per token that is in both top-k lists or is the actual next token (both logprobs known),
-  - one residual cell holding everything else (its mass is 1 minus the known cells, under each arm).
+  - one residual cell holding everything else (its mass is 1 minus the known cells, under each arm; widened by
+    the 1e-5-nat rounding of the stored logprobs so the term stays a lower bound).
 KL over any partition of the vocabulary is <= the full KL (data-processing inequality), so
 `kl_lb` is a lower bound per position.  `ref_topk_mass` is how much of the reference distribution
 the top k covered; when it is near 1 the bound is near the full KL.
@@ -25,6 +26,9 @@ from pathlib import Path
 
 ROW, FIRST, CHUNK = 4096, 512, 2048
 BLOCK = 32
+# The harness stores logprobs rounded to 1e-5 nats, so a probability built from them is off by at most
+# a factor exp(5e-6): a summed mass by at most 5e-6.  RES widens each residual by more than that.
+RES = 1e-5
 
 
 def load(d, arm):
@@ -52,10 +56,12 @@ def kl_lb(ref, arm):
     kl = sum(math.exp(x) * (x - y) for x, y in cells)
     pr = 1.0 - sum(math.exp(x) for x, _ in cells)
     pa = 1.0 - sum(math.exp(y) for _, y in cells)
-    # Logprobs are stored to 1e-5 nats, so a residual can come out a hair below 0.
-    pr, pa = max(pr, 0.0), max(pa, 1e-12)
-    if pr > 0:
-        kl += pr * math.log(pr / pa)
+    # The residual term p*log(p/q) grows with p and falls with q, so take the smallest p and the largest q
+    # the rounding allows.  A residual that rounds to 0 or below is not taken as 0: the arm's true mass there
+    # can be up to RES, and dividing by a tiny floor would inflate the bound.
+    p_lo, q_hi = pr - RES, max(pa, 0.0) + RES
+    if p_lo > 0:
+        kl += p_lo * math.log(p_lo / q_hi)
     return max(kl, 0.0), sum(math.exp(x) for x in rl), len(set(ri) & set(ai)) / len(ri)
 
 
