@@ -12,6 +12,22 @@
 - Close the own-corpus shortlist as an invalid thermal screen without a speed claim; point readers to the already verified draft-INT4 result instead of scheduling a duplicate A/B.
 - Qwen3.8-27B SC5: publish the KL screen vs BF16 (SC5 KL 0.418×/0.161× of plain 4.00bpw), the SC_5.00bpw_H6_V6 check (text-identical, does not load), and pin `exl3xpu-mixedk:20261014` (same layers as `20261013`; source: [SergiioB/exl3xpu-mixedk](https://github.com/SergiioB/exl3xpu-mixedk); prior `20261012c` behaves the same) with the one-command launcher path.
 
+## [1.28.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.27.0...v1.28.0) (2026-12-03)
+
+
+### Features
+
+* **benchmarks:** add live KV-arm harness, paired served-PPL script and greedy no-think battery ([c977960](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/c9779600ba2ec3c2faed0562b1d6bbf234c26761))
+
+
+### Bug Fixes
+
+* **benchmarks:** fail closed on bad inputs in the KV-arm harness and paired PPL ([bbece16](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/bbece16081c47c97f121b64993224c523b131629))
+* **benchmarks:** fail when the plugin path is not a git tree; print usage in paired PPL ([cc78876](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/cc78876f212d7d32bcdd96fa4b5bd34e42c8ddcd))
+* **benchmarks:** record position identity in paired PPL and parse every TP flag form ([f8fc113](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/f8fc1131f6f9ff4fbc305f2303065e738ae4cedc))
+* **benchmarks:** refuse a two-card arm without four device nodes and TP 2 ([0c1b6a8](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/0c1b6a8cc7ea6fc994e6ee931bbce0300a179178))
+* **benchmarks:** require = or a space after --tensor-parallel-size in the KV-arm harness ([032f8f1](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/032f8f19cd6fa0cd1603cdac0c6a1c64b3f7c96a))
+
 ## [1.27.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.26.0...v1.27.0) (2026-12-01)
 
 
