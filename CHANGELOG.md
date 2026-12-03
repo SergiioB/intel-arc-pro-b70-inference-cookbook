@@ -12,6 +12,27 @@
 - Close the own-corpus shortlist as an invalid thermal screen without a speed claim; point readers to the already verified draft-INT4 result instead of scheduling a duplicate A/B.
 - Qwen3.8-27B SC5: publish the KL screen vs BF16 (SC5 KL 0.418×/0.161× of plain 4.00bpw), the SC_5.00bpw_H6_V6 check (text-identical, does not load), and pin `exl3xpu-mixedk:20261014` (same layers as `20261013`; source: [SergiioB/exl3xpu-mixedk](https://github.com/SergiioB/exl3xpu-mixedk); prior `20261012c` behaves the same) with the one-command launcher path.
 
+## [1.29.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.28.0...v1.29.0) (2026-12-03)
+
+
+### Features
+
+* **bench:** --sampling sets model-card values the generation config lacks ([fc7dd8e](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/fc7dd8ed27d0239a6be371556c3edec12d2adddf))
+* **bench:** v0.5.0 full-measure steps (top-k KLD, sampled ladder, long QA, sysfs telemetry) and mixed-prefill repro ([5eefa5b](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/5eefa5bc1358cacffc04d0046980ec58288629d9))
+* **bench:** v0.5.0 full-measure tools: top-k KLD, sampled ladder, long QA, sysfs telemetry, mixed-prefill repro ([abd94b2](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/abd94b24d2cbc536dec8296acfacccbebcfac2f2))
+
+
+### Bug Fixes
+
+* **bench:** KL lower bound widens the residual by the logprob rounding instead of a 1e-12 floor ([9b47b9e](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/9b47b9e17b4461811e175123316376722bcdefe7))
+* **bench:** ladder_sampled refuses to run without card sampling values ([311f744](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/311f74415d060cf1bad249f0ddbc9e0e20b58e78))
+* **bench:** long QA answer budget 128 tokens so two-hop answers are not cut ([c2e2d44](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/c2e2d4411a750655d33122c4c8fb7c5a831cc285))
+* **bench:** long QA through the chat template with thinking off; add telemetry summary ([12dbfe5](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/12dbfe5b35c61bd08c0c080b432ca9f249001f78))
+* **bench:** mixed-prefill repro imports vLLM only inside the container (stdlib-only check) ([9d00ed6](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/9d00ed6cee845a5cf188cbb697e4a726dfc9f5a7))
+* **release:** a cancelled ci run leaves the release PR open; document the tag recovery ([a33e27c](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/a33e27c484a58cd5878843831a97d4211e56fde2))
+* **release:** the release job merges its own PR after ci passes and dispatches itself to tag ([4480a16](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/4480a168beda2879354c9c0a90e58716892fad0f))
+* **release:** the release job merges its own PR after ci passes and dispatches itself to tag ([b4a291e](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/commit/b4a291e3fcb98023fccb7477cc63bacb0a13c9ec))
+
 ## [1.28.0](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/compare/v1.27.0...v1.28.0) (2026-12-03)
 
 
