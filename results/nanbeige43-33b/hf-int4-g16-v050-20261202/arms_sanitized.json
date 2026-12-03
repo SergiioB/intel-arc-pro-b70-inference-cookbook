@@ -1,0 +1,705 @@
+{
+ "schema": "b70-hf-int4-g16-live-arms/1",
+ "arms": [
+  {
+   "arm": "N0_bf16kv_16k",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 16384,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T14:46:37+0100",
+   "finished": "2026-12-02T14:50:11+0100",
+   "boot_s": 123.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.52 GiB",
+    "XPU KV cache size: 22,784 tokens, Maximum concurrency for 16,384 tokens per request: 1.39x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.51116,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.74102,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.5612,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 113.1,
+       "decode_tps": 28.46
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.067,
+       "prefill_tps": 150.2,
+       "decode_tps": 28.42
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.067,
+       "prefill_tps": 149.3,
+       "decode_tps": 28.4
+      }
+     ],
+     "median_decode_tps": 28.42,
+     "median_ttft_s": 0.067,
+     "median_prefill_tps": 149.3
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.031,
+       "prefill_tps": 1994.9,
+       "decode_tps": 25.97
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.041,
+       "prefill_tps": 1989.6,
+       "decode_tps": 25.95
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.048,
+       "prefill_tps": 1986.5,
+       "decode_tps": 25.95
+      }
+     ],
+     "median_decode_tps": 25.95,
+     "median_ttft_s": 4.041,
+     "median_prefill_tps": 1989.6
+    }
+   }
+  },
+  {
+   "arm": "N0_bf16kv_digitoff",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_DIGIT_DPAS": "0",
+    "HF_INT4_G16_MOE_DIGIT_DPAS": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:19:51+0100",
+   "finished": "2026-12-02T12:21:46+0100",
+   "boot_s": null,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.52 GiB",
+    "ValueError: To serve at least one request with the model's max seq len (32768), (6.5 GiB KV cache is needed, which is larger than the available KV cache memory (4.51 GiB). Based on the available memory, the estimated maximum model length is 22720. Try increasing `gpu_memory_utilization` (which also "
+   ],
+   "native_fallback_log_lines": null,
+   "ok": false,
+   "error": "RuntimeError('<container> exited during boot; see <results>"
+  },
+  {
+   "arm": "N2_k8v4_rot1",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:21:46+0100",
+   "finished": "2026-12-02T12:27:07+0100",
+   "boot_s": 105.5,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.5 GiB",
+    "XPU KV cache size: 52,704 tokens, Maximum concurrency for 32,768 tokens per request: 1.61x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.50558,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.73366,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.56507,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.092,
+       "prefill_tps": 108.6,
+       "decode_tps": 27.01
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.07,
+       "prefill_tps": 143.3,
+       "decode_tps": 26.99
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.069,
+       "prefill_tps": 145.0,
+       "decode_tps": 26.98
+      }
+     ],
+     "median_decode_tps": 26.99,
+     "median_ttft_s": 0.07,
+     "median_prefill_tps": 143.3
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.353,
+       "prefill_tps": 1847.4,
+       "decode_tps": 23.99
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.347,
+       "prefill_tps": 1849.7,
+       "decode_tps": 23.96
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.351,
+       "prefill_tps": 1847.9,
+       "decode_tps": 23.95
+      }
+     ],
+     "median_decode_tps": 23.96,
+     "median_ttft_s": 4.351,
+     "median_prefill_tps": 1847.9
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 25.923,
+       "prefill_tps": 1243.0,
+       "decode_tps": 18.25
+      },
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 25.924,
+       "prefill_tps": 1242.9,
+       "decode_tps": 18.25
+      },
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 25.921,
+       "prefill_tps": 1243.0,
+       "decode_tps": 18.25
+      }
+     ],
+     "median_decode_tps": 18.25,
+     "median_ttft_s": 25.923,
+     "median_prefill_tps": 1243.0
+    }
+   }
+  },
+  {
+   "arm": "N3_4bit_rot0",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_ROTATE_V": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:27:07+0100",
+   "finished": "2026-12-02T12:32:42+0100",
+   "boot_s": 102.4,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.46 GiB",
+    "XPU KV cache size: 70,624 tokens, Maximum concurrency for 32,768 tokens per request: 2.16x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.51116,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.74102,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.59976,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.092,
+       "prefill_tps": 109.0,
+       "decode_tps": 26.65
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.074,
+       "prefill_tps": 135.5,
+       "decode_tps": 26.65
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.074,
+       "prefill_tps": 135.4,
+       "decode_tps": 26.61
+      }
+     ],
+     "median_decode_tps": 26.65,
+     "median_ttft_s": 0.074,
+     "median_prefill_tps": 135.4
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.336,
+       "prefill_tps": 1854.3,
+       "decode_tps": 21.68
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.331,
+       "prefill_tps": 1856.6,
+       "decode_tps": 21.67
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.333,
+       "prefill_tps": 1855.8,
+       "decode_tps": 21.63
+      }
+     ],
+     "median_decode_tps": 21.67,
+     "median_ttft_s": 4.333,
+     "median_prefill_tps": 1855.8
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 26.071,
+       "prefill_tps": 1235.9,
+       "decode_tps": 14.01
+      },
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 26.079,
+       "prefill_tps": 1235.5,
+       "decode_tps": 14.0
+      },
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 26.084,
+       "prefill_tps": 1235.3,
+       "decode_tps": 14.01
+      }
+     ],
+     "median_decode_tps": 14.01,
+     "median_ttft_s": 26.079,
+     "median_prefill_tps": 1235.5
+    }
+   }
+  },
+  {
+   "arm": "N4_4bit_rot1",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:32:42+0100",
+   "finished": "2026-12-02T12:38:20+0100",
+   "boot_s": 102.4,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.46 GiB",
+    "XPU KV cache size: 70,624 tokens, Maximum concurrency for 32,768 tokens per request: 2.16x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.51116,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.74102,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.57559,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.096,
+       "prefill_tps": 104.6,
+       "decode_tps": 26.0
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.078,
+       "prefill_tps": 128.4,
+       "decode_tps": 25.99
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.077,
+       "prefill_tps": 129.0,
+       "decode_tps": 26.0
+      }
+     ],
+     "median_decode_tps": 26.0,
+     "median_ttft_s": 0.078,
+     "median_prefill_tps": 128.4
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.39,
+       "prefill_tps": 1831.7,
+       "decode_tps": 21.3
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.388,
+       "prefill_tps": 1832.7,
+       "decode_tps": 21.3
+      },
+      {
+       "prompt_tokens": 8041,
+       "completion_tokens": 256,
+       "ttft_s": 4.387,
+       "prefill_tps": 1833.0,
+       "decode_tps": 21.3
+      }
+     ],
+     "median_decode_tps": 21.3,
+     "median_ttft_s": 4.388,
+     "median_prefill_tps": 1832.7
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 26.328,
+       "prefill_tps": 1223.8,
+       "decode_tps": 13.8
+      },
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 26.32,
+       "prefill_tps": 1224.2,
+       "decode_tps": 13.79
+      },
+      {
+       "prompt_tokens": 32221,
+       "completion_tokens": 256,
+       "ttft_s": 26.326,
+       "prefill_tps": 1223.9,
+       "decode_tps": 13.79
+      }
+     ],
+     "median_decode_tps": 13.79,
+     "median_ttft_s": 26.326,
+     "median_prefill_tps": 1223.9
+    }
+   }
+  },
+  {
+   "arm": "NL_4bit_131k",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 131072,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:38:20+0100",
+   "finished": "2026-12-02T12:40:00+0100",
+   "boot_s": null,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.46 GiB",
+    "ValueError: To serve at least one request with the model's max seq len (131072), (8.28 GiB KV cache is needed, which is larger than the available KV cache memory (4.46 GiB). Based on the available memory, the estimated maximum model length is 70592. Try increasing `gpu_memory_utilization` (which als"
+   ],
+   "native_fallback_log_lines": null,
+   "ok": false,
+   "error": "RuntimeError('<container> exited during boot; see <results>"
+  },
+  {
+   "arm": "NL_4bit_64k",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 65536,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T14:52:45+0100",
+   "finished": "2026-12-02T14:58:04+0100",
+   "boot_s": 105.5,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.46 GiB",
+    "XPU KV cache size: 70,624 tokens, Maximum concurrency for 65,536 tokens per request: 1.08x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "ladder": {
+    "65136": {
+     "runs": [
+      {
+       "prompt_tokens": 65020,
+       "completion_tokens": 256,
+       "ttft_s": 76.536,
+       "prefill_tps": 849.5,
+       "decode_tps": 9.35
+      }
+     ],
+     "median_decode_tps": 9.35,
+     "median_ttft_s": 76.536,
+     "median_prefill_tps": 849.5
+    }
+   },
+   "niah": [
+    {
+     "prompt_tokens": 32699,
+     "completion_tokens": 24,
+     "ttft_s": 26.878,
+     "prefill_tps": 1216.6,
+     "decode_tps": 13.83,
+     "text": " XMX-7310-ARC-32768.\n\nThe user is asking for the",
+     "target": 32768,
+     "needle": "XMX-7310-ARC-32768",
+     "hit": true
+    },
+    {
+     "prompt_tokens": 65342,
+     "completion_tokens": 24,
+     "ttft_s": 77.486,
+     "prefill_tps": 843.3,
+     "decode_tps": 9.44,
+     "text": " XMX-7421-ARC-65436.\n\nThe user is asking for the",
+     "target": 65436,
+     "needle": "XMX-7421-ARC-65436",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "arm": "NL_4bit_98k",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 98304,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:40:00+0100",
+   "finished": "2026-12-02T12:41:40+0100",
+   "boot_s": null,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.46 GiB",
+    "ValueError: To serve at least one request with the model's max seq len (98304), (6.21 GiB KV cache is needed, which is larger than the available KV cache memory (4.46 GiB). Based on the available memory, the estimated maximum model length is 70592. Try increasing `gpu_memory_utilization` (which also"
+   ],
+   "native_fallback_log_lines": null,
+   "ok": false,
+   "error": "RuntimeError('<container> exited during boot; see <results>"
+  },
+  {
+   "arm": "ND1_4bit_stock_backend",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_TQ_ATTN": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T14:50:18+0100",
+   "finished": "2026-12-02T14:52:28+0100",
+   "boot_s": 108.4,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.5 GiB",
+    "XPU KV cache size: 71,232 tokens, Maximum concurrency for 32,768 tokens per request: 2.17x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.51116,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.74102,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.59144,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "ND2_k8v4_repeat",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T15:37:01+0100",
+   "finished": "2026-12-02T15:39:08+0100",
+   "boot_s": 105.4,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.5 GiB",
+    "XPU KV cache size: 52,704 tokens, Maximum concurrency for 32,768 tokens per request: 1.61x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.51116,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.74102,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.56183,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "ND3_k8v4_stock_backend",
+   "model": "SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ@51a0a8570b82715f057f47e700ceb03e1fbb781a",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_TQ_ATTN": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T15:39:09+0100",
+   "finished": "2026-12-02T15:41:12+0100",
+   "boot_s": 102.4,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 4.52 GiB",
+    "XPU KV cache size: 52,928 tokens, Maximum concurrency for 32,768 tokens per request: 1.62x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 34.51116,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 6.74102,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 9.5926,
+     "n_tokens": 28672
+    }
+   }
+  }
+ ]
+}

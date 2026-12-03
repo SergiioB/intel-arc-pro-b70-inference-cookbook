@@ -1,0 +1,1513 @@
+{
+ "schema": "b70-hf-int4-g16-live-arms/1",
+ "arms": [
+  {
+   "arm": "G0_bf16kv_digitoff",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_DIGIT_DPAS": "0",
+    "HF_INT4_G16_MOE_DIGIT_DPAS": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T09:53:34+0100",
+   "finished": "2026-12-02T10:07:11+0100",
+   "boot_s": 117.5,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 207,476 tokens, Maximum concurrency for 32,768 tokens per request: 6.33x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.71741,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.25398,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.11129,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.08,
+       "prefill_tps": 112.2,
+       "decode_tps": 92.19
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 142.2,
+       "decode_tps": 92.16
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 144.0,
+       "decode_tps": 92.14
+      }
+     ],
+     "median_decode_tps": 92.16,
+     "median_ttft_s": 0.063,
+     "median_prefill_tps": 142.2
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 14.121,
+       "prefill_tps": 572.0,
+       "decode_tps": 58.38
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 14.158,
+       "prefill_tps": 570.6,
+       "decode_tps": 58.61
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 14.157,
+       "prefill_tps": 570.6,
+       "decode_tps": 58.63
+      }
+     ],
+     "median_decode_tps": 58.61,
+     "median_ttft_s": 14.157,
+     "median_prefill_tps": 570.6
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 190.13,
+       "prefill_tps": 169.7,
+       "decode_tps": 40.58
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 190.253,
+       "prefill_tps": 169.6,
+       "decode_tps": 40.46
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 189.497,
+       "prefill_tps": 170.2,
+       "decode_tps": 40.6
+      }
+     ],
+     "median_decode_tps": 40.58,
+     "median_ttft_s": 190.13,
+     "median_prefill_tps": 169.7
+    }
+   }
+  },
+  {
+   "arm": "G1_bf16kv_digiton",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:07:11+0100",
+   "finished": "2026-12-02T10:20:07+0100",
+   "boot_s": 117.5,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 207,414 tokens, Maximum concurrency for 32,768 tokens per request: 6.33x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.8227,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.25578,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.10052,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.081,
+       "prefill_tps": 111.1,
+       "decode_tps": 92.22
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.062,
+       "prefill_tps": 144.8,
+       "decode_tps": 92.18
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 143.0,
+       "decode_tps": 92.19
+      }
+     ],
+     "median_decode_tps": 92.19,
+     "median_ttft_s": 0.063,
+     "median_prefill_tps": 143.0
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.018,
+       "prefill_tps": 672.1,
+       "decode_tps": 58.51
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.032,
+       "prefill_tps": 671.4,
+       "decode_tps": 58.57
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.031,
+       "prefill_tps": 671.4,
+       "decode_tps": 58.59
+      }
+     ],
+     "median_decode_tps": 58.57,
+     "median_ttft_s": 12.031,
+     "median_prefill_tps": 671.4
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.755,
+       "prefill_tps": 177.5,
+       "decode_tps": 40.58
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.546,
+       "prefill_tps": 177.7,
+       "decode_tps": 40.42
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.404,
+       "prefill_tps": 177.8,
+       "decode_tps": 40.62
+      }
+     ],
+     "median_decode_tps": 40.58,
+     "median_ttft_s": 181.546,
+     "median_prefill_tps": 177.7
+    }
+   }
+  },
+  {
+   "arm": "G1w_bf16kv_w4a16",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "w4a16"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:20:07+0100",
+   "finished": "2026-12-02T10:33:04+0100",
+   "boot_s": 117.5,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 207,414 tokens, Maximum concurrency for 32,768 tokens per request: 6.33x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.8227,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.25578,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.10052,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.078,
+       "prefill_tps": 115.4,
+       "decode_tps": 92.3
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 143.6,
+       "decode_tps": 92.26
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 143.3,
+       "decode_tps": 92.26
+      }
+     ],
+     "median_decode_tps": 92.26,
+     "median_ttft_s": 0.063,
+     "median_prefill_tps": 143.3
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.009,
+       "prefill_tps": 672.7,
+       "decode_tps": 58.56
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.03,
+       "prefill_tps": 671.5,
+       "decode_tps": 58.63
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.015,
+       "prefill_tps": 672.3,
+       "decode_tps": 58.52
+      }
+     ],
+     "median_decode_tps": 58.56,
+     "median_ttft_s": 12.015,
+     "median_prefill_tps": 672.3
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.688,
+       "prefill_tps": 177.5,
+       "decode_tps": 40.62
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.711,
+       "prefill_tps": 177.5,
+       "decode_tps": 40.44
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.983,
+       "prefill_tps": 177.3,
+       "decode_tps": 40.64
+      }
+     ],
+     "median_decode_tps": 40.62,
+     "median_ttft_s": 181.711,
+     "median_prefill_tps": 177.5
+    }
+   }
+  },
+  {
+   "arm": "G2_k8v4_rot0_xmx0",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_ROTATE_V": "0",
+    "HF_INT4_G16_XMX_TQ_DECODE": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:33:04+0100",
+   "finished": "2026-12-02T10:39:10+0100",
+   "boot_s": 159.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.18 GiB",
+    "XPU KV cache size: 198,872 tokens, Maximum concurrency for 32,768 tokens per request: 6.07x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.13685,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.172,
+       "prefill_tps": 52.3,
+       "decode_tps": 95.75
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.086,
+       "prefill_tps": 104.3,
+       "decode_tps": 95.71
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.084,
+       "prefill_tps": 107.3,
+       "decode_tps": 95.68
+      }
+     ],
+     "median_decode_tps": 95.71,
+     "median_ttft_s": 0.086,
+     "median_prefill_tps": 104.3
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.263,
+       "prefill_tps": 1895.1,
+       "decode_tps": 70.99
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.271,
+       "prefill_tps": 1891.4,
+       "decode_tps": 71.05
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.28,
+       "prefill_tps": 1887.2,
+       "decode_tps": 71.06
+      }
+     ],
+     "median_decode_tps": 71.05,
+     "median_ttft_s": 4.271,
+     "median_prefill_tps": 1891.4
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.611,
+       "prefill_tps": 723.1,
+       "decode_tps": 47.18
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.69,
+       "prefill_tps": 721.8,
+       "decode_tps": 47.17
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.653,
+       "prefill_tps": 722.4,
+       "decode_tps": 47.14
+      }
+     ],
+     "median_decode_tps": 47.17,
+     "median_ttft_s": 44.653,
+     "median_prefill_tps": 722.4
+    }
+   }
+  },
+  {
+   "arm": "G3_k8v4_rot1_xmx1",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:39:10+0100",
+   "finished": "2026-12-02T10:45:04+0100",
+   "boot_s": 153.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 198,486 tokens, Maximum concurrency for 32,768 tokens per request: 6.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.06758,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.166,
+       "prefill_tps": 54.2,
+       "decode_tps": 90.09
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.087,
+       "prefill_tps": 103.9,
+       "decode_tps": 90.04
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 101.8,
+       "decode_tps": 90.02
+      }
+     ],
+     "median_decode_tps": 90.04,
+     "median_ttft_s": 0.088,
+     "median_prefill_tps": 101.8
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.326,
+       "prefill_tps": 1867.4,
+       "decode_tps": 78.93
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.328,
+       "prefill_tps": 1866.6,
+       "decode_tps": 78.93
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.346,
+       "prefill_tps": 1858.6,
+       "decode_tps": 78.96
+      }
+     ],
+     "median_decode_tps": 78.93,
+     "median_ttft_s": 4.328,
+     "median_prefill_tps": 1866.6
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.842,
+       "prefill_tps": 719.4,
+       "decode_tps": 68.74
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.902,
+       "prefill_tps": 718.4,
+       "decode_tps": 68.69
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.92,
+       "prefill_tps": 718.1,
+       "decode_tps": 68.64
+      }
+     ],
+     "median_decode_tps": 68.69,
+     "median_ttft_s": 44.902,
+     "median_prefill_tps": 718.4
+    }
+   }
+  },
+  {
+   "arm": "G4_4bit_rot1_xmx1",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:51:03+0100",
+   "finished": "2026-12-02T10:57:02+0100",
+   "boot_s": 153.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.15 GiB",
+    "XPU KV cache size: 198,171 tokens, Maximum concurrency for 32,768 tokens per request: 6.05x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.08759,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.174,
+       "prefill_tps": 51.6,
+       "decode_tps": 83.92
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.093,
+       "prefill_tps": 97.0,
+       "decode_tps": 83.87
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.092,
+       "prefill_tps": 98.0,
+       "decode_tps": 83.84
+      }
+     ],
+     "median_decode_tps": 83.87,
+     "median_ttft_s": 0.093,
+     "median_prefill_tps": 97.0
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.369,
+       "prefill_tps": 1849.1,
+       "decode_tps": 70.0
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.374,
+       "prefill_tps": 1846.8,
+       "decode_tps": 70.01
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.38,
+       "prefill_tps": 1844.5,
+       "decode_tps": 70.02
+      }
+     ],
+     "median_decode_tps": 70.01,
+     "median_ttft_s": 4.374,
+     "median_prefill_tps": 1846.8
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 45.055,
+       "prefill_tps": 716.0,
+       "decode_tps": 58.87
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 45.24,
+       "prefill_tps": 713.0,
+       "decode_tps": 58.84
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 45.084,
+       "prefill_tps": 715.5,
+       "decode_tps": 58.78
+      }
+     ],
+     "median_decode_tps": 58.84,
+     "median_ttft_s": 45.084,
+     "median_prefill_tps": 715.5
+    }
+   }
+  },
+  {
+   "arm": "G5_4bit_rot0_xmx1",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_ROTATE_V": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:45:04+0100",
+   "finished": "2026-12-02T10:51:03+0100",
+   "boot_s": 156.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.15 GiB",
+    "XPU KV cache size: 198,171 tokens, Maximum concurrency for 32,768 tokens per request: 6.05x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.1387,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.171,
+       "prefill_tps": 52.7,
+       "decode_tps": 87.43
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 102.1,
+       "decode_tps": 87.37
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.092,
+       "prefill_tps": 98.1,
+       "decode_tps": 87.35
+      }
+     ],
+     "median_decode_tps": 87.37,
+     "median_ttft_s": 0.092,
+     "median_prefill_tps": 98.1
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.303,
+       "prefill_tps": 1877.3,
+       "decode_tps": 72.45
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.309,
+       "prefill_tps": 1874.5,
+       "decode_tps": 72.51
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.307,
+       "prefill_tps": 1875.5,
+       "decode_tps": 72.41
+      }
+     ],
+     "median_decode_tps": 72.45,
+     "median_ttft_s": 4.307,
+     "median_prefill_tps": 1875.5
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.901,
+       "prefill_tps": 718.4,
+       "decode_tps": 60.67
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 45.007,
+       "prefill_tps": 716.7,
+       "decode_tps": 60.64
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.621,
+       "prefill_tps": 722.9,
+       "decode_tps": 60.53
+      }
+     ],
+     "median_decode_tps": 60.64,
+     "median_ttft_s": 44.901,
+     "median_prefill_tps": 718.4
+    }
+   }
+  },
+  {
+   "arm": "G6_k8v4_rot0_xmx1",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_ROTATE_V": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:41:43+0100",
+   "finished": "2026-12-02T12:47:46+0100",
+   "boot_s": 165.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 198,491 tokens, Maximum concurrency for 32,768 tokens per request: 6.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.13685,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.166,
+       "prefill_tps": 54.1,
+       "decode_tps": 95.44
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.084,
+       "prefill_tps": 107.0,
+       "decode_tps": 95.38
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.085,
+       "prefill_tps": 106.2,
+       "decode_tps": 95.35
+      }
+     ],
+     "median_decode_tps": 95.38,
+     "median_ttft_s": 0.085,
+     "median_prefill_tps": 106.2
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.25,
+       "prefill_tps": 1900.5,
+       "decode_tps": 83.0
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.263,
+       "prefill_tps": 1894.9,
+       "decode_tps": 83.06
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.271,
+       "prefill_tps": 1891.3,
+       "decode_tps": 83.05
+      }
+     ],
+     "median_decode_tps": 83.05,
+     "median_ttft_s": 4.263,
+     "median_prefill_tps": 1894.9
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.552,
+       "prefill_tps": 724.1,
+       "decode_tps": 72.01
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.777,
+       "prefill_tps": 720.4,
+       "decode_tps": 71.94
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.644,
+       "prefill_tps": 722.6,
+       "decode_tps": 71.88
+      }
+     ],
+     "median_decode_tps": 71.94,
+     "median_ttft_s": 44.644,
+     "median_prefill_tps": 722.6
+    }
+   }
+  },
+  {
+   "arm": "GL_bf16_control",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 262144,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:47:58+0100",
+   "finished": "2026-12-02T13:45:35+0100",
+   "boot_s": 156.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.21 GiB",
+    "XPU KV cache size: 447,574 tokens, Maximum concurrency for 262,144 tokens per request: 1.71x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "ladder": {
+    "131072": {
+     "runs": [
+      {
+       "prompt_tokens": 131123,
+       "completion_tokens": 256,
+       "ttft_s": 3287.933,
+       "prefill_tps": 39.9,
+       "decode_tps": 23.72
+      }
+     ],
+     "median_decode_tps": 23.72,
+     "median_ttft_s": 3287.933,
+     "median_prefill_tps": 39.9
+    }
+   }
+  },
+  {
+   "arm": "GL_k8v4_defaults",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 262144,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T10:57:03+0100",
+   "finished": "2026-12-02T11:24:24+0100",
+   "boot_s": 156.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 278,859 tokens, Maximum concurrency for 262,144 tokens per request: 1.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": false,
+   "error": "<HTTPError 400: 'Bad Request'>",
+   "ladder": {
+    "131072": {
+     "runs": [
+      {
+       "prompt_tokens": 131123,
+       "completion_tokens": 256,
+       "ttft_s": 714.617,
+       "prefill_tps": 183.5,
+       "decode_tps": 48.86
+      }
+     ],
+     "median_decode_tps": 48.86,
+     "median_ttft_s": 714.617,
+     "median_prefill_tps": 183.5
+    }
+   },
+   "niah": [
+    {
+     "prompt_tokens": 32733,
+     "completion_tokens": 24,
+     "ttft_s": 46.074,
+     "prefill_tps": 710.4,
+     "decode_tps": 72.53,
+     "text": " XMX-7310-ARC-32768.\n```\n\nThe user wants to code",
+     "target": 32768,
+     "needle": "XMX-7310-ARC-32768",
+     "hit": true
+    },
+    {
+     "prompt_tokens": 131171,
+     "completion_tokens": 24,
+     "ttft_s": 715.841,
+     "prefill_tps": 183.2,
+     "decode_tps": 57.51,
+     "text": " XMX-7421-ARC-131072.\n```\n\nThe user wants to",
+     "target": 131072,
+     "needle": "XMX-7421-ARC-131072",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "arm": "GL_k8v4_niah262k",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 262144,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T13:45:56+0100",
+   "finished": "2026-12-02T14:37:50+0100",
+   "boot_s": 162.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 278,859 tokens, Maximum concurrency for 262,144 tokens per request: 1.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "niah": [
+    {
+     "prompt_tokens": 262016,
+     "completion_tokens": 24,
+     "ttft_s": 2948.844,
+     "prefill_tps": 88.9,
+     "decode_tps": 45.24,
+     "text": " XMX-7310-ARC-262044.\n```\n\nThe user wants to",
+     "target": 262044,
+     "needle": "XMX-7310-ARC-262044",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "arm": "GL_k8v4_xmx0",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 262144,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XMX_TQ_DECODE": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T11:24:25+0100",
+   "finished": "2026-12-02T11:39:08+0100",
+   "boot_s": 156.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.18 GiB",
+    "XPU KV cache size: 279,314 tokens, Maximum concurrency for 262,144 tokens per request: 1.07x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "ladder": {
+    "131072": {
+     "runs": [
+      {
+       "prompt_tokens": 131123,
+       "completion_tokens": 256,
+       "ttft_s": 713.045,
+       "prefill_tps": 183.9,
+       "decode_tps": 20.13
+      }
+     ],
+     "median_decode_tps": 20.13,
+     "median_ttft_s": 713.045,
+     "median_prefill_tps": 183.9
+    }
+   }
+  },
+  {
+   "arm": "F1_auto_sharedX",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "VLLM_CACHE_ROOT": "/cache/vllm-fixshared"
+   },
+   "plugin_tree_diff_sha256": "114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T15:47:16+0100",
+   "finished": "2026-12-02T15:50:39+0100",
+   "boot_s": 165.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.21 GiB",
+    "XPU KV cache size: 208,486 tokens, Maximum concurrency for 32,768 tokens per request: 6.36x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.8227,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.25578,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.10052,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "F2_w4a16_warmX",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "w4a16",
+    "VLLM_CACHE_ROOT": "/cache/vllm-fixshared"
+   },
+   "plugin_tree_diff_sha256": "114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T15:50:39+0100",
+   "finished": "2026-12-02T15:53:21+0100",
+   "boot_s": 123.5,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 207,414 tokens, Maximum concurrency for 32,768 tokens per request: 6.33x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.6999,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.14026,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.07523,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "F3_w4a16_fresh",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "w4a16"
+   },
+   "plugin_tree_diff_sha256": "114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T15:53:21+0100",
+   "finished": "2026-12-02T16:07:00+0100",
+   "boot_s": 156.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.21 GiB",
+    "XPU KV cache size: 208,486 tokens, Maximum concurrency for 32,768 tokens per request: 6.36x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.6999,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.14026,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.07523,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.082,
+       "prefill_tps": 109.7,
+       "decode_tps": 92.14
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 143.2,
+       "decode_tps": 92.08
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.063,
+       "prefill_tps": 142.0,
+       "decode_tps": 92.09
+      }
+     ],
+     "median_decode_tps": 92.09,
+     "median_ttft_s": 0.063,
+     "median_prefill_tps": 142.0
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.246,
+       "prefill_tps": 659.6,
+       "decode_tps": 58.48
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.267,
+       "prefill_tps": 658.5,
+       "decode_tps": 58.55
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 12.274,
+       "prefill_tps": 658.1,
+       "decode_tps": 58.57
+      }
+     ],
+     "median_decode_tps": 58.55,
+     "median_ttft_s": 12.267,
+     "median_prefill_tps": 658.5
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 182.507,
+       "prefill_tps": 176.7,
+       "decode_tps": 40.48
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 182.096,
+       "prefill_tps": 177.1,
+       "decode_tps": 40.41
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 181.932,
+       "prefill_tps": 177.3,
+       "decode_tps": 40.57
+      }
+     ],
+     "median_decode_tps": 40.48,
+     "median_ttft_s": 182.096,
+     "median_prefill_tps": 177.1
+    }
+   }
+  },
+  {
+   "arm": "F4_k8v4_defaults_release",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T16:07:00+0100",
+   "finished": "2026-12-02T16:12:57+0100",
+   "boot_s": 156.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 198,486 tokens, Maximum concurrency for 32,768 tokens per request: 6.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.06758,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.167,
+       "prefill_tps": 54.0,
+       "decode_tps": 89.91
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.087,
+       "prefill_tps": 103.2,
+       "decode_tps": 89.84
+      },
+      {
+       "prompt_tokens": 9,
+       "completion_tokens": 256,
+       "ttft_s": 0.09,
+       "prefill_tps": 100.3,
+       "decode_tps": 89.83
+      }
+     ],
+     "median_decode_tps": 89.84,
+     "median_ttft_s": 0.09,
+     "median_prefill_tps": 100.3
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.335,
+       "prefill_tps": 1863.4,
+       "decode_tps": 78.78
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.346,
+       "prefill_tps": 1858.6,
+       "decode_tps": 78.81
+      },
+      {
+       "prompt_tokens": 8078,
+       "completion_tokens": 256,
+       "ttft_s": 4.35,
+       "prefill_tps": 1857.1,
+       "decode_tps": 78.79
+      }
+     ],
+     "median_decode_tps": 78.79,
+     "median_ttft_s": 4.346,
+     "median_prefill_tps": 1858.6
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.941,
+       "prefill_tps": 717.8,
+       "decode_tps": 68.62
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 45.195,
+       "prefill_tps": 713.8,
+       "decode_tps": 68.59
+      },
+      {
+       "prompt_tokens": 32258,
+       "completion_tokens": 256,
+       "ttft_s": 44.997,
+       "prefill_tps": 716.9,
+       "decode_tps": 68.54
+      }
+     ],
+     "median_decode_tps": 68.59,
+     "median_ttft_s": 44.997,
+     "median_prefill_tps": 716.9
+    }
+   }
+  },
+  {
+   "arm": "V2_k8v4_defaults_final",
+   "model": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ@f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "VLLM_CACHE_ROOT": "/cache/vllm-final61ca464"
+   },
+   "plugin_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "plugin_base_commit": "61ca46401a7bf30c5310243c8fd12082e69cf4d7",
+   "started": "2026-12-02T21:31:10+0100",
+   "finished": "2026-12-02T21:34:12+0100",
+   "boot_s": 159.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 10.16 GiB",
+    "XPU KV cache size: 198,486 tokens, Maximum concurrency for 32,768 tokens per request: 6.06x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 19,
+    "wt2": {
+     "ppl": 24.80806,
+     "n_tokens": 1972
+    },
+    "code": {
+     "ppl": 12.22381,
+     "n_tokens": 1972
+    },
+    "long4k": {
+     "ppl": 11.06758,
+     "n_tokens": 28672
+    }
+   }
+  }
+ ]
+}

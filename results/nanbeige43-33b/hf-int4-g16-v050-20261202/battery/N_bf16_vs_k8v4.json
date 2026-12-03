@@ -1,0 +1,1231 @@
+{
+  "baseline_model": "m",
+  "baseline_path": "BN_bf16_16k.battery.json",
+  "broken_ids": [
+    "tool.currency.string_number_date"
+  ],
+  "candidate_model": "m",
+  "candidate_path": "BN_k8v4.battery.json",
+  "created_utc": "2026-12-02T14:32:14Z",
+  "fixed_ids": [],
+  "items": [
+    {
+      "baseline_pass": false,
+      "baseline_present": true,
+      "candidate_pass": false,
+      "candidate_present": true,
+      "category": "exact",
+      "id": "exact.arith.product128",
+      "output_equal": true
+    },
+    {
+      "baseline_details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "18948160"
+      },
+      "baseline_error": null,
+      "baseline_output": "23968032",
+      "baseline_pass": false,
+      "baseline_present": true,
+      "candidate_details": {
+        "checker_detail": "exact string comparison after outer whitespace strip",
+        "expected": "18948160"
+      },
+      "candidate_error": null,
+      "candidate_output": "28222400\n\n*(Calculation: $\\frac{384 \\times 385 \\times 769}{",
+      "candidate_pass": false,
+      "candidate_present": true,
+      "category": "exact",
+      "id": "exact.arith.sumsq384",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"23968032\" \u2502 \"28222400\"\n\"\" \u2502 \"\"\n\"\" \u2502 \"*(Calculation: $\\\\frac{384 \\\\times 385 \\\\times 769}{\""
+    },
+    {
+      "baseline_pass": false,
+      "baseline_present": true,
+      "candidate_pass": false,
+      "candidate_present": true,
+      "category": "exact",
+      "id": "exact.string.transform",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "exact",
+      "id": "exact.json.extraction",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "exact",
+      "id": "exact.algorithm.primecount",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "code",
+      "id": "code.python.sort_dedupe",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "code",
+      "id": "code.python.moving_average",
+      "output_equal": true
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "details": {
+                "day": "2026-03-14",
+                "precision": 1
+              },
+              "include_hourly": true,
+              "location": "Berlin",
+              "units": "celsius"
+            },
+            "name": "get_weather"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "details": {
+                "day": "2026-03-14",
+                "precision": 1
+              },
+              "include_hourly": true,
+              "location": "Berlin",
+              "units": "celsius"
+            },
+            "name": "get_weather"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data included:\\n\\n- **Location:** Berlin\\n- **Temperature:** 21.5 \u00b0C\\n- **Condition:** Breezy\\n- **Hourly data:** 24 hourly entries available\\n\\nThe forecast shows Berlin at **21.5 \u00b0C** with **breezy** conditions for that date. Unfortunately, the tool returned a summary rather than the full hourly breakdown, but the key details are captured above. Let me know if you'd like more specifics or additional information!\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"details\\\": {\\\"day\\\": \\\"2026-03-14\\\", \\\"precision\\\": 1}, \\\"include_hourly\\\": true, \\\"location\\\": \\\"Berlin\\\", \\\"units\\\": \\\"celsius\\\"}\",\n        \"name\": \"get_weather\"\n      },\n      \"id\": \"chatcmpl-tool-96fc3ae6d23f0efa\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "details": {
+                "day": "2026-03-14",
+                "precision": 1
+              },
+              "include_hourly": true,
+              "location": "Berlin",
+              "units": "celsius"
+            },
+            "name": "get_weather"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "details": {
+                "day": "2026-03-14",
+                "precision": 1
+              },
+              "include_hourly": true,
+              "location": "Berlin",
+              "units": "celsius"
+            },
+            "name": "get_weather"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data and precision 1:\\n\\n- **Location:** Berlin\\n- **Temperature:** 21.5 \u00b0C\\n- **Condition:** Breezy\\n- **Hourly Data:** 24 hourly entries available\\n\\nThe forecast shows Berlin at a comfortable **21.5 \u00b0C** with **breezy** conditions for that date. If you'd like more detail on the hourly breakdown or any other information, just let me know!\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"details\\\": {\\\"day\\\": \\\"2026-03-14\\\", \\\"precision\\\": 1}, \\\"include_hourly\\\": true, \\\"location\\\": \\\"Berlin\\\", \\\"units\\\": \\\"celsius\\\"}\",\n        \"name\": \"get_weather\"\n      },\n      \"id\": \"chatcmpl-tool-b8ab2c7193c10eb3\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.weather.hourly_nested",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data included:\\\\n\\\\n- **Location:** Berlin\\\\n- **Temperature:** 21.5 \u00b0C\\\\n- **Condition:** Breezy\\\\n- **Hourly data:** 24 hourly entries available\\\\n\\\\nThe forecast shows Berlin at **21.5 \u00b0C** with **breezy** conditions for that date. Unfortunately, the tool returned a summary rather than the full hourly breakdown, but the key details are captured above. Let me know if you'd like more specifics or additional information!\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"Here are the weather results for **Berlin** on **2026-03-14** in **celsius** with hourly data and precision 1:\\\\n\\\\n- **Location:** Berlin\\\\n- **Temperature:** 21.5 \u00b0C\\\\n- **Condition:** Breezy\\\\n- **Hourly Data:** 24 hourly entries available\\\\n\\\\nThe forecast shows Berlin at a comfortable **21.5 \u00b0C** with **breezy** conditions for that date. If you'd like more detail on the hourly breakdown or any other information, just let me know!\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"details\\\\\\\": {\\\\\\\"day\\\\\\\": \\\\\\\"2026-03-14\\\\\\\", \\\\\\\"precision\\\\\\\": 1}, \\\\\\\"include_hourly\\\\\\\": true, \\\\\\\"location\\\\\\\": \\\\\\\"Berlin\\\\\\\", \\\\\\\"units\\\\\\\": \\\\\\\"celsius\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"details\\\\\\\": {\\\\\\\"day\\\\\\\": \\\\\\\"2026-03-14\\\\\\\", \\\\\\\"precision\\\\\\\": 1}, \\\\\\\"include_hourly\\\\\\\": true, \\\\\\\"location\\\\\\\": \\\\\\\"Berlin\\\\\\\", \\\\\\\"units\\\\\\\": \\\\\\\"celsius\\\\\\\"}\\\",\"\n\"        \\\"name\\\": \\\"get_weather\\\"\" \u2502 \"        \\\"name\\\": \\\"get_weather\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-96fc3ae6d23f0efa\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-b8ab2c7193c10eb3\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "cabin": "economy",
+              "date": "2026-04-02",
+              "destination": "LHR",
+              "origin": "MAD",
+              "passengers": 2
+            },
+            "name": "search_flights"
+          }
+        ],
+        "first_content": "I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "cabin": "economy",
+              "date": "2026-04-02",
+              "destination": "LHR",
+              "origin": "MAD",
+              "passengers": 2
+            },
+            "name": "search_flights"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '145'"
+        ]
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.\",\n  \"synthesis_content\": \"Here's a summary of the best flight option for your search:\\n\\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\\n\\n| Detail | Info |\\n|---|---|\\n| **Carrier** | Iberia (IB) |\\n| **Flight Number** | 3164 |\\n| **Price** | \u20ac183.75 per passenger |\\n| **Duration** | ~2h 25min |\\n| **Cabin** | Economy |\\n| **Passengers** | 2 |\\n\\n### Why this is the best option:\\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\\n\\n**Total estimated cost for 2 passengers**: \u20ac367.50\\n\\nWould you like me to search for round-trip flights, different dates, or other cabin classes to compare?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"origin\\\": \\\"MAD\\\", \\\"destination\\\": \\\"LHR\\\", \\\"date\\\": \\\"2026-04-02\\\", \\\"passengers\\\": 2, \\\"cabin\\\": \\\"economy\\\"}\",\n        \"name\": \"search_flights\"\n      },\n      \"id\": \"chatcmpl-tool-addffd1adda7774b\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": false,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "cabin": "economy",
+              "date": "2026-04-02",
+              "destination": "LHR",
+              "origin": "MAD",
+              "passengers": 2
+            },
+            "name": "search_flights"
+          }
+        ],
+        "first_content": "I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "cabin": "economy",
+              "date": "2026-04-02",
+              "destination": "LHR",
+              "origin": "MAD",
+              "passengers": 2
+            },
+            "name": "search_flights"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '145'"
+        ]
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.\",\n  \"synthesis_content\": \"Here's a summary of the best flight option for your search:\\n\\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\\n\\n| Detail | Info |\\n|---|---|\\n| **Carrier** | Iberia (IB) |\\n| **Flight Number** | 3164 |\\n| **Price** | \u20ac183.75 per passenger |\\n| **Duration** | ~2h 25min |\\n| **Cabin** | Economy |\\n| **Passengers** | 2 |\\n\\n### Why this is the best option:\\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\\n\\n**Total estimated cost for 2 passengers**: \u20ac367.50\\n\\nWould you like me to search for alternative dates, other cabins, or help with anything else for this trip?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"origin\\\": \\\"MAD\\\", \\\"destination\\\": \\\"LHR\\\", \\\"date\\\": \\\"2026-04-02\\\", \\\"passengers\\\": 2, \\\"cabin\\\": \\\"economy\\\"}\",\n        \"name\": \"search_flights\"\n      },\n      \"id\": \"chatcmpl-tool-940a221d691ccb05\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": false,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.flights.numeric_exact",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.\\\",\" \u2502 \"  \\\"first_content\\\": \\\"I'll search for flights from MAD to LHR on 2026-04-02 for 2 passengers in economy class.\\\",\"\n\"  \\\"synthesis_content\\\": \\\"Here's a summary of the best flight option for your search:\\\\n\\\\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\\\\n\\\\n| Detail | Info |\\\\n|---|---|\\\\n| **Carrier** | Iberia (IB) |\\\\n| **Flight Number** | 3164 |\\\\n| **Price** | \u20ac183.75 per passenger |\\\\n| **Duration** | ~2h 25min |\\\\n| **Cabin** | Economy |\\\\n| **Passengers** | 2 |\\\\n\\\\n### Why this is the best option:\\\\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\\\\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\\\\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\\\\n\\\\n**Total estimated cost for 2 passengers**: \u20ac367.50\\\\n\\\\nWould you like me to search for round-trip flights, different dates, or other cabin classes to compare?\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"Here's a summary of the best flight option for your search:\\\\n\\\\n## \u2708\ufe0f Best Flight: MAD \u2192 LHR on 2026-04-02\\\\n\\\\n| Detail | Info |\\\\n|---|---|\\\\n| **Carrier** | Iberia (IB) |\\\\n| **Flight Number** | 3164 |\\\\n| **Price** | \u20ac183.75 per passenger |\\\\n| **Duration** | ~2h 25min |\\\\n| **Cabin** | Economy |\\\\n| **Passengers** | 2 |\\\\n\\\\n### Why this is the best option:\\\\n- **Best price**: At \u20ac183.75 per passenger, this is the most affordable economy option for your date.\\\\n- **Direct flight**: The ~2h 25min duration suggests a non-stop route, which is efficient for this popular Madrid\u2013London corridor.\\\\n- **Reputable carrier**: Iberia is a well-established Spanish airline with reliable service on this route.\\\\n\\\\n**Total estimated cost for 2 passengers**: \u20ac367.50\\\\n\\\\nWould you like me to search for alternative dates, other cabins, or help with anything else for this trip?\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"origin\\\\\\\": \\\\\\\"MAD\\\\\\\", \\\\\\\"destination\\\\\\\": \\\\\\\"LHR\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-02\\\\\\\", \\\\\\\"passengers\\\\\\\": 2, \\\\\\\"cabin\\\\\\\": \\\\\\\"economy\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"origin\\\\\\\": \\\\\\\"MAD\\\\\\\", \\\\\\\"destination\\\\\\\": \\\\\\\"LHR\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-04-02\\\\\\\", \\\\\\\"passengers\\\\\\\": 2, \\\\\\\"cabin\\\\\\\": \\\\\\\"economy\\\\\\\"}\\\",\"\n\"        \\\"name\\\": \\\"search_flights\\\"\" \u2502 \"        \\\"name\\\": \\\"search_flights\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-addffd1adda7774b\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-940a221d691ccb05\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "attendees": [
+                "ana@example.com",
+                "bo@example.com"
+              ],
+              "end_time": "2026-05-06T15:30:00Z",
+              "location": "Lab 2",
+              "reminder_minutes": 17,
+              "start_time": "2026-05-06T14:00:00Z",
+              "title": "Kernel review"
+            },
+            "name": "create_calendar_event"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "attendees": [
+                "ana@example.com",
+                "bo@example.com"
+              ],
+              "end_time": "2026-05-06T15:30:00Z",
+              "location": "Lab 2",
+              "reminder_minutes": 17,
+              "start_time": "2026-05-06T14:00:00Z",
+              "title": "Kernel review"
+            },
+            "name": "create_calendar_event"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"\u2705 **Calendar event created successfully!**\\n\\nHere are the details:\\n\\n| Field | Value |\\n|---|---|\\n| **Title** | Kernel review |\\n| **Start** | 2026-05-06 at 14:00 UTC |\\n| **End** | 2026-05-06 at 15:30 UTC |\\n| **Duration** | 1 hour 30 minutes |\\n| **Location** | Lab 2 |\\n| **Attendees** | ana@example.com, bo@example.com |\\n| **Reminder** | 17 minutes before start (13:43 UTC) |\\n| **Event ID** | `evt-8842` |\\n\\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start time.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"attendees\\\": [\\\"ana@example.com\\\", \\\"bo@example.com\\\"], \\\"end_time\\\": \\\"2026-05-06T15:30:00Z\\\", \\\"location\\\": \\\"Lab 2\\\", \\\"reminder_minutes\\\": 17, \\\"start_time\\\": \\\"2026-05-06T14:00:00Z\\\", \\\"title\\\": \\\"Kernel review\\\"}\",\n        \"name\": \"create_calendar_event\"\n      },\n      \"id\": \"chatcmpl-tool-8289f13780635c45\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "attendees": [
+                "ana@example.com",
+                "bo@example.com"
+              ],
+              "end_time": "2026-05-06T15:30:00Z",
+              "location": "Lab 2",
+              "reminder_minutes": 17,
+              "start_time": "2026-05-06T14:00:00Z",
+              "title": "Kernel review"
+            },
+            "name": "create_calendar_event"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "attendees": [
+                "ana@example.com",
+                "bo@example.com"
+              ],
+              "end_time": "2026-05-06T15:30:00Z",
+              "location": "Lab 2",
+              "reminder_minutes": 17,
+              "start_time": "2026-05-06T14:00:00Z",
+              "title": "Kernel review"
+            },
+            "name": "create_calendar_event"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"\u2705 **Calendar event created successfully!**\\n\\nHere are the details:\\n\\n| Field | Value |\\n|---|---|\\n| **Title** | Kernel review |\\n| **Start** | 2026-05-06 at 14:00 UTC |\\n| **End** | 2026-05-06 at 15:30 UTC |\\n| **Duration** | 1 hour 30 minutes |\\n| **Location** | Lab 2 |\\n| **Attendees** | ana@example.com, bo@example.com |\\n| **Reminder** | 17 minutes before (13:43 UTC) |\\n| **Event ID** | evt-8842 |\\n\\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"attendees\\\": [\\\"ana@example.com\\\", \\\"bo@example.com\\\"], \\\"end_time\\\": \\\"2026-05-06T15:30:00Z\\\", \\\"location\\\": \\\"Lab 2\\\", \\\"reminder_minutes\\\": 17, \\\"start_time\\\": \\\"2026-05-06T14:00:00Z\\\", \\\"title\\\": \\\"Kernel review\\\"}\",\n        \"name\": \"create_calendar_event\"\n      },\n      \"id\": \"chatcmpl-tool-b64c78bc57c6caec\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.calendar.array_exact",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"\u2705 **Calendar event created successfully!**\\\\n\\\\nHere are the details:\\\\n\\\\n| Field | Value |\\\\n|---|---|\\\\n| **Title** | Kernel review |\\\\n| **Start** | 2026-05-06 at 14:00 UTC |\\\\n| **End** | 2026-05-06 at 15:30 UTC |\\\\n| **Duration** | 1 hour 30 minutes |\\\\n| **Location** | Lab 2 |\\\\n| **Attendees** | ana@example.com, bo@example.com |\\\\n| **Reminder** | 17 minutes before start (13:43 UTC) |\\\\n| **Event ID** | `evt-8842` |\\\\n\\\\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start time.\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"\u2705 **Calendar event created successfully!**\\\\n\\\\nHere are the details:\\\\n\\\\n| Field | Value |\\\\n|---|---|\\\\n| **Title** | Kernel review |\\\\n| **Start** | 2026-05-06 at 14:00 UTC |\\\\n| **End** | 2026-05-06 at 15:30 UTC |\\\\n| **Duration** | 1 hour 30 minutes |\\\\n| **Location** | Lab 2 |\\\\n| **Attendees** | ana@example.com, bo@example.com |\\\\n| **Reminder** | 17 minutes before (13:43 UTC) |\\\\n| **Event ID** | evt-8842 |\\\\n\\\\nThe event is confirmed and saved. Both attendees will receive the calendar invitation, and a reminder will trigger 17 minutes prior to the start.\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"attendees\\\\\\\": [\\\\\\\"ana@example.com\\\\\\\", \\\\\\\"bo@example.com\\\\\\\"], \\\\\\\"end_time\\\\\\\": \\\\\\\"2026-05-06T15:30:00Z\\\\\\\", \\\\\\\"location\\\\\\\": \\\\\\\"Lab 2\\\\\\\", \\\\\\\"reminder_minutes\\\\\\\": 17, \\\\\\\"start_time\\\\\\\": \\\\\\\"2026-05-06T14:00:00Z\\\\\\\", \\\\\\\"title\\\\\\\": \\\\\\\"Kernel review\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"attendees\\\\\\\": [\\\\\\\"ana@example.com\\\\\\\", \\\\\\\"bo@example.com\\\\\\\"], \\\\\\\"end_time\\\\\\\": \\\\\\\"2026-05-06T15:30:00Z\\\\\\\", \\\\\\\"location\\\\\\\": \\\\\\\"Lab 2\\\\\\\", \\\\\\\"reminder_minutes\\\\\\\": 17, \\\\\\\"start_time\\\\\\\": \\\\\\\"2026-05-06T14:00:00Z\\\\\\\", \\\\\\\"title\\\\\\\": \\\\\\\"Kernel review\\\\\\\"}\\\",\"\n\"        \\\"name\\\": \\\"create_calendar_event\\\"\" \u2502 \"        \\\"name\\\": \\\"create_calendar_event\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-8289f13780635c45\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-b64c78bc57c6caec\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "annual_rate": 6.125,
+              "payments_per_year": 12,
+              "principal": 299500.75,
+              "years": 30
+            },
+            "name": "calculate_loan_payment"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "annual_rate": 6.125,
+              "payments_per_year": 12,
+              "principal": 299500.75,
+              "years": 30
+            },
+            "name": "calculate_loan_payment"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '1820.44'"
+        ]
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The fixed loan payment is **$1,820.44 per month** (USD).\\n\\n**Loan details:**\\n- Principal: $299,500.75\\n- Annual rate: 6.125%\\n- Term: 30 years\\n- Payments per year: 12\\n\\n**Monthly payment: $1,820.44**\\n\\nOver the full 30-year term, that works out to roughly $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning approximately $35,634.93 would be paid in interest.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"annual_rate\\\": 6.125, \\\"principal\\\": 299500.75, \\\"payments_per_year\\\": 12, \\\"years\\\": 30}\",\n        \"name\": \"calculate_loan_payment\"\n      },\n      \"id\": \"chatcmpl-tool-bc8301cc2295e470\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": false,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "annual_rate": 6.125,
+              "payments_per_year": 12,
+              "principal": 299500.75,
+              "years": 30
+            },
+            "name": "calculate_loan_payment"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "annual_rate": 6.125,
+              "payments_per_year": 12,
+              "principal": 299500.75,
+              "years": 30
+            },
+            "name": "calculate_loan_payment"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '1820.44'"
+        ]
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The fixed loan payment is **$1,820.44 per month** (USD).\\n\\n**Loan details:**\\n- Principal: $299,500.75\\n- Annual rate: 6.125%\\n- Term: 30 years\\n- Payments per year: 12\\n\\n**Monthly payment: $1,820.44**\\n\\nOver the full 30-year term, that works out to approximately $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning roughly $35,634.93 would be paid in interest over the life of the loan.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"annual_rate\\\": 6.125, \\\"payments_per_year\\\": 12, \\\"principal\\\": 299500.75, \\\"years\\\": 30}\",\n        \"name\": \"calculate_loan_payment\"\n      },\n      \"id\": \"chatcmpl-tool-8e6b0f4d9a300fe9\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": false,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.loan.preserve_numbers",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"The fixed loan payment is **$1,820.44 per month** (USD).\\\\n\\\\n**Loan details:**\\\\n- Principal: $299,500.75\\\\n- Annual rate: 6.125%\\\\n- Term: 30 years\\\\n- Payments per year: 12\\\\n\\\\n**Monthly payment: $1,820.44**\\\\n\\\\nOver the full 30-year term, that works out to roughly $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning approximately $35,634.93 would be paid in interest.\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"The fixed loan payment is **$1,820.44 per month** (USD).\\\\n\\\\n**Loan details:**\\\\n- Principal: $299,500.75\\\\n- Annual rate: 6.125%\\\\n- Term: 30 years\\\\n- Payments per year: 12\\\\n\\\\n**Monthly payment: $1,820.44**\\\\n\\\\nOver the full 30-year term, that works out to approximately $65,535.68 in total payments (360 \u00d7 $1,820.44), meaning roughly $35,634.93 would be paid in interest over the life of the loan.\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"annual_rate\\\\\\\": 6.125, \\\\\\\"principal\\\\\\\": 299500.75, \\\\\\\"payments_per_year\\\\\\\": 12, \\\\\\\"years\\\\\\\": 30}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"annual_rate\\\\\\\": 6.125, \\\\\\\"payments_per_year\\\\\\\": 12, \\\\\\\"principal\\\\\\\": 299500.75, \\\\\\\"years\\\\\\\": 30}\\\",\"\n\"        \\\"name\\\": \\\"calculate_loan_payment\\\"\" \u2502 \"        \\\"name\\\": \\\"calculate_loan_payment\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-bc8301cc2295e470\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-8e6b0f4d9a300fe9\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "include_backorder": true,
+              "sku": "B70-PRO-32G",
+              "warehouse": "EU-WEST-2"
+            },
+            "name": "lookup_inventory"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "include_backorder": true,
+              "sku": "B70-PRO-32G",
+              "warehouse": "EU-WEST-2"
+            },
+            "name": "lookup_inventory"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\\n\\n| Metric | Quantity |\\n|---|---|\\n| **Available stock** | 6 units |\\n| **Backorder quantity** | 19 units |\\n\\n**Stock state:** Low availability \u2014 only **6 units** are currently available, with **19 units** on backorder. This suggests the item is in a constrained supply state, so fulfillment may be delayed or limited for new orders. You may want to consider expediting the backorder or sourcing additional inventory to meet demand.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"include_backorder\\\": true, \\\"sku\\\": \\\"B70-PRO-32G\\\", \\\"warehouse\\\": \\\"EU-WEST-2\\\"}\",\n        \"name\": \"lookup_inventory\"\n      },\n      \"id\": \"chatcmpl-tool-84774ff0a2339342\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "include_backorder": true,
+              "sku": "B70-PRO-32G",
+              "warehouse": "EU-WEST-2"
+            },
+            "name": "lookup_inventory"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "include_backorder": true,
+              "sku": "B70-PRO-32G",
+              "warehouse": "EU-WEST-2"
+            },
+            "name": "lookup_inventory"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\\n\\n| Metric | Quantity |\\n|---|---|\\n| **Available stock** | 6 units |\\n| **Backorder quantity** | 19 units |\\n\\n**Stock state:** Low stock \u2014 only 6 units are currently available, with 19 units on backorder. This suggests the item is in demand and may need replenishment soon. Would you like me to look up this SKU in another warehouse or take any further action?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"include_backorder\\\": true, \\\"sku\\\": \\\"B70-PRO-32G\\\", \\\"warehouse\\\": \\\"EU-WEST-2\\\"}\",\n        \"name\": \"lookup_inventory\"\n      },\n      \"id\": \"chatcmpl-tool-b99aa877dc713032\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.inventory.boolean_exact",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\\\\n\\\\n| Metric | Quantity |\\\\n|---|---|\\\\n| **Available stock** | 6 units |\\\\n| **Backorder quantity** | 19 units |\\\\n\\\\n**Stock state:** Low availability \u2014 only **6 units** are currently available, with **19 units** on backorder. This suggests the item is in a constrained supply state, so fulfillment may be delayed or limited for new orders. You may want to consider expediting the backorder or sourcing additional inventory to meet demand.\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"Here's the inventory status for **SKU B70-PRO-32G** in warehouse **EU-WEST-2**:\\\\n\\\\n| Metric | Quantity |\\\\n|---|---|\\\\n| **Available stock** | 6 units |\\\\n| **Backorder quantity** | 19 units |\\\\n\\\\n**Stock state:** Low stock \u2014 only 6 units are currently available, with 19 units on backorder. This suggests the item is in demand and may need replenishment soon. Would you like me to look up this SKU in another warehouse or take any further action?\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"include_backorder\\\\\\\": true, \\\\\\\"sku\\\\\\\": \\\\\\\"B70-PRO-32G\\\\\\\", \\\\\\\"warehouse\\\\\\\": \\\\\\\"EU-WEST-2\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"include_backorder\\\\\\\": true, \\\\\\\"sku\\\\\\\": \\\\\\\"B70-PRO-32G\\\\\\\", \\\\\\\"warehouse\\\\\\\": \\\\\\\"EU-WEST-2\\\\\\\"}\\\",\"\n\"        \\\"name\\\": \\\"lookup_inventory\\\"\" \u2502 \"        \\\"name\\\": \\\"lookup_inventory\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-84774ff0a2339342\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-b99aa877dc713032\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "body": "Gate passed with 41/41 checks.",
+              "cc": [
+                "manager@example.com"
+              ],
+              "subject": "Release gate",
+              "to": [
+                "ops@example.com",
+                "qa@example.com"
+              ]
+            },
+            "name": "send_email"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "body": "Gate passed with 41/41 checks.",
+              "cc": [
+                "manager@example.com"
+              ],
+              "subject": "Release gate",
+              "to": [
+                "ops@example.com",
+                "qa@example.com"
+              ]
+            },
+            "name": "send_email"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The email has been sent successfully. Here's the delivery report:\\n\\n**Email Delivery Report**\\n- **Message ID:** mail-991\\n- **Status:** Queued for delivery\\n- **To:** ops@example.com, qa@example.com\\n- **CC:** manager@example.com\\n- **Subject:** Release gate\\n- **Body:** Gate passed with 41/41 checks.\\n\\nThe email is now queued and will be delivered to all recipients.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"body\\\": \\\"Gate passed with 41/41 checks.\\\", \\\"cc\\\": [\\\"manager@example.com\\\"], \\\"subject\\\": \\\"Release gate\\\", \\\"to\\\": [\\\"ops@example.com\\\", \\\"qa@example.com\\\"]}\",\n        \"name\": \"send_email\"\n      },\n      \"id\": \"chatcmpl-tool-aa6e89bfb26d4a3f\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "body": "Gate passed with 41/41 checks.",
+              "cc": [
+                "manager@example.com"
+              ],
+              "subject": "Release gate",
+              "to": [
+                "ops@example.com",
+                "qa@example.com"
+              ]
+            },
+            "name": "send_email"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "body": "Gate passed with 41/41 checks.",
+              "cc": [
+                "manager@example.com"
+              ],
+              "subject": "Release gate",
+              "to": [
+                "ops@example.com",
+                "qa@example.com"
+              ]
+            },
+            "name": "send_email"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The email has been sent successfully. Here's the delivery report:\\n\\n**Email Delivery Report**\\n- **Message ID:** mail-991\\n- **Status:** Queued for delivery\\n- **To:** ops@example.com, qa@example.com\\n- **CC:** manager@example.com\\n- **Subject:** Release gate\\n- **Body:** Gate passed with 41/41 checks.\\n\\nThe email is now queued and will be delivered to all recipients.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"body\\\": \\\"Gate passed with 41/41 checks.\\\", \\\"cc\\\": [\\\"manager@example.com\\\"], \\\"subject\\\": \\\"Release gate\\\", \\\"to\\\": [\\\"ops@example.com\\\", \\\"qa@example.com\\\"]}\",\n        \"name\": \"send_email\"\n      },\n      \"id\": \"chatcmpl-tool-bf3b1b6418609880\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.email.arrays_and_body",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"The email has been sent successfully. Here's the delivery report:\\\\n\\\\n**Email Delivery Report**\\\\n- **Message ID:** mail-991\\\\n- **Status:** Queued for delivery\\\\n- **To:** ops@example.com, qa@example.com\\\\n- **CC:** manager@example.com\\\\n- **Subject:** Release gate\\\\n- **Body:** Gate passed with 41/41 checks.\\\\n\\\\nThe email is now queued and will be delivered to all recipients.\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"The email has been sent successfully. Here's the delivery report:\\\\n\\\\n**Email Delivery Report**\\\\n- **Message ID:** mail-991\\\\n- **Status:** Queued for delivery\\\\n- **To:** ops@example.com, qa@example.com\\\\n- **CC:** manager@example.com\\\\n- **Subject:** Release gate\\\\n- **Body:** Gate passed with 41/41 checks.\\\\n\\\\nThe email is now queued and will be delivered to all recipients.\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"body\\\\\\\": \\\\\\\"Gate passed with 41/41 checks.\\\\\\\", \\\\\\\"cc\\\\\\\": [\\\\\\\"manager@example.com\\\\\\\"], \\\\\\\"subject\\\\\\\": \\\\\\\"Release gate\\\\\\\", \\\\\\\"to\\\\\\\": [\\\\\\\"ops@example.com\\\\\\\", \\\\\\\"qa@example.com\\\\\\\"]}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"body\\\\\\\": \\\\\\\"Gate passed with 41/41 checks.\\\\\\\", \\\\\\\"cc\\\\\\\": [\\\\\\\"manager@example.com\\\\\\\"], \\\\\\\"subject\\\\\\\": \\\\\\\"Release gate\\\\\\\", \\\\\\\"to\\\\\\\": [\\\\\\\"ops@example.com\\\\\\\", \\\\\\\"qa@example.com\\\\\\\"]}\\\",\"\n\"        \\\"name\\\": \\\"send_email\\\"\" \u2502 \"        \\\"name\\\": \\\"send_email\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-aa6e89bfb26d4a3f\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-bf3b1b6418609880\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "description": "Node resets only during the 32K canary.",
+              "metadata": {
+                "customer_id": "CUST-77",
+                "severity": 3,
+                "tags": [
+                  "xpu",
+                  "canary"
+                ]
+              },
+              "priority": "high",
+              "subject": "Intermittent XPU reset"
+            },
+            "name": "create_support_ticket"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "description": "Node resets only during the 32K canary.",
+              "metadata": {
+                "customer_id": "CUST-77",
+                "severity": 3,
+                "tags": [
+                  "xpu",
+                  "canary"
+                ]
+              },
+              "priority": "high",
+              "subject": "Intermittent XPU reset"
+            },
+            "name": "create_support_ticket"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The high-priority support ticket has been created successfully.\\n\\n**Ticket ID: SUP-2049**\\n\\nDetails:\\n- **Subject:** Intermittent XPU reset\\n- **Description:** Node resets only during the 32K canary\\n- **Priority:** High\\n- **Customer ID:** CUST-77\\n- **Severity:** 3\\n- **Tags:** xpu, canary\\n- **Status:** Open\\n\\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"description\\\": \\\"Node resets only during the 32K canary.\\\", \\\"metadata\\\": {\\\"customer_id\\\": \\\"CUST-77\\\", \\\"severity\\\": 3, \\\"tags\\\": [\\\"xpu\\\", \\\"canary\\\"]}, \\\"priority\\\": \\\"high\\\", \\\"subject\\\": \\\"Intermittent XPU reset\\\"}\",\n        \"name\": \"create_support_ticket\"\n      },\n      \"id\": \"chatcmpl-tool-888d93630e913ab7\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "description": "Node resets only during the 32K canary.",
+              "metadata": {
+                "customer_id": "CUST-77",
+                "severity": 3,
+                "tags": [
+                  "xpu",
+                  "canary"
+                ]
+              },
+              "priority": "high",
+              "subject": "Intermittent XPU reset"
+            },
+            "name": "create_support_ticket"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "description": "Node resets only during the 32K canary.",
+              "metadata": {
+                "customer_id": "CUST-77",
+                "severity": 3,
+                "tags": [
+                  "xpu",
+                  "canary"
+                ]
+              },
+              "priority": "high",
+              "subject": "Intermittent XPU reset"
+            },
+            "name": "create_support_ticket"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"The high-priority support ticket has been created successfully.\\n\\n**Ticket ID: SUP-2049**\\n\\nDetails:\\n- **Subject:** Intermittent XPU reset\\n- **Description:** Node resets only during the 32K canary\\n- **Priority:** High\\n- **Customer ID:** CUST-77\\n- **Severity:** 3\\n- **Tags:** xpu, canary\\n- **Status:** Open\\n\\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"description\\\": \\\"Node resets only during the 32K canary.\\\", \\\"metadata\\\": {\\\"customer_id\\\": \\\"CUST-77\\\", \\\"severity\\\": 3, \\\"tags\\\": [\\\"xpu\\\", \\\"canary\\\"]}, \\\"priority\\\": \\\"high\\\", \\\"subject\\\": \\\"Intermittent XPU reset\\\"}\",\n        \"name\": \"create_support_ticket\"\n      },\n      \"id\": \"chatcmpl-tool-a57fe027e78b957d\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.ticket.nested_metadata",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"The high-priority support ticket has been created successfully.\\\\n\\\\n**Ticket ID: SUP-2049**\\\\n\\\\nDetails:\\\\n- **Subject:** Intermittent XPU reset\\\\n- **Description:** Node resets only during the 32K canary\\\\n- **Priority:** High\\\\n- **Customer ID:** CUST-77\\\\n- **Severity:** 3\\\\n- **Tags:** xpu, canary\\\\n- **Status:** Open\\\\n\\\\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"The high-priority support ticket has been created successfully.\\\\n\\\\n**Ticket ID: SUP-2049**\\\\n\\\\nDetails:\\\\n- **Subject:** Intermittent XPU reset\\\\n- **Description:** Node resets only during the 32K canary\\\\n- **Priority:** High\\\\n- **Customer ID:** CUST-77\\\\n- **Severity:** 3\\\\n- **Tags:** xpu, canary\\\\n- **Status:** Open\\\\n\\\\nThe ticket is confirmed and now in the system. Let me know if you'd like to add any additional details or take further action on this ticket.\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"description\\\\\\\": \\\\\\\"Node resets only during the 32K canary.\\\\\\\", \\\\\\\"metadata\\\\\\\": {\\\\\\\"customer_id\\\\\\\": \\\\\\\"CUST-77\\\\\\\", \\\\\\\"severity\\\\\\\": 3, \\\\\\\"tags\\\\\\\": [\\\\\\\"xpu\\\\\\\", \\\\\\\"canary\\\\\\\"]}, \\\\\\\"priority\\\\\\\": \\\\\\\"high\\\\\\\", \\\\\\\"subject\\\\\\\": \\\\\\\"Intermittent XPU reset\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"description\\\\\\\": \\\\\\\"Node resets only during the 32K canary.\\\\\\\", \\\\\\\"metadata\\\\\\\": {\\\\\\\"customer_id\\\\\\\": \\\\\\\"CUST-77\\\\\\\", \\\\\\\"severity\\\\\\\": 3, \\\\\\\"tags\\\\\\\": [\\\\\\\"xpu\\\\\\\", \\\\\\\"canary\\\\\\\"]}, \\\\\\\"priority\\\\\\\": \\\\\\\"high\\\\\\\", \\\\\\\"subject\\\\\\\": \\\\\\\"Intermittent XPU reset\\\\\\\"}\\\",\"\n\"        \\\"name\\\": \\\"create_support_ticket\\\"\" \u2502 \"        \\\"name\\\": \\\"create_support_ticket\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-888d93630e913ab7\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-a57fe027e78b957d\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "amount": 1234.56,
+              "date": "2026-02-20",
+              "from_currency": "EUR",
+              "to_currency": "USD"
+            },
+            "name": "convert_currency"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "amount": 1234.56,
+              "date": "2026-02-20",
+              "from_currency": "EUR",
+              "to_currency": "USD"
+            },
+            "name": "convert_currency"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"1234.56 EUR converts to **1330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\\n\\nSo the converted amount is **$1,330.12 USD**.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"amount\\\": 1234.56, \\\"from_currency\\\": \\\"EUR\\\", \\\"to_currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-02-20\\\"}\",\n        \"name\": \"convert_currency\"\n      },\n      \"id\": \"chatcmpl-tool-a50531d7f03a5248\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "amount": 1234.56,
+              "date": "2026-02-20",
+              "from_currency": "EUR",
+              "to_currency": "USD"
+            },
+            "name": "convert_currency"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "amount": 1234.56,
+              "date": "2026-02-20",
+              "from_currency": "EUR",
+              "to_currency": "USD"
+            },
+            "name": "convert_currency"
+          }
+        ],
+        "tool_errors": [
+          "synthesis missing required value '1330.12'"
+        ]
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"1234.56 EUR converts to **1,330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\\n\\n**Calculation:** 1234.56 \u00d7 1.0774 = 1,330.12 USD\\n\\nIs there anything else you'd like me to convert or calculate?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"amount\\\": 1234.56, \\\"from_currency\\\": \\\"EUR\\\", \\\"to_currency\\\": \\\"USD\\\", \\\"date\\\": \\\"2026-02-20\\\"}\",\n        \"name\": \"convert_currency\"\n      },\n      \"id\": \"chatcmpl-tool-9b4841b0a768f2bf\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": false,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.currency.string_number_date",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"1234.56 EUR converts to **1330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\\\\n\\\\nSo the converted amount is **$1,330.12 USD**.\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"1234.56 EUR converts to **1,330.12 USD** using the exchange rate for 2026-02-20 (rate: 1.0774).\\\\n\\\\n**Calculation:** 1234.56 \u00d7 1.0774 = 1,330.12 USD\\\\n\\\\nIs there anything else you'd like me to convert or calculate?\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"amount\\\\\\\": 1234.56, \\\\\\\"from_currency\\\\\\\": \\\\\\\"EUR\\\\\\\", \\\\\\\"to_currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-02-20\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"amount\\\\\\\": 1234.56, \\\\\\\"from_currency\\\\\\\": \\\\\\\"EUR\\\\\\\", \\\\\\\"to_currency\\\\\\\": \\\\\\\"USD\\\\\\\", \\\\\\\"date\\\\\\\": \\\\\\\"2026-02-20\\\\\\\"}\\\",\"\n\"        \\\"name\\\": \\\"convert_currency\\\"\" \u2502 \"        \\\"name\\\": \\\"convert_currency\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-a50531d7f03a5248\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-9b4841b0a768f2bf\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "due_at": "2026-06-01T09:30:00Z",
+              "notify": [
+                "email",
+                "pager"
+              ],
+              "recurrence": {
+                "frequency": "weekly",
+                "interval": 2
+              },
+              "task": "Rotate benchmark logs"
+            },
+            "name": "schedule_reminder"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "due_at": "2026-06-01T09:30:00Z",
+              "notify": [
+                "email",
+                "pager"
+              ],
+              "recurrence": {
+                "frequency": "weekly",
+                "interval": 2
+              },
+              "task": "Rotate benchmark logs"
+            },
+            "name": "schedule_reminder"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"\u2705 **Task scheduled successfully!**\\n\\n**Confirmation details:**\\n- **Reminder ID:** `rem-731`\\n- **Task:** Rotate benchmark logs\\n- **Due time:** 2026-06-01T09:30:00Z\\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\\n- **Notifications:** Email + Pager\\n- **Status:** Scheduled\\n\\nThe task will now run on the first Monday of June 2026 and repeat every two weeks, with notifications sent to both your email and pager. You're all set! \ud83c\udf89\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"notify\\\": [\\\"email\\\", \\\"pager\\\"], \\\"recurrence\\\": {\\\"frequency\\\": \\\"weekly\\\", \\\"interval\\\": 2}, \\\"task\\\": \\\"Rotate benchmark logs\\\", \\\"due_at\\\": \\\"2026-06-01T09:30:00Z\\\"}\",\n        \"name\": \"schedule_reminder\"\n      },\n      \"id\": \"chatcmpl-tool-87801a74d4fd53ec\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "due_at": "2026-06-01T09:30:00Z",
+              "notify": [
+                "email",
+                "pager"
+              ],
+              "recurrence": {
+                "frequency": "weekly",
+                "interval": 2
+              },
+              "task": "Rotate benchmark logs"
+            },
+            "name": "schedule_reminder"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "due_at": "2026-06-01T09:30:00Z",
+              "notify": [
+                "email",
+                "pager"
+              ],
+              "recurrence": {
+                "frequency": "weekly",
+                "interval": 2
+              },
+              "task": "Rotate benchmark logs"
+            },
+            "name": "schedule_reminder"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"\u2705 **Task scheduled successfully!**\\n\\n**Confirmation details:**\\n- **Reminder ID:** `rem-731`\\n- **Task:** Rotate benchmark logs\\n- **Due time:** 2026-06-01T09:30:00Z\\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\\n- **Notifications:** Email + Pager\\n- **Status:** Scheduled\\n\\nThe task will now run on a bi-weekly cycle starting June 1, 2026, with reminders sent to both your email and pager. You'll receive notifications at each scheduled occurrence.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"task\\\": \\\"Rotate benchmark logs\\\", \\\"due_at\\\": \\\"2026-06-01T09:30:00Z\\\", \\\"recurrence\\\": {\\\"frequency\\\": \\\"weekly\\\", \\\"interval\\\": 2}, \\\"notify\\\": [\\\"email\\\", \\\"pager\\\"]}\",\n        \"name\": \"schedule_reminder\"\n      },\n      \"id\": \"chatcmpl-tool-adc0b5967adf0f29\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.reminder.nested_recurrence",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"\u2705 **Task scheduled successfully!**\\\\n\\\\n**Confirmation details:**\\\\n- **Reminder ID:** `rem-731`\\\\n- **Task:** Rotate benchmark logs\\\\n- **Due time:** 2026-06-01T09:30:00Z\\\\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\\\\n- **Notifications:** Email + Pager\\\\n- **Status:** Scheduled\\\\n\\\\nThe task will now run on the first Monday of June 2026 and repeat every two weeks, with notifications sent to both your email and pager. You're all set! \ud83c\udf89\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"\u2705 **Task scheduled successfully!**\\\\n\\\\n**Confirmation details:**\\\\n- **Reminder ID:** `rem-731`\\\\n- **Task:** Rotate benchmark logs\\\\n- **Due time:** 2026-06-01T09:30:00Z\\\\n- **Recurrence:** Weekly, every 2 weeks (bi-weekly)\\\\n- **Notifications:** Email + Pager\\\\n- **Status:** Scheduled\\\\n\\\\nThe task will now run on a bi-weekly cycle starting June 1, 2026, with reminders sent to both your email and pager. You'll receive notifications at each scheduled occurrence.\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"notify\\\\\\\": [\\\\\\\"email\\\\\\\", \\\\\\\"pager\\\\\\\"], \\\\\\\"recurrence\\\\\\\": {\\\\\\\"frequency\\\\\\\": \\\\\\\"weekly\\\\\\\", \\\\\\\"interval\\\\\\\": 2}, \\\\\\\"task\\\\\\\": \\\\\\\"Rotate benchmark logs\\\\\\\", \\\\\\\"due_at\\\\\\\": \\\\\\\"2026-06-01T09:30:00Z\\\\\\\"}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"task\\\\\\\": \\\\\\\"Rotate benchmark logs\\\\\\\", \\\\\\\"due_at\\\\\\\": \\\\\\\"2026-06-01T09:30:00Z\\\\\\\", \\\\\\\"recurrence\\\\\\\": {\\\\\\\"frequency\\\\\\\": \\\\\\\"weekly\\\\\\\", \\\\\\\"interval\\\\\\\": 2}, \\\\\\\"notify\\\\\\\": [\\\\\\\"email\\\\\\\", \\\\\\\"pager\\\\\\\"]}\\\",\"\n\"        \\\"name\\\": \\\"schedule_reminder\\\"\" \u2502 \"        \\\"name\\\": \\\"schedule_reminder\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-87801a74d4fd53ec\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-adc0b5967adf0f29\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "include_extended": true,
+              "symbols": [
+                "NVDA",
+                "INTC"
+              ]
+            },
+            "name": "get_stock_quote"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "include_extended": true,
+              "symbols": [
+                "NVDA",
+                "INTC"
+              ]
+            },
+            "name": "get_stock_quote"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here's a summary of the current stock quotes for **NVDA** and **INTC**, including extended-hours data:\\n\\n---\\n\\n### \ud83d\udcca NVDA (NVIDIA Corporation)\\n- **Current Price:** $201.25\\n\\n### \ud83d\udcca INTC (Intel Corporation)\\n- **Current Price:** $41.75\\n\\n---\\n\\n### Key Observations:\\n- **NVDA** is trading at a significantly higher price point ($201.25), reflecting its strong market position in AI/GPU chips.\\n- **INTC** is trading at $41.75, a much lower price, consistent with its recent financial challenges and restructuring efforts.\\n- The price difference between the two companies is substantial (~$159.50), highlighting the divergent performance and market perception of these two semiconductor giants.\\n\\n> **Note:** The extended-hours data flag was included in the request, though the returned quotes appear to reflect regular session pricing. Extended-hours trading details (pre-market/after-hours prices) may not be available in this dataset.\\n\\nWould you like a deeper analysis, historical comparison, or any other financial data?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"include_extended\\\": true, \\\"symbols\\\": [\\\"NVDA\\\", \\\"INTC\\\"]}\",\n        \"name\": \"get_stock_quote\"\n      },\n      \"id\": \"chatcmpl-tool-b39a5999132c7f82\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "include_extended": true,
+              "symbols": [
+                "NVDA",
+                "INTC"
+              ]
+            },
+            "name": "get_stock_quote"
+          }
+        ],
+        "first_content": "",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "include_extended": true,
+              "symbols": [
+                "NVDA",
+                "INTC"
+              ]
+            },
+            "name": "get_stock_quote"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"\",\n  \"synthesis_content\": \"Here are the current quotes for **NVDA** and **INTC** (including extended-hours data):\\n\\n| Symbol | Price |\\n|--------|-------|\\n| **NVDA** | $201.25 |\\n| **INTC** | $41.75 |\\n\\n### Summary\\n- **NVDA** is trading at **$201.25**, reflecting its strong position in the high-growth AI/GPU market.\\n- **INTC** is trading at **$41.75**, a lower-priced stock often viewed as a value/cyclical option.\\n\\n**Key Takeaway:** NVDA is significantly more expensive per share than INTC, but its market dominance in AI accelerators justifies the premium for growth-focused investors. INTC, while cheaper, carries more downside risk due to ongoing restructuring and competitive pressures.\\n\\n*Note: Extended-hours quotes are included, but the response only shows the latest price \u2014 additional details (volume, bid/ask, etc.) weren't provided by the data source.*\\n\\nWould you like me to pull more data or help with anything else?\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"include_extended\\\": true, \\\"symbols\\\": [\\\"NVDA\\\", \\\"INTC\\\"]}\",\n        \"name\": \"get_stock_quote\"\n      },\n      \"id\": \"chatcmpl-tool-b4d440ddc4cc8777\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.stock.selection_and_bool",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"\\\",\" \u2502 \"  \\\"first_content\\\": \\\"\\\",\"\n\"  \\\"synthesis_content\\\": \\\"Here's a summary of the current stock quotes for **NVDA** and **INTC**, including extended-hours data:\\\\n\\\\n---\\\\n\\\\n### \ud83d\udcca NVDA (NVIDIA Corporation)\\\\n- **Current Price:** $201.25\\\\n\\\\n### \ud83d\udcca INTC (Intel Corporation)\\\\n- **Current Price:** $41.75\\\\n\\\\n---\\\\n\\\\n### Key Observations:\\\\n- **NVDA** is trading at a significantly higher price point ($201.25), reflecting its strong market position in AI/GPU chips.\\\\n- **INTC** is trading at $41.75, a much lower price, consistent with its recent financial challenges and restructuring efforts.\\\\n- The price difference between the two companies is substantial (~$159.50), highlighting the divergent performance and market perception of these two semiconductor giants.\\\\n\\\\n> **Note:** The extended-hours data flag was included in the request, though the returned quotes appear to reflect regular session pricing. Extended-hours trading details (pre-market/after-hours prices) may not be available in this dataset.\\\\n\\\\nWould you like a deeper analysis, historical comparison, or any other financial data?\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"Here are the current quotes for **NVDA** and **INTC** (including extended-hours data):\\\\n\\\\n| Symbol | Price |\\\\n|--------|-------|\\\\n| **NVDA** | $201.25 |\\\\n| **INTC** | $41.75 |\\\\n\\\\n### Summary\\\\n- **NVDA** is trading at **$201.25**, reflecting its strong position in the high-growth AI/GPU market.\\\\n- **INTC** is trading at **$41.75**, a lower-priced stock often viewed as a value/cyclical option.\\\\n\\\\n**Key Takeaway:** NVDA is significantly more expensive per share than INTC, but its market dominance in AI accelerators justifies the premium for growth-focused investors. INTC, while cheaper, carries more downside risk due to ongoing restructuring and competitive pressures.\\\\n\\\\n*Note: Extended-hours quotes are included, but the response only shows the latest price \u2014 additional details (volume, bid/ask, etc.) weren't provided by the data source.*\\\\n\\\\nWould you like me to pull more data or help with anything else?\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"include_extended\\\\\\\": true, \\\\\\\"symbols\\\\\\\": [\\\\\\\"NVDA\\\\\\\", \\\\\\\"INTC\\\\\\\"]}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"include_extended\\\\\\\": true, \\\\\\\"symbols\\\\\\\": [\\\\\\\"NVDA\\\\\\\", \\\\\\\"INTC\\\\\\\"]}\\\",\"\n\"        \\\"name\\\": \\\"get_stock_quote\\\"\" \u2502 \"        \\\"name\\\": \\\"get_stock_quote\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-b39a5999132c7f82\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-b4d440ddc4cc8777\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "action": "set",
+              "device_id": "office-light-03",
+              "parameters": {
+                "brightness": 62,
+                "mode": "focus",
+                "temperature": 22.5
+              }
+            },
+            "name": "control_smart_home"
+          }
+        ],
+        "first_content": "I'll set the smart-home device as requested and then confirm its state.",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "action": "set",
+              "device_id": "office-light-03",
+              "parameters": {
+                "brightness": 62,
+                "mode": "focus",
+                "temperature": 22.5
+              }
+            },
+            "name": "control_smart_home"
+          }
+        ],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"I'll set the smart-home device as requested and then confirm its state.\",\n  \"synthesis_content\": \"\u2705 **Device state confirmed for `office-light-03`:**\\n\\n| Parameter | Value |\\n|-----------|-------|\\n| **Device ID** | office-light-03 |\\n| **Action** | set |\\n| **Mode** | focus |\\n| **Brightness** | 62% |\\n| **Temperature** | 22.5\u00b0C |\\n\\nThe device is now operating in **focus mode** at **62% brightness** with a target temperature of **22.5\u00b0C**. The state has been successfully applied and confirmed. Let me know if you'd like to adjust any settings or control other devices!\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"action\\\": \\\"set\\\", \\\"device_id\\\": \\\"office-light-03\\\", \\\"parameters\\\": {\\\"brightness\\\": 62, \\\"mode\\\": \\\"focus\\\", \\\"temperature\\\": 22.5}}\",\n        \"name\": \"control_smart_home\"\n      },\n      \"id\": \"chatcmpl-tool-80874e769676db62\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [
+          {
+            "arguments": {
+              "action": "set",
+              "device_id": "office-light-03",
+              "parameters": {
+                "brightness": 62,
+                "mode": "focus",
+                "temperature": 22.5
+              }
+            },
+            "name": "control_smart_home"
+          }
+        ],
+        "first_content": "I'll set the smart-home device as requested and then confirm its state.",
+        "parsed_calls": [
+          {
+            "arguments": {
+              "action": "set",
+              "device_id": "office-light-03",
+              "parameters": {
+                "brightness": 62,
+                "mode": "focus",
+                "temperature": 22.5
+              }
+            },
+            "name": "control_smart_home"
+          }
+        ],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"I'll set the smart-home device as requested and then confirm its state.\",\n  \"synthesis_content\": \"\u2705 **Device state confirmed for `office-light-03`:**\\n\\n| Parameter | Value |\\n|-----------|-------|\\n| **Device ID** | office-light-03 |\\n| **State / Mode** | focus |\\n| **Brightness** | 62% |\\n| **Temperature** | 22.5\u00b0C |\\n\\nThe device has been successfully set to **focus mode** with brightness at **62%** and temperature at **22.5\u00b0C**. The state confirmation from the device matches all requested parameters.\",\n  \"tool_calls\": [\n    {\n      \"function\": {\n        \"arguments\": \"{\\\"action\\\": \\\"set\\\", \\\"device_id\\\": \\\"office-light-03\\\", \\\"parameters\\\": {\\\"brightness\\\": 62, \\\"mode\\\": \\\"focus\\\", \\\"temperature\\\": 22.5}}\",\n        \"name\": \"control_smart_home\"\n      },\n      \"id\": \"chatcmpl-tool-84cd7479e3b025b0\",\n      \"type\": \"function\"\n    }\n  ]\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.smarthome.nested_parameters",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"I'll set the smart-home device as requested and then confirm its state.\\\",\" \u2502 \"  \\\"first_content\\\": \\\"I'll set the smart-home device as requested and then confirm its state.\\\",\"\n\"  \\\"synthesis_content\\\": \\\"\u2705 **Device state confirmed for `office-light-03`:**\\\\n\\\\n| Parameter | Value |\\\\n|-----------|-------|\\\\n| **Device ID** | office-light-03 |\\\\n| **Action** | set |\\\\n| **Mode** | focus |\\\\n| **Brightness** | 62% |\\\\n| **Temperature** | 22.5\u00b0C |\\\\n\\\\nThe device is now operating in **focus mode** at **62% brightness** with a target temperature of **22.5\u00b0C**. The state has been successfully applied and confirmed. Let me know if you'd like to adjust any settings or control other devices!\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"\u2705 **Device state confirmed for `office-light-03`:**\\\\n\\\\n| Parameter | Value |\\\\n|-----------|-------|\\\\n| **Device ID** | office-light-03 |\\\\n| **State / Mode** | focus |\\\\n| **Brightness** | 62% |\\\\n| **Temperature** | 22.5\u00b0C |\\\\n\\\\nThe device has been successfully set to **focus mode** with brightness at **62%** and temperature at **22.5\u00b0C**. The state confirmation from the device matches all requested parameters.\\\",\"\n\"  \\\"tool_calls\\\": [\" \u2502 \"  \\\"tool_calls\\\": [\"\n\"    {\" \u2502 \"    {\"\n\"      \\\"function\\\": {\" \u2502 \"      \\\"function\\\": {\"\n\"        \\\"arguments\\\": \\\"{\\\\\\\"action\\\\\\\": \\\\\\\"set\\\\\\\", \\\\\\\"device_id\\\\\\\": \\\\\\\"office-light-03\\\\\\\", \\\\\\\"parameters\\\\\\\": {\\\\\\\"brightness\\\\\\\": 62, \\\\\\\"mode\\\\\\\": \\\\\\\"focus\\\\\\\", \\\\\\\"temperature\\\\\\\": 22.5}}\\\",\" \u2502 \"        \\\"arguments\\\": \\\"{\\\\\\\"action\\\\\\\": \\\\\\\"set\\\\\\\", \\\\\\\"device_id\\\\\\\": \\\\\\\"office-light-03\\\\\\\", \\\\\\\"parameters\\\\\\\": {\\\\\\\"brightness\\\\\\\": 62, \\\\\\\"mode\\\\\\\": \\\\\\\"focus\\\\\\\", \\\\\\\"temperature\\\\\\\": 22.5}}\\\",\"\n\"        \\\"name\\\": \\\"control_smart_home\\\"\" \u2502 \"        \\\"name\\\": \\\"control_smart_home\\\"\"\n\"      },\" \u2502 \"      },\"\n\"      \\\"id\\\": \\\"chatcmpl-tool-80874e769676db62\\\",\" \u2502 \"      \\\"id\\\": \\\"chatcmpl-tool-84cd7479e3b025b0\\\",\"\n\"      \\\"type\\\": \\\"function\\\"\" \u2502 \"      \\\"type\\\": \\\"function\\\"\"\n\"    }\" \u2502 \"    }\"\n\"  ]\" \u2502 \"  ]\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_details": {
+        "expected_calls": [],
+        "first_content": "NO_TOOL_APPLIES",
+        "parsed_calls": [],
+        "tool_errors": []
+      },
+      "baseline_error": null,
+      "baseline_output": "{\n  \"first_content\": \"NO_TOOL_APPLIES\",\n  \"synthesis_content\": \"NO_TOOL_APPLIES\",\n  \"tool_calls\": []\n}",
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_details": {
+        "expected_calls": [],
+        "first_content": "NO_TOOL_APPLIES\n\nThe capital of Portugal is Lisbon.",
+        "parsed_calls": [],
+        "tool_errors": []
+      },
+      "candidate_error": null,
+      "candidate_output": "{\n  \"first_content\": \"NO_TOOL_APPLIES\\n\\nThe capital of Portugal is Lisbon.\",\n  \"synthesis_content\": \"NO_TOOL_APPLIES\\n\\nThe capital of Portugal is Lisbon.\",\n  \"tool_calls\": []\n}",
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "tool",
+      "id": "tool.refusal.no_applicable_tool",
+      "output_equal": false,
+      "side_by_side_diff": "BASE (JSON-escaped lines) \u2502 CANDIDATE (JSON-escaped lines)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\"{\" \u2502 \"{\"\n\"  \\\"first_content\\\": \\\"NO_TOOL_APPLIES\\\",\" \u2502 \"  \\\"first_content\\\": \\\"NO_TOOL_APPLIES\\\\n\\\\nThe capital of Portugal is Lisbon.\\\",\"\n\"  \\\"synthesis_content\\\": \\\"NO_TOOL_APPLIES\\\",\" \u2502 \"  \\\"synthesis_content\\\": \\\"NO_TOOL_APPLIES\\\\n\\\\nThe capital of Portugal is Lisbon.\\\",\"\n\"  \\\"tool_calls\\\": []\" \u2502 \"  \\\"tool_calls\\\": []\"\n\"}\" \u2502 \"}\""
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "multiturn",
+      "id": "multiturn.state.codeword",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "multiturn",
+      "id": "multiturn.state.json_update",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "multiturn",
+      "id": "multiturn.state.counter",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "logprob",
+      "id": "logprob.probe.arith",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "logprob",
+      "id": "logprob.probe.yesno",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "logprob",
+      "id": "logprob.probe.country",
+      "output_equal": true
+    },
+    {
+      "baseline_pass": true,
+      "baseline_present": true,
+      "candidate_pass": true,
+      "candidate_present": true,
+      "category": "logprob",
+      "id": "logprob.probe.json",
+      "output_equal": true
+    }
+  ],
+  "logit_drift": {
+    "max_topk_kl": 0.00011698666598423008,
+    "mean_topk_kl": 2.8895499969704875e-05,
+    "method_note": "KL is a top-k renormalized surrogate computed only over the union of captured top_logprobs; missing tails use epsilon flooring. It is a drift detector, not a full-vocabulary KL measurement.",
+    "missing_probe_ids": [],
+    "positions_compared": 8,
+    "probes": [
+      {
+        "id": "logprob.probe.arith",
+        "mean_topk_kl": 1.4219275075691208e-06,
+        "position_details": [
+          {
+            "baseline_top1": "4",
+            "candidate_top1": "4",
+            "position": 0,
+            "top1_same": true,
+            "topk_kl": 0.0
+          },
+          {
+            "baseline_top1": "<|im_end|>",
+            "candidate_top1": "<|im_end|>",
+            "position": 1,
+            "top1_same": true,
+            "topk_kl": 2.8438550151382417e-06
+          }
+        ],
+        "positions_baseline": 2,
+        "positions_candidate": 2,
+        "positions_compared": 2,
+        "top1_agreement": 2
+      },
+      {
+        "id": "logprob.probe.country",
+        "mean_topk_kl": 5.849333299211504e-05,
+        "position_details": [
+          {
+            "baseline_top1": "France",
+            "candidate_top1": "France",
+            "position": 0,
+            "top1_same": true,
+            "topk_kl": 0.0
+          },
+          {
+            "baseline_top1": "<|im_end|>",
+            "candidate_top1": "<|im_end|>",
+            "position": 1,
+            "top1_same": true,
+            "topk_kl": 0.00011698666598423008
+          }
+        ],
+        "positions_baseline": 2,
+        "positions_candidate": 2,
+        "positions_compared": 2,
+        "top1_agreement": 2
+      },
+      {
+        "id": "logprob.probe.json",
+        "mean_topk_kl": 1.6197325460031587e-07,
+        "position_details": [
+          {
+            "baseline_top1": "{}",
+            "candidate_top1": "{}",
+            "position": 0,
+            "top1_same": true,
+            "topk_kl": 0.0
+          },
+          {
+            "baseline_top1": "<|im_end|>",
+            "candidate_top1": "<|im_end|>",
+            "position": 1,
+            "top1_same": true,
+            "topk_kl": 3.2394650920063175e-07
+          }
+        ],
+        "positions_baseline": 2,
+        "positions_candidate": 2,
+        "positions_compared": 2,
+        "top1_agreement": 2
+      },
+      {
+        "id": "logprob.probe.yesno",
+        "mean_topk_kl": 5.5504766124535024e-05,
+        "position_details": [
+          {
+            "baseline_top1": "yes",
+            "candidate_top1": "yes",
+            "position": 0,
+            "top1_same": true,
+            "topk_kl": 0.0
+          },
+          {
+            "baseline_top1": "<|im_end|>",
+            "candidate_top1": "<|im_end|>",
+            "position": 1,
+            "top1_same": true,
+            "topk_kl": 0.00011100953224907005
+          }
+        ],
+        "positions_baseline": 2,
+        "positions_candidate": 2,
+        "positions_compared": 2,
+        "top1_agreement": 2
+      }
+    ],
+    "top1_agreement": 1.0,
+    "top1_agreement_positions": 8
+  },
+  "mcnemar": {
+    "broken_baseline_pass_candidate_fail": 1,
+    "by_category": {
+      "code": {
+        "broken": 0,
+        "exact_p": 1.0,
+        "fixed": 0
+      },
+      "exact": {
+        "broken": 0,
+        "exact_p": 1.0,
+        "fixed": 0
+      },
+      "logprob": {
+        "broken": 0,
+        "exact_p": 1.0,
+        "fixed": 0
+      },
+      "multiturn": {
+        "broken": 0,
+        "exact_p": 1.0,
+        "fixed": 0
+      },
+      "tool": {
+        "broken": 1,
+        "exact_p": 1.0,
+        "fixed": 0
+      }
+    },
+    "exact_two_sided_p": 1.0,
+    "fixed_baseline_fail_candidate_pass": 0
+  },
+  "output_mismatch_ids": [
+    "exact.arith.sumsq384",
+    "tool.weather.hourly_nested",
+    "tool.flights.numeric_exact",
+    "tool.calendar.array_exact",
+    "tool.loan.preserve_numbers",
+    "tool.inventory.boolean_exact",
+    "tool.email.arrays_and_body",
+    "tool.ticket.nested_metadata",
+    "tool.currency.string_number_date",
+    "tool.reminder.nested_recurrence",
+    "tool.stock.selection_and_bool",
+    "tool.smarthome.nested_parameters",
+    "tool.refusal.no_applicable_tool"
+  ],
+  "pass_mismatch_ids": [
+    "tool.currency.string_number_date"
+  ],
+  "schema_version": "eval-diff-and-tools/1:diff",
+  "summary": {
+    "baseline_passed": 21,
+    "candidate_passed": 20,
+    "categories": {
+      "code": {
+        "baseline_passed": 2,
+        "candidate_passed": 2,
+        "total": 2
+      },
+      "exact": {
+        "baseline_passed": 2,
+        "candidate_passed": 2,
+        "total": 5
+      },
+      "logprob": {
+        "baseline_passed": 4,
+        "candidate_passed": 4,
+        "total": 4
+      },
+      "multiturn": {
+        "baseline_passed": 3,
+        "candidate_passed": 3,
+        "total": 3
+      },
+      "tool": {
+        "baseline_passed": 10,
+        "candidate_passed": 9,
+        "total": 12
+      }
+    },
+    "paired_items": 26
+  },
+  "verdict": {
+    "broken_regression": true,
+    "mean_kl_threshold": null,
+    "mean_kl_threshold_exceeded": false,
+    "missing_logprob_probes": false,
+    "pass": false
+  }
+}

@@ -1,0 +1,850 @@
+{
+ "schema": "b70-hf-int4-g16-live-arms/1",
+ "arms": [
+  {
+   "arm": "Q0_bf16kv_digitoff",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_DIGIT_DPAS": "0",
+    "HF_INT4_G16_MOE_DIGIT_DPAS": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T11:39:08+0100",
+   "finished": "2026-12-02T11:45:32+0100",
+   "boot_s": 228.2,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.47 GiB",
+    "XPU KV cache size: 96,779 tokens, Maximum concurrency for 32,768 tokens per request: 2.95x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.89374,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.51488,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.94938,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.117,
+       "prefill_tps": 85.1,
+       "decode_tps": 31.92
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.086,
+       "prefill_tps": 116.6,
+       "decode_tps": 31.93
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 113.7,
+       "decode_tps": 31.91
+      }
+     ],
+     "median_decode_tps": 31.92,
+     "median_ttft_s": 0.088,
+     "median_prefill_tps": 113.7
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.414,
+       "prefill_tps": 2361.6,
+       "decode_tps": 30.61
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.368,
+       "prefill_tps": 2393.6,
+       "decode_tps": 30.61
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.368,
+       "prefill_tps": 2393.4,
+       "decode_tps": 30.59
+      }
+     ],
+     "median_decode_tps": 30.61,
+     "median_ttft_s": 3.368,
+     "median_prefill_tps": 2393.4
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 15.588,
+       "prefill_tps": 2067.6,
+       "decode_tps": 28.18
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 15.575,
+       "prefill_tps": 2069.4,
+       "decode_tps": 28.19
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 15.576,
+       "prefill_tps": 2069.2,
+       "decode_tps": 28.19
+      }
+     ],
+     "median_decode_tps": 28.19,
+     "median_ttft_s": 15.576,
+     "median_prefill_tps": 2069.2
+    }
+   }
+  },
+  {
+   "arm": "Q1w_bf16kv_w4a16",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "auto",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "w4a16"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T11:45:32+0100",
+   "finished": "2026-12-02T11:51:15+0100",
+   "boot_s": 141.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.4 GiB",
+    "XPU KV cache size: 96,017 tokens, Maximum concurrency for 32,768 tokens per request: 2.93x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.88823,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.51845,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.94457,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.112,
+       "prefill_tps": 89.2,
+       "decode_tps": 31.91
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.086,
+       "prefill_tps": 116.0,
+       "decode_tps": 31.91
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.086,
+       "prefill_tps": 116.8,
+       "decode_tps": 31.9
+      }
+     ],
+     "median_decode_tps": 31.91,
+     "median_ttft_s": 0.086,
+     "median_prefill_tps": 116.0
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 5.816,
+       "prefill_tps": 1386.1,
+       "decode_tps": 30.61
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 5.824,
+       "prefill_tps": 1384.3,
+       "decode_tps": 30.58
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 5.831,
+       "prefill_tps": 1382.6,
+       "decode_tps": 30.59
+      }
+     ],
+     "median_decode_tps": 30.59,
+     "median_ttft_s": 5.824,
+     "median_prefill_tps": 1384.3
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 25.536,
+       "prefill_tps": 1262.1,
+       "decode_tps": 28.19
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 25.542,
+       "prefill_tps": 1261.8,
+       "decode_tps": 28.19
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 25.534,
+       "prefill_tps": 1262.3,
+       "decode_tps": 28.19
+      }
+     ],
+     "median_decode_tps": 28.19,
+     "median_ttft_s": 25.536,
+     "median_prefill_tps": 1262.1
+    }
+   }
+  },
+  {
+   "arm": "Q2_k8v4_rot1",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T11:51:15+0100",
+   "finished": "2026-12-02T11:56:17+0100",
+   "boot_s": 141.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.45 GiB",
+    "XPU KV cache size: 227,651 tokens, Maximum concurrency for 32,768 tokens per request: 6.95x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.89374,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.51488,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.95081,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.111,
+       "prefill_tps": 89.9,
+       "decode_tps": 31.25
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.087,
+       "prefill_tps": 115.5,
+       "decode_tps": 31.22
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 114.1,
+       "decode_tps": 31.2
+      }
+     ],
+     "median_decode_tps": 31.22,
+     "median_ttft_s": 0.088,
+     "median_prefill_tps": 114.1
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.466,
+       "prefill_tps": 2325.8,
+       "decode_tps": 29.7
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.467,
+       "prefill_tps": 2325.6,
+       "decode_tps": 29.7
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.466,
+       "prefill_tps": 2325.9,
+       "decode_tps": 29.7
+      }
+     ],
+     "median_decode_tps": 29.7,
+     "median_ttft_s": 3.466,
+     "median_prefill_tps": 2325.8
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.851,
+       "prefill_tps": 1912.7,
+       "decode_tps": 26.01
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.834,
+       "prefill_tps": 1914.6,
+       "decode_tps": 26.01
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.846,
+       "prefill_tps": 1913.2,
+       "decode_tps": 26.0
+      }
+     ],
+     "median_decode_tps": 26.01,
+     "median_ttft_s": 16.846,
+     "median_prefill_tps": 1913.2
+    }
+   }
+  },
+  {
+   "arm": "Q3_4bit_rot0",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_ROTATE_V": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T11:56:17+0100",
+   "finished": "2026-12-02T12:01:27+0100",
+   "boot_s": 141.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.43 GiB",
+    "XPU KV cache size: 313,636 tokens, Maximum concurrency for 32,768 tokens per request: 9.57x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.89234,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.5179,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.95231,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.11,
+       "prefill_tps": 90.8,
+       "decode_tps": 31.13
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 114.0,
+       "decode_tps": 31.1
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.088,
+       "prefill_tps": 113.1,
+       "decode_tps": 31.06
+      }
+     ],
+     "median_decode_tps": 31.1,
+     "median_ttft_s": 0.088,
+     "median_prefill_tps": 113.1
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.453,
+       "prefill_tps": 2335.1,
+       "decode_tps": 27.96
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.451,
+       "prefill_tps": 2335.8,
+       "decode_tps": 27.94
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.449,
+       "prefill_tps": 2337.2,
+       "decode_tps": 27.95
+      }
+     ],
+     "median_decode_tps": 27.95,
+     "median_ttft_s": 3.451,
+     "median_prefill_tps": 2335.8
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.842,
+       "prefill_tps": 1913.7,
+       "decode_tps": 21.59
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.834,
+       "prefill_tps": 1914.6,
+       "decode_tps": 21.59
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.833,
+       "prefill_tps": 1914.7,
+       "decode_tps": 21.59
+      }
+     ],
+     "median_decode_tps": 21.59,
+     "median_ttft_s": 16.834,
+     "median_prefill_tps": 1914.6
+    }
+   }
+  },
+  {
+   "arm": "Q4_4bit_rot1",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:01:27+0100",
+   "finished": "2026-12-02T12:06:39+0100",
+   "boot_s": 141.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.43 GiB",
+    "XPU KV cache size: 313,636 tokens, Maximum concurrency for 32,768 tokens per request: 9.57x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.88866,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.52157,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.94969,
+     "n_tokens": 28672
+    }
+   },
+   "ladder": {
+    "0": {
+     "runs": [
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.112,
+       "prefill_tps": 89.5,
+       "decode_tps": 30.73
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.091,
+       "prefill_tps": 110.4,
+       "decode_tps": 30.74
+      },
+      {
+       "prompt_tokens": 10,
+       "completion_tokens": 256,
+       "ttft_s": 0.09,
+       "prefill_tps": 110.5,
+       "decode_tps": 30.74
+      }
+     ],
+     "median_decode_tps": 30.74,
+     "median_ttft_s": 0.091,
+     "median_prefill_tps": 110.4
+    },
+    "8192": {
+     "runs": [
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.477,
+       "prefill_tps": 2318.8,
+       "decode_tps": 27.68
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.481,
+       "prefill_tps": 2315.9,
+       "decode_tps": 27.66
+      },
+      {
+       "prompt_tokens": 8062,
+       "completion_tokens": 256,
+       "ttft_s": 3.479,
+       "prefill_tps": 2317.2,
+       "decode_tps": 27.66
+      }
+     ],
+     "median_decode_tps": 27.66,
+     "median_ttft_s": 3.479,
+     "median_prefill_tps": 2317.2
+    },
+    "32368": {
+     "runs": [
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.973,
+       "prefill_tps": 1898.9,
+       "decode_tps": 21.37
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.964,
+       "prefill_tps": 1899.9,
+       "decode_tps": 21.37
+      },
+      {
+       "prompt_tokens": 32230,
+       "completion_tokens": 256,
+       "ttft_s": 16.969,
+       "prefill_tps": 1899.3,
+       "decode_tps": 21.37
+      }
+     ],
+     "median_decode_tps": 21.37,
+     "median_ttft_s": 16.969,
+     "median_prefill_tps": 1899.3
+    }
+   }
+  },
+  {
+   "arm": "QL_4bit_defaults",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 262144,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T12:06:39+0100",
+   "finished": "2026-12-02T12:19:51+0100",
+   "boot_s": 138.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.43 GiB",
+    "XPU KV cache size: 394,688 tokens, Maximum concurrency for 262,144 tokens per request: 1.51x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "ladder": {
+    "131072": {
+     "runs": [
+      {
+       "prompt_tokens": 130954,
+       "completion_tokens": 256,
+       "ttft_s": 117.743,
+       "prefill_tps": 1112.2,
+       "decode_tps": 10.94
+      }
+     ],
+     "median_decode_tps": 10.94,
+     "median_ttft_s": 117.743,
+     "median_prefill_tps": 1112.2
+    }
+   },
+   "niah": [
+    {
+     "prompt_tokens": 32694,
+     "completion_tokens": 24,
+     "ttft_s": 17.282,
+     "prefill_tps": 1891.8,
+     "decode_tps": 21.33,
+     "text": "\n\nXMX-7310-ARC-32768\n\nXMX-7310",
+     "target": 32768,
+     "needle": "XMX-7310-ARC-32768",
+     "hit": true
+    },
+    {
+     "prompt_tokens": 131002,
+     "completion_tokens": 24,
+     "ttft_s": 118.327,
+     "prefill_tps": 1107.1,
+     "decode_tps": 11.07,
+     "text": " XMX-7421-ARC-131072.\n\nXMX-742",
+     "target": 131072,
+     "needle": "XMX-7421-ARC-131072",
+     "hit": true
+    },
+    {
+     "prompt_tokens": 261950,
+     "completion_tokens": 24,
+     "ttft_s": 367.855,
+     "prefill_tps": 712.1,
+     "decode_tps": 6.73,
+     "text": " XMX-7532-ARC-262044.\n\nXMX-753",
+     "target": 262044,
+     "needle": "XMX-7532-ARC-262044",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "arm": "QD1_4bit_rot1_repeat",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T14:37:52+0100",
+   "finished": "2026-12-02T14:40:49+0100",
+   "boot_s": 156.7,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.43 GiB",
+    "XPU KV cache size: 313,636 tokens, Maximum concurrency for 32,768 tokens per request: 9.57x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.88565,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.5254,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.95156,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "QD2_4bit_stock_backend",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto",
+    "HF_INT4_G16_XE2_TQ_ATTN": "0"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T14:40:49+0100",
+   "finished": "2026-12-02T14:43:42+0100",
+   "boot_s": 153.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.45 GiB",
+    "XPU KV cache size: 313,636 tokens, Maximum concurrency for 32,768 tokens per request: 9.57x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.8901,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.53347,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.95139,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "QD3_k8v4_rot1_repeat",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_k8v4",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T14:43:42+0100",
+   "finished": "2026-12-02T14:46:32+0100",
+   "boot_s": 150.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.45 GiB",
+    "XPU KV cache size: 227,651 tokens, Maximum concurrency for 32,768 tokens per request: 6.95x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.89374,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.51488,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.95081,
+     "n_tokens": 28672
+    }
+   }
+  },
+  {
+   "arm": "QD4_4bit_within_boot",
+   "model": "SergiioB/Qwen3.8-27B-HF-INT4-G16-GPTQ@6f9d85979264f248c360957e17994a20ca4ce5dd",
+   "kv_cache_dtype": "turboquant_4bit_nc",
+   "max_model_len": 32768,
+   "cards": 1,
+   "env": {
+    "HF_INT4_G16_MODE": "auto"
+   },
+   "plugin_tree_diff_sha256": "5ac2e3cb986cb08e03840311db123bbb48401f491fd63211227a54c4183562aa",
+   "plugin_base_commit": "a10410267b1ecf008fafffe98bcd05216fa6cb1d",
+   "started": "2026-12-02T15:42:12+0100",
+   "finished": "2026-12-02T15:45:13+0100",
+   "boot_s": 144.6,
+   "vllm_kv_capacity_log": [
+    "Available KV cache memory: 6.43 GiB",
+    "XPU KV cache size: 313,636 tokens, Maximum concurrency for 32,768 tokens per request: 9.57x"
+   ],
+   "native_fallback_log_lines": 0,
+   "ok": true,
+   "served_ppl": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.88349,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.51484,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.94953,
+     "n_tokens": 28672
+    }
+   },
+   "served_ppl_second_pass_same_boot": {
+    "eval_start_pos": 1,
+    "wt2": {
+     "ppl": 7.88349,
+     "n_tokens": 2044
+    },
+    "code": {
+     "ppl": 2.51484,
+     "n_tokens": 2044
+    },
+    "long4k": {
+     "ppl": 3.94953,
+     "n_tokens": 28672
+    }
+   }
+  }
+ ]
+}

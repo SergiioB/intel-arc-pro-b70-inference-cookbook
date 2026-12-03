@@ -6,6 +6,7 @@ This directory is the family hub for Gemma-4-26B-A4B-it serving on one Intel Arc
 
 | Route | Hardware | Artifact and serving goal | Start here |
 |---|---|---|---|
+| Candidate (2026-12-02, release gates R4 and R6 partial): vLLM XPU + `vllm-hf-int4-g16-xpu@v0.5.0`, same checkpoint, `--kv-cache-dtype turboquant_k8v4` with the plugin's Xe2 TurboQuant attention backend | One B70 (230 W) | Same checkpoint (`rev f216daa33b3b58263e8f168c53cbbcaf9755dc31`). Greedy decode **90.04 / 78.93 / 68.69 tok/s** at 0 / 8K / 32K against **92.19 / 58.57 / 40.58** with BF16 KV in the same session; **48.86 against 23.72 tok/s at 128K**; needle found at 262,016 tokens. Served PPL at cached positions **−0.33%** against BF16 KV (CI [−1.10%, +0.44%]). Holds fewer KV tokens than BF16 (`DNR-051`) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/SUMMARY.md), catalog records `gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-32k-20261202` and `gemma4-26b-a4b-vllm-hf-int4-g16-v050-k8v4-128k-20261202` |
 | **Current (2026-12-01):** vLLM XPU + `vllm-hf-int4-g16-xpu@v0.4.1`, HF-INT4-G16 v2 MoE Full-H GPTQ (`--chat-template` calibrated, `--kv-cache-dtype auto`) | One B70 (230 W) | Public bit-verified checkpoint [`SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ`](https://huggingface.co/SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ) (`rev f216daa33b3b58263e8f168c53cbbcaf9755dc31`), 32,768 ctx, `--kv-cache-dtype auto`: **86.04 / 58.24 / 40.49 tok/s** decode at 0 / 8K / 32K, served-vs-offline PPL parity **PASS** (`0.74%` WT2 / `0.76%` Code), paired 26-item diff **17/26 -> 20/26** vs plain RTN (`3` fixed, `0` broken) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-v2-20261201/SUMMARY.md), catalog record `gemma4-26b-a4b-vllm-hf-int4-g16-v2-chatcal-auto-kv-32k-20261201` |
 | Superseded (2026-11-30): BOS-less GPTQ staging + `fp8` KV | One B70 (230 W) | Historical first-MoE generation (BOS-less calibration + `fp8` KV; superseded by `2026-12-01` and `DNR-049`) | [Receipts](../../results/gemma4-26b-a4b/hf-int4-g16-moe-gptq-20261130/SUMMARY.md), catalog record `gemma4-26b-a4b-vllm-hf-int4-g16-moe-gptq-32k-20261130` |
 
@@ -22,6 +23,29 @@ This directory is the family hub for Gemma-4-26B-A4B-it serving on one Intel Arc
 | Offline causal KL vs RTN W4A16 (`V2_GPTQ_AUTO`) | **−68.0% WT2** (`0.0460` vs `0.1438`), **−69.9% Code** (`0.0561` vs `0.1863`), **−66.7% OOD chat** (`0.4512` vs `1.3569`); paired 95% block-bootstrap CIs exclude zero (`P(A < B) = 1.000`) on all three |
 | Served vs offline PPL parity (`tol = 1.0%`) | **PASS** across both fresh boots (`GPTQ_1` & `GPTQ_2`): WT2 `24.7174` vs `24.9014` (`0.739%`), Code `12.2540` vs `12.1614` (`0.761%`) |
 | Deterministic 26-item battery (greedy, seed 4242) | **20/26** (`GPTQ_1` and `GPTQ_2` identical: `0` fixed, `0` broken) vs same-session plain RTN **17/26** (**`3` fixed, `0` broken**: `exact.string.transform`, `tool.email.arrays_and_body`, `tool.refusal.no_applicable_tool`) |
+
+## Quick serve (`v0.5.0` candidate, `--kv-cache-dtype turboquant_k8v4`)
+
+```bash
+pip install --no-deps git+https://github.com/SergiioB/vllm-hf-int4-g16-xpu@v0.5.0
+HF_INT4_G16_BACKEND=native HF_INT4_G16_MODE=auto vllm serve SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ \
+  --max-model-len 262144 --max-num-seqs 4 --max-num-batched-tokens 2048 --gpu-memory-utilization 0.90 \
+  --kv-cache-dtype turboquant_k8v4 --trust-remote-code \
+  --enable-auto-tool-choice --tool-call-parser gemma4
+```
+
+After upgrading from `0.4.x`, clear the vLLM compile cache once (`VLLM_CACHE_ROOT`, default `~/.cache/vllm`), see `DNR-050`. Use `--kv-cache-dtype auto` instead when you need the most KV tokens rather than speed at depth (447,574 against 278,859 at a 262K maximum).
+
+## What changed on 2026-12-02 (`v0.5.0`, candidate)
+
+This generation is a candidate: release gates R4 (no mean and tail KLD) and R6 (no per-cell telemetry, greedy rates, no interleaved session) are partial. See the [gate record](../../results/gemma4-26b-a4b/hf-int4-g16-v050-20261202/README.md).
+
+
+- **`turboquant_k8v4` is faster at depth.** The plugin's Xe2 TurboQuant backend decodes with XMX: 68.69 against 40.58 tok/s at 32K (1.69×) and 48.86 against 23.72 at 128K (2.06×), greedy, same session. TTFT at 32K falls from 181.5 s to 44.9 s because the plugin backend replaces vLLM's `TRITON_ATTN` prefill for this model.
+- **Served PPL at cached positions stays inside the CI of BF16 KV** (battery: 2 items broken on `k8v4`; mean and tail KLD not measured). Served PPL on positions that read K/V back from the cache: −0.33% against BF16 KV (CI [−1.10%, +0.44%]). Rotating V (default) moves it by −1.09% against unrotated `k8v4`.
+- **Not a capacity route on Gemma-4 (`DNR-051`).** vLLM keeps the first two and last two layers at BF16 under TurboQuant, and the total ends below BF16.
+- **Digit-DPAS MoE prefill is on by default:** TTFT at 8K 12.03 s against 14.16 s, decode unchanged.
+- **Separate compile caches per A/B arm (`DNR-050`).** A shared cache replayed the first arm's `HF_INT4_G16_MODE`; v0.5.0 reads the mode at call time.
 
 ## Quick serve (`v0.4.1`, `--kv-cache-dtype auto`)
 
@@ -40,6 +64,7 @@ HF_INT4_G16_BACKEND=native HF_INT4_G16_MODE=auto vllm serve SergiioB/gemma-4-26B
 
 ## Do not mix
 
+- The `2026-12-02` greedy rates (`exactness-only`) with the `2026-12-01` model-card sampling rates: greedy runs faster at `0K` (`92.19` against `86.04 tok/s` with BF16 KV).
 - The `0K` decode rate (`86.04 tok/s`) with deep-context rates (`58.24` at `8K`, `40.49` at `32K`, where `32K` TTFT is `152.3 s`).
 - The superseded `2026-11-30` BOS-less / `fp8` KV numbers with the `2026-12-01` `v0.4.1` / `auto` KV numbers.
 - This MoE route with dense Qwen3.8-27B or Nanbeige4.3-33B routes.
@@ -47,11 +72,13 @@ HF_INT4_G16_BACKEND=native HF_INT4_G16_MODE=auto vllm serve SergiioB/gemma-4-26B
 
 ## Claim boundary
 
-One host, one Intel Arc Pro B70 (32 GB, 230 W), single stream, `--tensor-parallel-size 1` (MoE TP > 1 is refused by the plugin), `--kv-cache-dtype auto`, up to 32,768 context. No B60, multi-card, or >32K claim is made. The route stays `provisional` pending independent reproduction and because `6/26` greedy battery items still fail.
+`v0.5.0` (2026-12-02): one B70, `--tensor-parallel-size 1`, greedy rates, `turboquant_k8v4` and `turboquant_4bit_nc` measured to 32K (`n=3`), `k8v4` at 128K and 262,016 (`n=1`). Multi-card serving is not part of this record.
+
+`v0.4.1` (2026-12-01): one host, one Intel Arc Pro B70 (32 GB, 230 W), single stream, `--tensor-parallel-size 1` (MoE TP > 1 is refused by the plugin), `--kv-cache-dtype auto`, up to 32,768 context. No B60, multi-card, or >32K claim is made. The route stays `provisional` pending independent reproduction and because `6/26` greedy battery items still fail.
 
 ## Related authorities
 
 - Measurement and release gates: [BENCHMARK-FORMAT.md](../BENCHMARK-FORMAT.md)
 - Image and patch compatibility: [IMAGE-AND-PATCH-MATRIX.md](../IMAGE-AND-PATCH-MATRIX.md)
-- Closed arms (`DNR-049`): [DO-NOT-REPEAT.md](../DO-NOT-REPEAT.md)
+- Closed arms (`DNR-049`, `DNR-050`, `DNR-051`): [DO-NOT-REPEAT.md](../DO-NOT-REPEAT.md)
 - Generated numeric view: [BENCHMARK-CATALOG.md](../BENCHMARK-CATALOG.md)

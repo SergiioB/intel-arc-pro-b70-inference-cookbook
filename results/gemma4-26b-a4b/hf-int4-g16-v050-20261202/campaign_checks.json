@@ -1,0 +1,61 @@
+{
+ "note": "Copies of checks whose raw logs stay private: lines copied verbatim from the pytest log, the tensor-manifest verifier output, the corpus metadata and the vLLM server log line 'artifacts: ... bytes total'.",
+ "image": "vllm/vllm-openai-xpu:v0.31.0@sha256:95ac815038c4b3537b173798bfe3b89bdf525a52bd653cd14d4deb01f1062be7",
+ "plugin_gpu_tests": [
+  {
+   "tree": "pre-release candidate: base a10410267b1ecf008fafffe98bcd05216fa6cb1d plus diff SHA-256 114d13eb8127727c1232890cf2f55f57172c3d3bfb95fdbb13dd9ab22157c1fa (the tree of arms F1-F4)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1064 passed, 1 skipped, 45 warnings in 508.11s (0:08:28)"
+  },
+  {
+   "tree": "release/v0.5.0 at 4e3715c0433c1500bef70273ef15294de97d30a0 (adds the XPU-only attention-backend registration and tests/test_plugin_register.py)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1066 passed, 1 skipped, 45 warnings in 515.88s (0:08:35)"
+  },
+  {
+   "tree": "release/v0.5.0 at 8bf5d308e87bd0fdfaac4814b10a872b1bd8dcd9 (adds the compiled apply() test test_compiled_vllm_apply_follows_env_changes_between_replays)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1067 passed, 1 skipped, 45 warnings in 500.25s (0:08:20)"
+  },
+  {
+   "tree": "release/v0.5.0 at b933552627033a311f6e544ed47cf600d4239f9e (adds the adversarial-review fixes: per-request prefill fast path, inclusive multimodal ranges, sinks refused, shared attention workspace, env validation before the empty-batch return, HF_INT4_G16_BIASCORR_MODE read per call)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1 failed, 1071 passed, 1 skipped, 45 warnings in 520.07s (0:08:40)",
+   "failure": "tests/test_vllm_plugin_fused.py::test_biascorr_mode_off_passes_true_none asserted the old contract (apply() passes None); rewritten to check the kernel argument per call in e300100"
+  },
+  {
+   "tree": "release/v0.5.0 at 0d25ef159c609ecb95a1dd9e7c0381a1f62d1106 (adds e300100)",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1072 passed, 1 skipped, 45 warnings in 567.70s (0:09:27)"
+  },
+  {
+   "tree": "release/v0.5.0 at 61ca46401a7bf30c5310243c8fd12082e69cf4d7 (release head: adds the README, a test pin (4f81279) and the removal of a mask branch that changed no entry (837f6b4))",
+   "command": "python3 -m pytest tests -q (in the pinned image, one B70)",
+   "result": "1072 passed, 1 skipped, 45 warnings in 501.42s (0:08:21)"
+  }
+ ],
+ "checkpoint_tensor_manifest_check": {
+  "repo": "SergiioB/gemma-4-26B-A4B-it-HF-INT4-G16-GPTQ",
+  "revision": "f216daa33b3b58263e8f168c53cbbcaf9755dc31",
+  "manifest_tensors": 35923,
+  "local_tensors": 35923,
+  "missing": 0,
+  "extra": 0,
+  "mismatched": 0,
+  "match": true
+ },
+ "ppl_corpus": {
+  "file": "corpus_gemma4_chatcal.pt",
+  "sha256": "af88667311fc872137b0f662e1af0fec3adc4eecfb2a13bbdd6cb784167d6db4",
+  "meta": {
+   "chat_template_sha256": "cbb183968c17e17d9b4c509511b2c7e5d509c3f042a19d8b85069c43d22b5a38",
+   "cal_sha256": "dd42436daa2e837daa7d9edbe6ac47dbad3a9a860dbe6f6c9975752a3c434f02",
+   "wt_eval_sha256": "a7345706bedab35885df8da07039a9b48b3d3a3da7597f2552241ff5448ea421",
+   "code_eval_sha256": "612b6bccec0db5bdfb8653cdddd0ccdce5cbd6fa9afed410d0767cc7c9f20e6e"
+  }
+ },
+ "torch_compile_artifacts_by_arm": {
+  "G3_k8v4_rot1_xmx1": "31 entries, 6 artifacts, 15391686 bytes total",
+  "F4_k8v4_defaults_release": "31 entries, 6 artifacts, 16356669 bytes total"
+ }
+}

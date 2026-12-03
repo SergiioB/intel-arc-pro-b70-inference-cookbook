@@ -20,6 +20,24 @@ and catalog record `nanbeige43-33b-vllm-hf-int4-g16-v2-think-32k-20261130`. Trea
 separate generation under evaluation, not as a drop-in replacement for the compressed-tensors
 W4A16 rows above.
 
+## Compressed KV cache on the HF-INT4-G16 checkpoint (2026-12-02, candidate)
+
+Release gates R3, R4 and R6 are partial ([gate record](../../results/nanbeige43-33b/hf-int4-g16-v050-20261202/README.md)), so this is a candidate, not the current route.
+
+With [`vllm-hf-int4-g16-xpu@v0.5.0`](https://github.com/SergiioB/vllm-hf-int4-g16-xpu) on one B70, measured on
+`SergiioB/Nanbeige4.3-33B-HF-INT4-G16-GPTQ` rev `51a0a85` (every tensor matched the published manifest before the run):
+
+- BF16 KV stops at 22,720 tokens on one card. `--kv-cache-dtype turboquant_k8v4` holds 52,704 tokens and serves 32K at
+  26.99 / 23.96 / 18.25 tok/s decode (0 / 8K / 32K, greedy); served PPL at cached positions +0.16% against BF16 KV
+  (CI [−0.21%, +0.55%]).
+- `turboquant_4bit_nc` with the plugin's default V rotation holds 70,624 tokens, served `--max-model-len 65536` (9.35 tok/s
+  at a 65,020-token prompt) and found needles at 32K and 65,342 tokens. Without rotation it fails the campaign's 1% PPL gate (CI upper
+  bound +1.14%).
+- Serve with `--enable-auto-tool-choice --tool-call-parser qwen3_coder`.
+
+[Receipts](../../results/nanbeige43-33b/hf-int4-g16-v050-20261202/SUMMARY.md), catalog record
+`nanbeige43-33b-vllm-hf-int4-g16-v050-k8v4-32k-20261202`.
+
 ## Quality
 
 Deterministic suite v2 (40 items: math, executed coding, JSON, instruction following,

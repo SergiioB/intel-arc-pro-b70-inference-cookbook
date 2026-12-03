@@ -1,0 +1,25 @@
+# reference G1_bf16kv_digiton
+F1_auto_sharedX          wt2     ppl  24.82270 vs  24.82270 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+F1_auto_sharedX          code    ppl  12.25578 vs  12.25578 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+F1_auto_sharedX          long4k  ppl  11.10052 vs  11.10052 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=28672
+F1_auto_sharedX          long4k_cached ppl  12.34440 vs  12.34440 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=16384
+# reference G3_k8v4_rot1_xmx1
+F4_k8v4_defaults_release wt2     ppl  24.80806 vs  24.80806 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+F4_k8v4_defaults_release code    ppl  12.22381 vs  12.22381 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+F4_k8v4_defaults_release long4k  ppl  11.06758 vs  11.06758 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=28672
+F4_k8v4_defaults_release long4k_cached ppl  12.30414 vs  12.30414 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=16384
+# reference F1_auto_sharedX
+F2_w4a16_warmX           wt2     ppl  24.69990 vs  24.82270 (-0.495%)  dNLL -0.00496 [-0.01651, +0.00639]  n=1972
+F2_w4a16_warmX           code    ppl  12.14026 vs  12.25578 (-0.943%)  dNLL -0.00947 [-0.02310, +0.00417]  n=1972
+F2_w4a16_warmX           long4k  ppl  11.07523 vs  11.10052 (-0.228%)  dNLL -0.00228 [-0.00659, +0.00252]  n=28672
+F2_w4a16_warmX           long4k_cached ppl  12.33583 vs  12.34440 (-0.069%)  dNLL -0.00069 [-0.00705, +0.00555]  n=16384
+# reference F2_w4a16_warmX
+F3_w4a16_fresh           wt2     ppl  24.69990 vs  24.69990 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+F3_w4a16_fresh           code    ppl  12.14026 vs  12.14026 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+F3_w4a16_fresh           long4k  ppl  11.07523 vs  11.07523 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=28672
+F3_w4a16_fresh           long4k_cached ppl  12.33583 vs  12.33583 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=16384
+# reference G3_k8v4_rot1_xmx1 (release head 61ca464 after the adversarial-review fixes)
+V2_k8v4_defaults_final   wt2     ppl  24.80806 vs  24.80806 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+V2_k8v4_defaults_final   code    ppl  12.22381 vs  12.22381 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=1972
+V2_k8v4_defaults_final   long4k  ppl  11.06758 vs  11.06758 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=28672
+V2_k8v4_defaults_final   long4k_cached ppl  12.30414 vs  12.30414 (+0.000%)  dNLL +0.00000 [+0.00000, +0.00000]  n=16384
