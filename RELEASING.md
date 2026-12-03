@@ -44,7 +44,9 @@ approval.
 
 ## Merging a release PR by hand
 
-Only needed when the job ends red (a failing `ci` run leaves the release PR open).
+Only needed when the job ends red. A failed or cancelled `ci` run leaves the release PR open: merge it with
+the commands below. If the PR merged but the tag is missing (the dispatch failed), start the bot on
+`master` with `gh workflow run release-please.yml --repo "$REPO" --ref master`.
 
 ```bash
 REPO=SergiioB/intel-arc-pro-b70-inference-cookbook

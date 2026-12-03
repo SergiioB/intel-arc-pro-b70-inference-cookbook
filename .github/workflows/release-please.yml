@@ -136,10 +136,6 @@ jobs:
           fi
           gh run watch "$run" --repo "$REPO" --interval 15 >/dev/null || true
           conclusion=$(gh api "repos/$REPO/actions/runs/$run" --jq .conclusion)
-          if [ "$conclusion" = "cancelled" ]; then
-            echo "ci run $run was cancelled by a newer release PR update; the run for that update merges it"
-            exit 0
-          fi
           if [ "$conclusion" != "success" ]; then
             echo "::error::ci run $run ended $conclusion; release PR #$number stays open"
             exit 1
