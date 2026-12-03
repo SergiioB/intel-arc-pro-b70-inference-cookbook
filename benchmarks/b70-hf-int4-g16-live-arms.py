@@ -282,7 +282,7 @@ def longqa(a, depth):
                f"\n\nQuestion: {q}")
         t0 = time.perf_counter()
         r = post(a.base, "/v1/chat/completions", {"model": "m", "messages": [{"role": "user", "content": msg}],
-                                                   "max_tokens": 32, "temperature": 0,
+                                                   "max_tokens": 128, "temperature": 0,
                                                    "chat_template_kwargs": {"enable_thinking": False}})
         text = r["choices"][0]["message"]["content"] or ""
         res["items"].append({"id": iid, "question": q, "expected": want, "output": text, "passed": want in text,
