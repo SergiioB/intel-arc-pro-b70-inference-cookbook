@@ -276,13 +276,17 @@ def longqa(a, depth):
     for j, i in enumerate(idx[9:]):
         items.append((f"reverse-{j}", f"Which record has assigned value {vals[i]}? Give the record code.", codes[i]))
     res = {"doc_tokens": size, "records": n, "items": []}
+    # Chat template with thinking off: a raw completion lets reasoning models spend the answer budget thinking.
     for iid, q, want in items:
-        prompt = ("Below is a table of records. Answer the question at the end with only the answer.\n\n" + doc +
-                  f"\n\nQuestion: {q}\nAnswer:")
-        r = stream(a.base, {"model": "m", "prompt": prompt, "max_tokens": 16, "temperature": 0,
-                            "stream": True, "stream_options": {"include_usage": True}})
-        res["items"].append({"id": iid, "question": q, "expected": want, "output": r["text"],
-                             "passed": want in r["text"], "prompt_tokens": r["prompt_tokens"], "ttft_s": r["ttft_s"]})
+        msg = ("Below is a table of records. Answer the question at the end with only the answer.\n\n" + doc +
+               f"\n\nQuestion: {q}")
+        t0 = time.perf_counter()
+        r = post(a.base, "/v1/chat/completions", {"model": "m", "messages": [{"role": "user", "content": msg}],
+                                                   "max_tokens": 32, "temperature": 0,
+                                                   "chat_template_kwargs": {"enable_thinking": False}})
+        text = r["choices"][0]["message"]["content"] or ""
+        res["items"].append({"id": iid, "question": q, "expected": want, "output": text, "passed": want in text,
+                             "prompt_tokens": r["usage"]["prompt_tokens"], "wall_s": round(time.perf_counter() - t0, 3)})
     res["passed"] = sum(i["passed"] for i in res["items"])
     print(f"  longqa {size} tok: {res['passed']}/{len(items)}", flush=True)
     return res
