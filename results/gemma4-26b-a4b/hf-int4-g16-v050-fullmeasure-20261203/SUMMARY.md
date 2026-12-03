@@ -40,15 +40,15 @@ The 8 `long4k` rows of 4,096 tokens, scored from position 512: 28,672 positions;
 | Arm against `b1` | Positions | Mean KL ≥ (nats) | 95% CI | p99 | p99.9 | Max | Top-1 agreement |
 |---|---|---:|---|---:|---:|---:|---:|
 | `b2` (BF16, new boot) | all | 0 | | 0 | 0 | 0 | 100% |
-| `c1` `k8v4` | cached | 0.0238 | [0.0183, 0.0300] | 0.247 | 4.18 | 16.42 | 96.59% |
-| `c1` `k8v4` | uncached | 0.0144 | [0.0112, 0.0180] | 0.207 | 2.07 | 5.99 | 97.44% |
-| `c2` `4bit_nc` | cached | 0.0210 | [0.0168, 0.0259] | 0.298 | 2.40 | 12.60 | 96.48% |
-| `c2` `4bit_nc` | uncached | 0.0144 | [0.0112, 0.0180] | 0.207 | 2.07 | 5.99 | 97.44% |
+| `c1` `k8v4` | cached | 0.0236 | [0.0181, 0.0298] | 0.247 | 4.07 | 16.42 | 96.59% |
+| `c1` `k8v4` | uncached | 0.0143 | [0.0112, 0.0179] | 0.207 | 2.07 | 5.99 | 97.44% |
+| `c2` `4bit_nc` | cached | 0.0210 | [0.0167, 0.0259] | 0.298 | 2.40 | 12.60 | 96.48% |
+| `c2` `4bit_nc` | uncached | 0.0143 | [0.0112, 0.0179] | 0.207 | 2.07 | 5.99 | 97.44% |
 
 Three facts locate the drift:
 
 1. BF16 KV repeats exactly across boots on Gemma (`b2` = `b1` at every position, top-100 file SHA-256 equal).
-2. The uncached positions give the same KL for `k8v4` and `4bit_nc` to six digits. Those positions never read the cache, so 0.0144 nats is the attention backend (`TRITON_ATTN` against the plugin's TurboQuant prefill), not the KV format.
+2. The uncached positions give the same KL for `k8v4` and `4bit_nc` to six digits. Those positions never read the cache, so 0.0143 nats is the attention backend (`TRITON_ATTN` against the plugin's TurboQuant prefill), not the KV format.
 3. The tail sits at chat-segment starts. The corpus joins 512-token chat-calibration rows; 70 of the 83 `k8v4` positions with KL above 1 nat fall within 16 tokens after a 512-token row start, where both arms are confident about different control tokens. Excluding those 16 positions per row: cached mean 0.0116 (`k8v4`) and 0.0127 (`4bit_nc`) against 0.0076 uncached, so the part attributable to reading compressed K/V back is about 0.004 to 0.005 nats per token.
 
 ## 3. Long-context questions, 16K (`arms_longqa.json`)

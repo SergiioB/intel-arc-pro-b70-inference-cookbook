@@ -39,12 +39,12 @@ The 8 `long4k` rows of 4,096 tokens, scored from position 512: 28,672 positions;
 
 | Arm against `b1` | Positions | Mean KL ≥ (nats) | 95% CI | p99 | p99.9 | Max | Top-1 agreement |
 |---|---|---:|---|---:|---:|---:|---:|
-| **`b2` (BF16, new boot: noise floor)** | cached | 0.00328 | [0.00291, 0.00371] | 0.042 | 0.186 | 1.04 | 98.09% |
-| `b2` | uncached | 0.00431 | [0.00380, 0.00487] | 0.069 | 0.193 | 0.96 | 98.10% |
-| `c1` `k8v4` | cached | 0.00356 | [0.00314, 0.00404] | 0.046 | 0.221 | 0.82 | 97.77% |
-| `c1` `k8v4` | uncached | 0.00413 | [0.00363, 0.00468] | 0.066 | 0.225 | 0.76 | 98.14% |
-| `c2` `4bit_nc` | cached | 0.00366 | [0.00333, 0.00402] | 0.048 | 0.175 | 0.54 | 97.92% |
-| `c2` `4bit_nc` | uncached | 0.00445 | [0.00392, 0.00504] | 0.074 | 0.220 | 0.64 | 97.92% |
+| **`b2` (BF16, new boot: noise floor)** | cached | 0.00326 | [0.00289, 0.00369] | 0.042 | 0.186 | 1.04 | 98.09% |
+| `b2` | uncached | 0.00430 | [0.00379, 0.00485] | 0.069 | 0.193 | 0.96 | 98.10% |
+| `c1` `k8v4` | cached | 0.00354 | [0.00313, 0.00402] | 0.046 | 0.221 | 0.82 | 97.77% |
+| `c1` `k8v4` | uncached | 0.00412 | [0.00361, 0.00467] | 0.066 | 0.225 | 0.76 | 98.14% |
+| `c2` `4bit_nc` | cached | 0.00364 | [0.00332, 0.00400] | 0.048 | 0.175 | 0.54 | 97.92% |
+| `c2` `4bit_nc` | uncached | 0.00443 | [0.00390, 0.00502] | 0.074 | 0.220 | 0.64 | 97.92% |
 
 Two BF16 boots of the same server differ by 0.0033 nats per cached token and agree on the top token at 98.1% of positions. `k8v4` and `4bit_nc` land inside that spread: their CIs overlap the BF16-repeat CI at cached and uncached positions. On this model, KLD cannot separate either compressed KV from boot-to-boot variation. The BF16 repeat also shows that the per-boot variation of `DNR-053` is not specific to TurboQuant (`DNR-054`). Long4k PPL from the same requests: `b1` 3.94938, `b2` 3.95133, `c1` 3.95055, `c2` 3.95328.
 
@@ -86,7 +86,7 @@ Qwen runs near the 230 W cap: 217 to 220 W over the ladder and at the cap during
 
 ## 6. Findings
 
-1. On Qwen3.8-27B, `k8v4` and `4bit_nc` KV are indistinguishable from a BF16 KV reboot by top-100 KLD (0.0036 and 0.0037 against 0.0033 nats at cached positions).
+1. On Qwen3.8-27B, `k8v4` and `4bit_nc` KV are indistinguishable from a BF16 KV reboot by top-100 KLD (0.0035 and 0.0036 against 0.0033 nats at cached positions).
 2. `k8v4` costs 7.5% to 7.7% decode at 32K with model-card sampling for 2.35× the KV tokens; `4bit_nc` costs 24% for 3.24×.
 3. Qwen's scores vary across boots with BF16 KV as well (`DNR-054`), so TurboQuant is not the cause of `DNR-053`.
 4. TP2 gives 1.50× to 1.66× single-request decode and holds 1,007,184 `k8v4` tokens; `k8v4` stays inside the PPL gate under TP2.

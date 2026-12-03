@@ -42,9 +42,9 @@ With [`vllm-hf-int4-g16-xpu@v0.5.0`](https://github.com/SergiioB/vllm-hf-int4-g1
 
 Release gate R6 is partial because an unrelated, idle vLLM server stayed on the other card ([gate record](../../results/nanbeige43-33b/hf-int4-g16-v050-fullmeasure-20261203/README.md)); R3 and R4 pass on one card.
 
-- **The KV drift is measured cleanly on this model.** Two BF16-KV boots repeat at every position, and the TurboQuant arms equal BF16 wherever the cache is not read. Top-100 KLD against BF16 KV per cached position: `k8v4` 0.0126 nats (top token changes at 3.5% of positions), `4bit_nc` 0.0148 (3.9%).
+- **The KV drift is measured cleanly on this model.** Two BF16-KV boots repeat at every position, and the TurboQuant arms equal BF16 wherever the cache is not read. Top-100 KLD against BF16 KV per cached position: `k8v4` 0.0126 nats (top token changes at 3.5% of positions), `4bit_nc` 0.0147 (3.9%).
 - **Model-card sampled rates at a 16K maximum (temperature 0.6, top_p 0.95), interleaved with three BF16-KV boots:** `k8v4` decodes 26.69 / 23.67 / 21.48 tok/s at 0 / 8K / 16K against 28.08-28.13 / 25.63-25.69 / 23.85-23.89 (10% slower at 16K for 2.31× the KV tokens); `4bit_nc` 18.08 at 16K (24% slower, 3.10× the tokens).
-- **Stock vLLM's TurboQuant backend loses the cached prefix in a mixed prefill step on XPU:** 4 of 8 passcodes found and 4.29 nats mean logprob change, against 8 of 8 for the plugin `v0.5.0` and for BF16 KV. Upstream fix: [vllm-project/vllm#67789](https://github.com/vllm-project/vllm/pull/67789).
+- **Stock vLLM's TurboQuant backend loses the cached prefix in a mixed prefill step on XPU:** 4 and 2 of 8 passcodes found over two runs, with 4.29 and 6.75 nats mean logprob change, against 8 of 8 in both runs for the plugin `v0.5.0` and for BF16 KV. Upstream fix: [vllm-project/vllm#67789](https://github.com/vllm-project/vllm/pull/67789).
 - **Two B70s (TP2):** BF16 KV fits a 32K maximum, single-request decode is 1.41× to 1.78× one card, and `k8v4` moves served PPL at cached positions by +0.13% [−0.19%, +0.47%].
 
 [Receipts](../../results/nanbeige43-33b/hf-int4-g16-v050-fullmeasure-20261203/SUMMARY.md), catalog records `nanbeige43-33b-vllm-hf-int4-g16-v050-k8v4-sampled-16k-20261203` and `nanbeige43-33b-vllm-hf-int4-g16-v050-k8v4-tp2-32k-20261203`.

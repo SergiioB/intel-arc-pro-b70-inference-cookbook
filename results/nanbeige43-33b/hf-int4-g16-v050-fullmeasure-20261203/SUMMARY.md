@@ -40,11 +40,11 @@ The 8 `long4k` rows of 4,096 tokens, scored from position 512: 28,672 positions;
 | Arm against `b1` | Positions | Mean KL ≥ (nats) | 95% CI | p99 | p99.9 | Max | Top-1 agreement |
 |---|---|---:|---|---:|---:|---:|---:|
 | `b2` (BF16, new boot) | all | 0 | | 0 | 0 | 0 | 100% |
-| `c1` `k8v4` | cached | 0.0126 | [0.0107, 0.0149] | 0.109 | 1.42 | 5.89 | 96.47% |
-| `c2` `4bit_nc` | cached | 0.0148 | [0.0129, 0.0170] | 0.146 | 1.71 | 7.76 | 96.10% |
+| `c1` `k8v4` | cached | 0.0126 | [0.0107, 0.0148] | 0.109 | 1.42 | 5.85 | 96.47% |
+| `c2` `4bit_nc` | cached | 0.0147 | [0.0128, 0.0168] | 0.146 | 1.71 | 6.75 | 96.10% |
 | `c1`, `c2` | uncached | 0 | | 0 | 0 | 0 | 100% |
 
-This is the cleanest KV measurement of the three models. BF16 KV repeats exactly across boots, and both TurboQuant arms equal BF16 at every position that does not read the cache, so the backend adds nothing there. The whole drift is the compressed cache: 0.0126 nats per cached token for `k8v4` and 0.0148 for `4bit_nc`, with the top token changing at 3.5% and 3.9% of cached positions. No large-KL position falls at a row start (0 of 22 and 0 of 32 above 1 nat). The served PPL change from the same requests is small: long4k PPL `b1` 9.56083, `c1` 9.56507 (+0.04%), `c2` 9.58829 (+0.29%).
+This is the cleanest KV measurement of the three models. BF16 KV repeats exactly across boots, and both TurboQuant arms equal BF16 at every position that does not read the cache, so the backend adds nothing there. The whole drift is the compressed cache: 0.0126 nats per cached token for `k8v4` and 0.0147 for `4bit_nc`, with the top token changing at 3.5% and 3.9% of cached positions. No large-KL position falls at a row start (0 of 22 and 0 of 32 above 1 nat). The served PPL change from the same requests is small: long4k PPL `b1` 9.56083, `c1` 9.56507 (+0.04%), `c2` 9.58829 (+0.29%).
 
 ## 3. Long-context questions, 16K (`arms_longqa.json`)
 
@@ -69,19 +69,21 @@ The three KV formats pass and fail the same questions.
 
 On two cards BF16 KV fits a 32K maximum, which one card does not (22,784 KV tokens at a 16K maximum). Against one card (greedy, previous generation: BF16 `N0` 28.42 / 25.95 at 0 / 8K, `k8v4` `N2` 26.99 / 23.96 / 18.25), TP2 decodes 1.41× to 1.78× faster for one request. At 32K, `k8v4` decodes 32% slower than BF16 under TP2 (25.69 against 37.89). Served PPL, `k8v4` against BF16 KV inside TP2: WT2 −0.32% [−0.81%, +0.16%], Code +0.38% [−0.09%, +0.84%], `long4k` cached **+0.13% [−0.19%, +0.47%]**, inside the 1% gate.
 
-## 5. Stock vLLM reaches the TurboQuant mixed-prefill bug on XPU (`repro/`)
+## 5. Stock vLLM reaches the TurboQuant mixed-prefill bug on XPU (`repro/`, `repro/run2/`)
 
 The bug: TurboQuant prefill takes a batched no-cache path when the batch-wide `max_query_len == max_seq_len`. A chunked continuation that shares a step with a fresh prompt at least as long as the continuation's whole sequence then attends only to its own new tokens. Upstream fix: [vllm-project/vllm#67789](https://github.com/vllm-project/vllm/pull/67789). The plugin fixed its own backend in `957786f` (part of `v0.5.0`).
 
-`b70-tq-mixed-prefill-repro.py` builds the step on purpose, offline (`LLM.generate`, FCFS, 2,048-token budget, prefix cache off, `--max-model-len 4096`). F (1,800 tokens, 1 output token) and the first 248 tokens of A share step 1. In step 2, A's last 352 tokens (sequence 600) share the step with B. In "mixed", B has 1,000 tokens (≥ 600, so the path is taken); in "control", B has 500 tokens. A holds a 4-digit passcode in its first 248 tokens and asks for it at the end. 8 passcodes; greedy, 12 output tokens. A's prompt logprobs at positions 248 to 599 are compared with A run alone in the same boot.
+`b70-tq-mixed-prefill-repro.py` builds the step on purpose, offline (`LLM.generate`, FCFS, 2,048-token budget, prefix cache off, `--max-model-len 4096`). F (1,800 tokens, 1 output token) is submitted first, then A, then B. With FCFS and a 2,048-token budget, F and the first 248 tokens of A fill step 1, and A's last 352 tokens (sequence 600) share step 2 with B. This placement follows from the budget arithmetic; the script does not log the scheduler's step composition. In "mixed", B has 1,000 tokens (≥ 600, so the path is taken); in "control", B has 500 tokens. A holds a 4-digit passcode in its first 248 tokens and asks for it at the end. 8 passcodes; greedy, 12 output tokens. A's prompt logprobs at positions 248 to 599 are compared with A run alone in the same boot.
+
+Two runs, each a fresh boot per arm: run 1 (`repro/`, script of `5eefa5b`) and run 2 (`repro/run2/`, the published script of `9d00ed6`, which only moves the vLLM imports into the container). Each cell is run 1 / run 2.
 
 | Arm | A alone | Mixed: passcode found | Mixed: mean / max \|Δ logprob\| vs alone | Control: found | Control: mean / max \|Δ\| |
 |---|---:|---:|---|---:|---|
-| BF16 KV (`TRITON_ATTN`) | 8/8 | 8/8 | 0 / 0 | 8/8 | 0 / 0 |
-| **Stock vLLM TurboQuant `k8v4`** (`HF_INT4_G16_XE2_TQ_ATTN=0`) | 8/8 | **4/8** | **4.29 / 37.27** | 8/8 | 0.053 / 5.41 |
-| Plugin TurboQuant `k8v4` (`v0.5.0`) | 8/8 | 8/8 | 0.071 / 4.37 | 8/8 | 0.068 / 4.40 |
+| BF16 KV (`TRITON_ATTN`) | 8/8, 8/8 | 8/8, 8/8 | 0 / 0, both runs | 8/8, 8/8 | 0 / 0, both runs |
+| **Stock vLLM TurboQuant `k8v4`** (`HF_INT4_G16_XE2_TQ_ATTN=0`) | 8/8, 8/8 | **4/8, 2/8** | **4.29 / 37.27, 6.75 / 37.27** | 8/8, 8/8 | 0.053 / 5.41, 0.034 / 3.47 |
+| Plugin TurboQuant `k8v4` (`v0.5.0`) | 8/8, 8/8 | 8/8, 8/8 | 0.071 / 4.37, 0.046 / 4.27 | 8/8, 8/8 | 0.068 / 4.40, 0.070 / 4.40 |
 
-Stock vLLM 0.31 on XPU loses half the passcodes in the mixed step, and the continuation's logprobs move by 4.29 nats on average. The plugin's mixed step equals its control step (0.071 against 0.068); that residual is the chunked read of the compressed cache against A's unchunked run, and it is the same with or without the fresh prompt.
+Stock vLLM 0.31 on XPU loses 4 of 8 passcodes in run 1 and 6 of 8 in run 2, and the continuation's logprobs move by 4.29 and 6.75 nats on average. The plugin finds 8 of 8 in both runs. BF16 KV repeats exactly across the two runs; both TurboQuant arms do not (passcodes 2 and 3 flip for stock, the plugin's residuals move), so the TurboQuant result varies from boot to boot, and the stock miss count is a range, not a constant. The plugin's mixed residual (0.071 and 0.046 nats) is of the same size as its control residual (0.068 and 0.070): the chunked read of the compressed cache against A's unchunked run, with or without the fresh prompt.
 
 ## 6. Telemetry (`telemetry_*.{txt,json}`, `telemetry/`)
 
@@ -99,8 +101,8 @@ Nanbeige runs near the 230 W cap (224 W over the ladder, at the cap during the 1
 ## 7. Findings
 
 1. With model-card sampling at 16K on one B70, `k8v4` costs 10% decode for 2.31× the KV tokens; `4bit_nc` costs 24% for 3.10×.
-2. Nanbeige gives the cleanest KLD: 0 between BF16 boots and 0 at uncached positions, so 0.0126 nats (`k8v4`) and 0.0148 (`4bit_nc`) per cached token is the compressed cache alone.
-3. Stock vLLM TurboQuant on XPU drops 4 of 8 passcodes in a mixed prefill step; the plugin `v0.5.0` keeps 8 of 8.
+2. Nanbeige gives the cleanest KLD: 0 between BF16 boots and 0 at uncached positions, so 0.0126 nats (`k8v4`) and 0.0147 (`4bit_nc`) per cached token is the compressed cache alone.
+3. Stock vLLM TurboQuant on XPU drops 4 and 6 of 8 passcodes in a mixed prefill step over two runs; the plugin `v0.5.0` keeps 8 of 8 in both.
 4. TP2 gives BF16 KV a 32K context and 1.41× to 1.78× single-request decode; `k8v4` stays inside the PPL gate under TP2.
 
 ## Not tested
@@ -115,6 +117,6 @@ Repeat boots for TP2 arms; TP2 telemetry and sampled rates; TP2 `4bit_nc`; one-c
 | `kld_vs_b1.{txt,json}` | §2 statistics |
 | `kld_per_position_<arm>.json.gz` | Per position: KL lower bound, top-1 agreement, both actual-token logprobs; SHA-256 of the raw top-100 files |
 | `paired_ppl_tp2.{txt,json}` | §4 paired PPL |
-| `repro/*.json` | §5 per-trial outputs, prompt logprobs and summary |
+| `repro/*.json`, `repro/run2/*.json` | §5 per-trial outputs, prompt logprobs and summary, runs 1 and 2 |
 | `telemetry_*.{txt,json}`, `telemetry/*.csv` | §6 summaries and raw 1 Hz samples |
 | `prompt_sha256.json` | SHA-256 of the natural prompt token ids per depth |

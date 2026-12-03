@@ -35,7 +35,7 @@ dense model (`DNR-052`). Serve with `--enable-auto-tool-choice --tool-call-parse
 **Full measurement of the compressed KV cache (2026-12-03, still a candidate: R3 and R6 partial, [gate record](../../results/qwen38-27b/hf-int4-g16-v050-fullmeasure-20261203/README.md)):**
 with model-card sampling, interleaved with three BF16-KV boots on one B70, `k8v4` decodes 30.68 / 29.14 / 25.70 tok/s at
 0 / 8K / 32K against 31.43-31.50 / 30.14-30.20 / 27.78-27.83 (7.5% to 7.7% slower at 32K for 2.35× the KV tokens). Top-100 KLD
-against BF16 KV is 0.0036 nats per cached position for `k8v4` and 0.0037 for `4bit_nc`, inside the 0.0033 that two BF16-KV boots
+against BF16 KV is 0.0035 nats per cached position for `k8v4` and 0.0036 for `4bit_nc`, inside the 0.0033 that two BF16-KV boots
 already differ by, so KLD cannot tell compressed KV from a reboot on this model; the cross-boot variation needs no TurboQuant
 (`DNR-054`). On two B70s (TP2) single-request decode is 1.50× to 1.66× one card, and `k8v4` holds 1,007,184 tokens
 with served PPL at cached positions +0.08% [−0.06%, +0.23%].

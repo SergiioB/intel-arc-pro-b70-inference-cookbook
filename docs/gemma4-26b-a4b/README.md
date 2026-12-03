@@ -42,7 +42,7 @@ After upgrading from `0.4.x`, clear the vLLM compile cache once (`VLLM_CACHE_ROO
 R4 now passes on one card and R6 is partial only because an unrelated, idle vLLM server stayed on the other card ([gate record](../../results/gemma4-26b-a4b/hf-int4-g16-v050-fullmeasure-20261203/README.md)).
 
 - **Model-card sampled rates, interleaved `BF16 -> k8v4 -> BF16 -> 4bit_nc -> BF16`, with telemetry.** `k8v4` decodes 64.81 tok/s at 32K against 39.08 to 39.13 for the three BF16-KV boots (1.66×), and 11% slower at depth 0. The card stays below the 230 W cap at about 2.7 GHz in every arm.
-- **Mean and tail KLD against BF16 KV.** 0.0238 nats per cached position for `k8v4` (p99.9 4.18) and 0.0210 for `4bit_nc`. Both show 0.0144 at positions that never read the cache, so most of the drift is the attention backend, not the KV format; the tail sits at chat-segment starts of the test rows.
+- **Mean and tail KLD against BF16 KV.** 0.0236 nats per cached position for `k8v4` (p99.9 4.07) and 0.0210 for `4bit_nc`. Both show 0.0143 at positions that never read the cache, so most of the drift is the attention backend, not the KV format; the tail sits at chat-segment starts of the test rows.
 - **Two B70s.** TP2 with expert parallelism serves and halves 32K prefill time with BF16 KV (361 against 178 tok/s), but adds only 3% to 14% to single-request decode. `k8v4` under TP2 misses the 1% PPL gate on its CI; use one card for `k8v4` until a repeat pair says otherwise.
 
 ## What changed on 2026-12-02 (`v0.5.0`, candidate)
