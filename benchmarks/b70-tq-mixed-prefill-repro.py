@@ -71,9 +71,13 @@ def build(tok, needle_idx):
     return code, f, a, bm, bc
 
 
-def inner(args):
-    from vllm import LLM, SamplingParams
-    from vllm.inputs import TokensPrompt
+# Runs inside the pinned image, which has vLLM; this file itself stays stdlib-only.
+INNER = ("import sys, importlib.util; from vllm import LLM, SamplingParams; from vllm.inputs import TokensPrompt; "
+         "s = importlib.util.spec_from_file_location('repro', '/repro.py'); r = importlib.util.module_from_spec(s); "
+         "s.loader.exec_module(r); r.inner(r.parse(sys.argv[1:]), LLM, SamplingParams, TokensPrompt)")
+
+
+def inner(args, LLM, SamplingParams, TokensPrompt):
     llm = LLM(model="/model", max_model_len=4096, max_num_batched_tokens=BUDGET, max_num_seqs=4,
               enable_prefix_caching=False, enable_chunked_prefill=True, kv_cache_dtype=args.kv,
               gpu_memory_utilization=0.85, trust_remote_code=True)
@@ -110,7 +114,7 @@ def host(args):
                                "TRITON_CACHE_DIR": "/cache/triton", **env}.items() for x in ("-e", f"{k}={v}")]
         inner_cmd = ("set -o pipefail; cp -r /plugin_ro /tmp/plugin_src && "
                      "pip install --no-deps --no-build-isolation -e /tmp/plugin_src >/tmp/pip.log 2>&1 && "
-                     f"python3 /repro.py --inner --kv {kv} --needles {args.needles} --result /out/{arm}.json")
+                     f"python3 -c \"{INNER}\" --kv {kv} --needles {args.needles} --result /out/{arm}.json")
         cmd = (["docker", "run", "--rm", "--name", f"tq-repro-{arm}", "--group-add", "video", "--group-add", "render",
                 "--ipc=host", "--network", "none"] + devs + envs
                + ["-v", f"{args.plugin}:/plugin_ro:ro", "-v", f"{args.model}:/model:ro", "-v", f"{args.cache}:/cache",
@@ -133,16 +137,17 @@ def host(args):
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
 
 
-def main():
+def parse(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--inner", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--kv"); ap.add_argument("--result")
     ap.add_argument("--plugin"); ap.add_argument("--model"); ap.add_argument("--out"); ap.add_argument("--cache")
     ap.add_argument("--device", action="append", default=[])
     ap.add_argument("--needles", type=int, default=8)
-    args = ap.parse_args()
-    if args.inner:
-        return inner(args)
+    return ap.parse_args(argv)
+
+
+def main():
+    args = parse()
     missing = [k for k in ("plugin", "model", "out", "cache") if not getattr(args, k)]
     if missing or not args.device:
         sys.exit(f"missing: {missing + ([] if args.device else ['device'])}")
