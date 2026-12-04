@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "source": {
     "repository": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook",
     "branch": "master"
@@ -7191,6 +7191,143 @@
       "evidence": {
         "commit": "db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/db5061015bf5e4d2cb9a46f0b5debdbc5e1785e4/results/nanbeige43-33b/hf-int4-g16-v050-fullmeasure-20261203/README.md"
+      }
+    },
+    {
+      "id": "qwen4-35a3-xeserve-v031-xebit4-1xb70-20261204",
+      "kind": "benchmark",
+      "title": "Qwen4-35B-A3B XeBit4 on xe-serve v0.3.1 (1x B70, official normal sampling, 80K NIAH 3/3)",
+      "summary": "One B70 (230 W): official normal sampling (T=1.0, top_p=0.95, top_k=20) serial decode 143.1 tok/s (--mtp-k 0), MTP-1 decode 186.1 tok/s (--mtp-k 1); 79,789-token 3-code NIAH 3/3 at 4,576.2 tok/s prefill and 162.3 tok/s decode (ocloc 26.05 AOT; 4,465.9 / 165.1 tok/s on ocloc 26.44 --force-spirv); 3x fresh-boot greedy determinism 3/3.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-04",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.3.1 (c39b59e46ad609b0f6b6abf2098d22cf4ec77362), Level Zero native Xe2 AOT/SPIR-V (0 spills on ocloc 26.05 and 26.44)"
+      },
+      "model": {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "revision": "849378c8db0d4537b7c6731738147378729d8920",
+        "artifact": "https://huggingface.co/SergiioB/Qwen4-35B-A3B-XeBit4 (rev c68d85ede2c1c8040e779cd5d51037e5a95aa43c)",
+        "quantization": "XeBit4 (GPTQ-G16, HadAutoNoPerm, xebit_qwen4/1) + runtime INT8 HC/lm_head + host PLE n-gram table",
+        "speculation": "native MTP-1 (--mtp-k 1) against same-session serial control (--mtp-k 0)"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 79789,
+        "output_tokens": 256,
+        "context_limit_tokens": 81920,
+        "kv_cache": "bf16",
+        "cache": "disabled",
+        "note": "--prefill-chunk 2048; short-prompt serial control 143.1 tok/s and MTP-1 186.1 tok/s; prompt_tokens reflects the 79,789-token 3-code NIAH cell (3/3 exact recall, 4,576.2 tok/s prefill, 162.3 tok/s decode)"
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "note": "Official normal sampling (T=1.0, top_p=0.95, top_k=20) with full-vocab top-K coverage (V=248,320)"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_serial_k0",
+          "value": 143.1,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_mtp1",
+          "value": 186.1,
+          "unit": "tok/s"
+        },
+        {
+          "name": "prefill_tok_s_80k_niah",
+          "value": 4576.2,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_80k_niah",
+          "value": 162.3,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "single-observation",
+        "samples": 1
+      },
+      "evidence": {
+        "commit": "a03e45aaf41c357dcad8228da5bb2cddd537f835",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/a03e45aaf41c357dcad8228da5bb2cddd537f835/results/qwen4-35a3/xeserve-v031-20261204/README.md"
+      }
+    },
+    {
+      "id": "qwen4-35a3-xeserve-v031-xebit4-2xb70-tp2-20261204",
+      "kind": "benchmark",
+      "title": "Qwen4-35B-A3B XeBit4 on xe-serve v0.3.1 (2x B70 --tp 2, official normal sampling, 16K prefill)",
+      "summary": "Two B70s (--tp 2, 230 W each): official normal sampling (T=1.0, top_p=0.95, top_k=20) serial decode 172.9 tok/s (--mtp-k 0), MTP-1 decode 236.8 tok/s (--mtp-k 1; 241.9-246.6 tok/s sustained on live CLI game generation); 16K cold prefill 6,578 tok/s with T1 sequence-parallel HC (bit-exact).",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-04",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 2,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.3.1 (c39b59e46ad609b0f6b6abf2098d22cf4ec77362), Level Zero native Xe2 TP=2 (D2 fused AR + T1 sequence-parallel HC)"
+      },
+      "model": {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "revision": "849378c8db0d4537b7c6731738147378729d8920",
+        "artifact": "https://huggingface.co/SergiioB/Qwen4-35B-A3B-XeBit4 (rev c68d85ede2c1c8040e779cd5d51037e5a95aa43c)",
+        "quantization": "XeBit4 (GPTQ-G16, HadAutoNoPerm, xebit_qwen4/1) + runtime INT8 HC/lm_head + host PLE n-gram table",
+        "speculation": "native MTP-1 (--mtp-k 1) against same-session serial control (--mtp-k 0)"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 16384,
+        "output_tokens": 256,
+        "context_limit_tokens": 32768,
+        "kv_cache": "bf16",
+        "cache": "disabled",
+        "note": "--tp 2 --prefill-chunk 2048; short-prompt serial control 172.9 tok/s and MTP-1 236.8 tok/s; prompt_tokens reflects the 16K cold prefill cell (6,578 tok/s with T1 sequence-parallel HC)"
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "note": "Official normal sampling (T=1.0, top_p=0.95, top_k=20) with full-vocab top-K coverage (V=248,320)"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_serial_k0",
+          "value": 172.9,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_mtp1",
+          "value": 236.8,
+          "unit": "tok/s"
+        },
+        {
+          "name": "prefill_tok_s_16k",
+          "value": 6578.0,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "single-observation",
+        "samples": 1
+      },
+      "evidence": {
+        "commit": "a03e45aaf41c357dcad8228da5bb2cddd537f835",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/a03e45aaf41c357dcad8228da5bb2cddd537f835/results/qwen4-35a3/xeserve-v031-20261204/README.md"
       }
     }
   ]
