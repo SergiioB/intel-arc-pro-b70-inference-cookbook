@@ -17,6 +17,7 @@ then apply **only** that row’s “Apply” list. The last column is a
 
 | Family | Image digest | Apply, in this order | Never apply on this family |
 |---|---|---|---|
+| Qwen4-35B-A3B INT4 W4A16 (Twu31, vLLM route) | base `…2388b13639e1…`, then a **local build** | `patches/qwen4-exp-7c02656e8b.patch` inside `/vllm-workspace` (`patch -p1`), transformers `dab8c6c` at image build, copy `qwen4_exp` into `/opt/venv/lib/python3.14/site-packages/vllm/models/`. Recipe: [QWEN4-MOE-VLLM-XPU.md](qwen4-35a3/QWEN4-MOE-VLLM-XPU.md). | Qwen3.6/3.8 MTP pair, Nemotron grouped-topk/SSU, Ornith DraftINT4, FP8 TP2 stack. |
 | Qwen3.6 Pi / dense 27B | `…2c427ef477da…` | Qwen MTP: `patch_mtp_nightly.py` then `patch_mtp_boundary.py` | Nemotron grouped-topk / SSU (Nemotron-only) |
 | Nemotron-3.5-Lightning DFlash | `…1da0a9548545…` | Nemotron: `patch_xpu_grouped_topk_native_v2.py` then SSU B8/W4 | Qwen MTP patches (Qwen-only) |
 | Qwen3.8-27B EXL3 (exl3xpu engine), single B70 — **primary route** | `ghcr.io/0xsero/exl3xpu@…21412bdd7535…` | No local patches — plugin baked in. Launch `serve.py models/qwen3.8-27b-exl3-4.00bpw --gpu 0 --model-path <dir> --set vllm.gpu_memory_utilization=0.90`; requires an isolated dockerd on a big disk. [Recipe](qwen38-27b/EXL3-XPU.md). | All vLLM-XPU patch lists (different engine build). bf16 KV (fp8 only). gmu ≥0.965 on a dirty card. |

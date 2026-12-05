@@ -1,0 +1,59 @@
+{
+ "label": "qwen4-35a3-single-session-20261205",
+ "tier": "self-reported-single-session",
+ "note": "Not an n=5 campaign. Two decode runs plus one prefill observation on one card. Do not add to the n=5 catalog.",
+ "hardware": {
+  "gpu": "Intel Arc Pro B70",
+  "gpu_count": 1,
+  "vram_gib": 32,
+  "host_ram_gib": 62,
+  "os": "Arch Linux",
+  "kernel": "7.3.7",
+  "docker": "29.10.1"
+ },
+ "engine": {
+  "name": "vllm",
+  "version": "0.35.0rc1.dev208+g9bf392079",
+  "image": "local build qwen4-vllm:7c02656e8b",
+  "base_digest": "sha256:2388b13639e10c7f0d754f79cebedabd2d9b36a788373fdba761bda0976a3ac3",
+  "patch": "vllm-project/vllm#71939 @ afierka-intel/vllm 7c02656e8b (filtered to vllm/models/qwen4_exp)",
+  "transformers": "dab8c6c8b156ba65ec42a8f31ec7e64ff31d9a39"
+ },
+ "model": {
+  "id": "Twu31/Qwen4-35B-A3B-INT4-W4A16-LowLatency",
+  "revision": "5adb0e01e6f878e138f7fed72e864ba0e74b0733",
+  "quantization": "W4A16 GPTQ, FP8 n-gram table",
+  "overlay": "config.json renamed to qwen4_exp / Qwen4ExpForConditionalGeneration"
+ },
+ "runtime": {
+  "context_limit_tokens": 153600,
+  "gpu_memory_utilization": 0.93,
+  "max_num_seqs": 2,
+  "max_num_batched_tokens": 8192,
+  "cache": "prefix caching on (default)",
+  "speculation": "MTP depth 2",
+  "kv_cache_tokens": 197889,
+  "model_memory_gib": 20.67,
+  "host_ngram_table_gib": 19.07,
+  "startup_seconds": 175
+ },
+ "workload": {
+  "prompt_tokens": 40,
+  "output_tokens": 400,
+  "sampling": "greedy",
+  "thinking": false
+ },
+ "runs": [
+  {"mode": "mtp2", "decode_tps": 112.2, "acceptance_length": 2.13},
+  {"mode": "mtp2", "decode_tps": 113.9, "acceptance_length": 2.24},
+  {"mode": "mtp2", "prompt": "DRAM refresh", "decode_tps": 100.6},
+  {"mode": "no-spec", "decode_tps": 74.0, "note": "earlier run on the same card"},
+  {"mode": "mtp1", "decode_tps": 108.3, "acceptance_length": 1.82},
+  {"mode": "mtp3", "decode_tps": 107.0, "acceptance_length": 2.03}
+ ],
+ "prefill": {
+  "prompt_tokens": 31006,
+  "engine_log_tps": 3100.2
+ },
+ "tool_calls": "verified with the qwen3_xml parser"
+}

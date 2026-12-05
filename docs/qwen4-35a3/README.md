@@ -1,6 +1,8 @@
-# Qwen4-35B-A3B on Intel Arc Pro B70 (`xe-serve v0.3.1`)
+# Qwen4-35B-A3B on Intel Arc Pro B70
 
 This directory is the family hub for `Qwen/Qwen4-35B-A3B` (`849378c8db0d4537b7c6731738147378729d8920`) on `1×` and `2× Intel Arc Pro B70` (32 GB, `bmg_g31`, 230 W) using the standalone C++20 / Intel Level Zero inference engine **[`SergiioB/xe-serve`](https://github.com/SergiioB/xe-serve)** (`v0.3.1`, commit `c39b59e46ad609b0f6b6abf2098d22cf4ec77362`).
+
+A second route runs the `Twu31` W4A16 checkpoint on **vLLM XPU**. It is slower than the XeBit4 route but gives a standard OpenAI vLLM server with a 153,600-token context and tool calls. Recipe: [QWEN4-MOE-VLLM-XPU.md](QWEN4-MOE-VLLM-XPU.md).
 
 ## Choose a route
 
@@ -9,6 +11,7 @@ This directory is the family hub for `Qwen/Qwen4-35B-A3B` (`849378c8db0d4537b7c6
 | **Current (`v0.3.1`, `2026-12-04`):** `xe-serve v0.3.1` + `XeBit4` (`GPTQ-G16`, `HadAutoNoPerm`, `--mtp-k 1`) | One B70 (230 W) | [`SergiioB/Qwen4-35B-A3B-XeBit4`](https://huggingface.co/SergiioB/Qwen4-35B-A3B-XeBit4) (`20.08 GiB` safetensors, `~18.1 GiB` VRAM; WT2 PPL `7.3060` vs BF16 `7.3107`). Official normal sampling (`T=1.0, top_p=0.95, top_k=20`): **`143.1 tok/s`** serial (`K=0`), **`186.1 tok/s`** MTP-1 (`K=1`), **`79,789`-tok 3-code NIAH `3/3`** at **`4,576.2 tok/s`** prefill / **`162.3 tok/s`** decode. Works on 8–16 GB RAM hosts via `--ngram-residency auto` (`~4.15 GiB` RSS). | Catalog record `qwen4-35a3-xeserve-v031-xebit4-1xb70-20261204`, [`xe-serve v0.3.1`](https://github.com/SergiioB/xe-serve/releases/tag/v0.3.1) |
 | **Current (`v0.3.1`, `2026-12-04`):** `xe-serve v0.3.1 --tp 2` + `XeBit4` (`--mtp-k 1`) | Two B70s (230 W each) | Same [`SergiioB/Qwen4-35B-A3B-XeBit4`](https://huggingface.co/SergiioB/Qwen4-35B-A3B-XeBit4) (`~9.9–10.4 GiB/GPU`). Official normal sampling (`T=1.0, top_p=0.95, top_k=20`): **`172.9 tok/s`** serial (`K=0`), **`236.8 tok/s`** MTP-1 (`K=1`; `241.9–246.6 tok/s` sustained in live game generation), **`6,578 tok/s`** 16K prefill (`T1` sequence-parallel HC). | Catalog record `qwen4-35a3-xeserve-v031-xebit4-2xb70-tp2-20261204`, [`xe-serve v0.3.1`](https://github.com/SergiioB/xe-serve/releases/tag/v0.3.1) |
 | Smaller-VRAM tiers (`XeBit3.6m`, `XeBit3`) + optional half-size PLE table (`LM4`) | One or two B70s (or `24 GB` Arc cards) | [`XeBit3.6m`](https://huggingface.co/SergiioB/Qwen4-35B-A3B-XeBit3.6m) (`17.49 GiB`, WT2 PPL `7.3968`), [`XeBit3`](https://huggingface.co/SergiioB/Qwen4-35B-A3B-XeBit3) (`16.24 GiB`, WT2 PPL `7.4219`), and optional 4-bit Lloyd-Max PLE table [`SergiioB/Qwen4-35B-A3B-PLE-Table`](https://huggingface.co/SergiioB/Qwen4-35B-A3B-PLE-Table) (`9.54 GiB` vs `19.37 GiB` INT8, `20.09 dB` SNR). | [HF PLE Table](https://huggingface.co/SergiioB/Qwen4-35B-A3B-PLE-Table) |
+| **vLLM XPU route:** local build from PR [#71939](https://github.com/vllm-project/vllm/pull/71939) commit `7c02656e8b` + [`Twu31/Qwen4-35B-A3B-INT4-W4A16-LowLatency`](https://huggingface.co/Twu31/Qwen4-35B-A3B-INT4-W4A16-LowLatency) | One B70 (32 GB) | Standard vLLM OpenAI server, 153,600 context, MTP2, tool calls. Single-session: ~113 tok/s decode, ~3.1k tok/s prefill. | [QWEN4-MOE-VLLM-XPU.md](QWEN4-MOE-VLLM-XPU.md) |
 
 ## Measured shape to quote (`2026-12-04`, `xe-serve v0.3.1`)
 
