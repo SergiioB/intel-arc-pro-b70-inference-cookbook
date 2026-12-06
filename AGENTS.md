@@ -78,3 +78,7 @@ Another agent can:
 3. reproduce it without private context;
 4. trace every public number to a stable record and commit-pinned evidence;
 5. run deterministic validation and get the same result.
+
+## Community
+
+- **Discord:** https://discord.gg/VvJ5urCfva (discussion, support, and native Intel Arc benchmarks for `xe-serve` and this cookbook).

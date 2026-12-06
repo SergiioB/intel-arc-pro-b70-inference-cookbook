@@ -1,5 +1,7 @@
 # Intel Arc Pro B70 Inference Cookbook
 
+> **Community:** Join the [`xe-serve` & Intel Arc Discord](https://discord.gg/VvJ5urCfva) to share setups, native benchmarks, and questions.
+
 Pinned vLLM XPU, llama.cpp SYCL and EXL3-XPU recipes, failure notes, and measurement records for Intel Arc Pro B60/B70. Every published benchmark row carries its exact workload, a commit-pinned evidence link, and — for routes that decode with a drafter — whether the drafter changes the model's greedy answer. Start with [what worked, what did not, and what to test next](docs/WHAT-WORKED.md). For a first local run, use [START.md](START.md).
 
 ## Pick one path
