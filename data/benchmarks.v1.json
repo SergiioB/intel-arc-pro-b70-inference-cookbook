@@ -7329,6 +7329,80 @@
         "commit": "a03e45aaf41c357dcad8228da5bb2cddd537f835",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/a03e45aaf41c357dcad8228da5bb2cddd537f835/results/qwen4-35a3/xeserve-v031-20261204/README.md"
       }
+    },
+    {
+      "id": "qwen4-35a3-xeserve-v0171-exl3-4bpw-1xb70-20261220",
+      "kind": "benchmark",
+      "title": "Qwen4-35B-A3B Heretic-Abliterated EXL3 4.0bpw on xe-serve v0.17.1 (1x B70, DFlash-2 k=7, baked pi-LoRA)",
+      "summary": "One B70 (230 W), xe-serve v0.17.1 stock, catonooka/Qwen4-35B-A3B-Heretic-Abliterated-EXL3-4.0bpw (4.08bpw avg, 6bpw attention), Glimpse DFlash-2 k=7, KV int8, XE_NGRAM_CACHE_MB=4096 (+7-10% aggregate decode vs 256 MiB default). Short-code bench (bench_v0150.py code arm, 32-token prompt, n=7 x 256 tok, C1, client median, model-card sampling): baked pi-LoRA 359.7 tok/s median (best 437.9); same-session runtime-LoRA ref 251.4; no-LoRA cache4096 tuning 387.1. Depth sweep (separate session, prose/code): decode holds 231-342 tok/s from 2K to 128K; prefill ~7-15k tok/s; TTFT 0.2-9 s; C4 aggregate 237.5 vs 395.4 single-stream. Runtime --lora costs ~16% median (disables fused QSA/GDN); offline baking is a fresh 6bpw requantization (~4-5% RMS vs 0.07-0.16% LoRA delta) with only qualitative greedy match; cross-run variance large; provisional evidence.",
+      "evidence_status": "provisional",
+      "measured_at": "2026-12-20",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.17.1 (a22781f21b5a1226cb40433d5a11902b2df52705), stock kernel pack, no local patches; v0.18.0 adds no Qwen4 decode changes"
+      },
+      "model": {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "revision": "849378c8db0d4537b7c6731738147378729d8920",
+        "artifact": "https://huggingface.co/catonooka/Qwen4-35B-A3B-Heretic-Abliterated-EXL3-4.0bpw",
+        "quantization": "EXL3 mul1, 4.08 bpw average (attention q/k/v/o 6 bpw) + base-derived INT8 row128 PLE n-gram table + optional harness-hub pi-adapted LoRA baked offline",
+        "speculation": "Glimpse-Qwen4-35B-A3B DFlash-2 (--dflash-k 7, adaptive-K)"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 32,
+        "output_tokens": 256,
+        "context_limit_tokens": 262144,
+        "kv_cache": "int8",
+        "cache": "warm",
+        "note": "bench_v0150.py code arm, 1 warmup + 7 measured requests; prompt_tokens verified with /tokenize; decode timing excludes TTFT. Same-session runtime-LoRA control included; depth sweep runs in a separate session."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "note": "Model-card normal sampling; greedy used only for qualitative baked-vs-runtime parity probes"
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_baked_lora_median",
+          "value": 359.7,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_baked_lora_best",
+          "value": 437.9,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_runtime_lora_same_session_median",
+          "value": 251.4,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_no_lora_cache4096_median",
+          "value": 387.1,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 7
+      },
+      "spec_parity": {
+        "status": "unmeasured"
+      },
+      "evidence": {
+        "commit": "635f38f567d74a95e91dd65c69d0821426bf541c",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/635f38f567d74a95e91dd65c69d0821426bf541c/results/qwen4-35a3/xeserve-v0171-exl3-4bpw-20261220/README.md"
+      }
     }
   ]
 }
