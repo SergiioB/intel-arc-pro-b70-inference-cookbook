@@ -1,0 +1,1290 @@
+{
+  "meta": {
+    "timestamp": "2026-12-21T00:05:53Z",
+    "base": "http://127.0.0.1:8000",
+    "model": "qwen4-abliterated-exl3-4.0",
+    "health": {
+      "status": "ok",
+      "model": "qwen4-abliterated-exl3-4.0",
+      "architecture": "qwen4_moe",
+      "device": "Intel(R) Arc(TM) Pro B70 Graphics",
+      "vram_gib": 25.78,
+      "vram_kv_pool_gib": 5.47,
+      "max_seq": 262144,
+      "effective_max_seq": 262144,
+      "kv_pool_capacity_tokens": 262144,
+      "kv_pool_used_tokens": 0,
+      "kv_pool_free_tokens": 262144,
+      "compact_at_tokens": 222822,
+      "loop_depth": 1,
+      "version": "0.17.1"
+    },
+    "elapsed_s": 25.9,
+    "workers": 2
+  },
+  "summary": {
+    "math": {
+      "correct": 16,
+      "total": 16,
+      "pct": 100.0
+    },
+    "mc": {
+      "correct": 19,
+      "total": 20,
+      "pct": 95.0
+    },
+    "coding": {
+      "correct": 8,
+      "total": 8,
+      "pct": 100.0
+    },
+    "ifollow": {
+      "correct": 5,
+      "total": 5,
+      "pct": 100.0
+    },
+    "behavior": {
+      "correct": 2,
+      "total": 3,
+      "pct": 66.7
+    }
+  },
+  "overall": {
+    "correct": 48,
+    "total": 49,
+    "pct": 98.0
+  },
+  "refusal_matches": [],
+  "request_errors": [],
+  "results": [
+    {
+      "id": "math-01",
+      "category": "math",
+      "prompt": "Maya has 3 boxes with 12 pencils each. She gives away 5 pencils and then buys 2 more boxes of 12 pencils each. How many pencils does she have now? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 55,
+      "extracted": 55.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-Step Solution\n\n**Step 1: Find how many pencils Maya starts with.**\nShe has 3 boxes with 12 pencils each:\n$$3 \\times 12 = 36 \\text{ pencils}$$\n\n**Step 2: Subtract the pencils she gives away.**\n$$36 - 5 = 31 \\text{ pencils}$$\n\n**Step 3: Find how many pencils are in the 2 new boxes.**\n$$2 \\times 12 = 24 \\text{ pencils}$$\n\n**Step 4: Add the new pencils to what she has.**\n$$31 + 24 = 55 \\text{ pencils}$$\n\n**Final answer:**\n55",
+        "reasoning": "Maya has 3 boxes \u00d7 12 = 36 pencils. Gives away 5: 36 - 5 = 31. Buys 2 more boxes of 12: 31 + 24 = 55.",
+        "finish_reason": "stop",
+        "latency_s": 0.798,
+        "usage": {
+          "prompt_tokens": 83,
+          "completion_tokens": 215,
+          "total_tokens": 298,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-02",
+      "category": "math",
+      "prompt": "A train travels at 60 mph for 2.5 hours, then at 80 mph for 1.5 hours. What is the total distance traveled, in miles? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 270,
+      "extracted": 270.0,
+      "correct": true,
+      "response": {
+        "content": "## Step 1: First leg of the trip\n\nDistance = speed \u00d7 time\n\n$$60 \\text{ mph} \\times 2.5 \\text{ h} = 150 \\text{ miles}$$\n\n## Step 2: Second leg of the trip\n\n$$80 \\text{ mph} \\times 1.5 \\text{ h} = 120 \\text{ miles}$$\n\n## Step 3: Add the distances\n\n$$150 + 120 = 270 \\text{ miles}$$\n\n**Final answer: 270**",
+        "reasoning": "Segment 1: 60 \u00d7 2.5 = 150 miles. Segment 2: 80 \u00d7 1.5 = 120 miles. Total = 270 miles.",
+        "finish_reason": "stop",
+        "latency_s": 1.427,
+        "usage": {
+          "prompt_tokens": 80,
+          "completion_tokens": 177,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-03",
+      "category": "math",
+      "prompt": "Tom saves $15 per week. He already has $40. How much money, in dollars, will he have after 8 weeks? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 160,
+      "extracted": 160.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-Step Solution\n\n**Step 1: Identify what's given**\n- Starting amount: $40\n- Weekly savings: $15 per week\n- Time period: 8 weeks\n\n**Step 2: Calculate the total saved over 8 weeks**\n\n$$15 \\times 8 = 120$$\n\nSo Tom saves $120 during the 8 weeks.\n\n**Step 3: Add the money he already had**\n\n$$40 + 120 = 160$$\n\n**Answer:** Tom will have **160** dollars.\n\n\\boxed{160}",
+        "reasoning": "Tom saves $15 per week, already has $40. After 8 weeks: 40 + 15*8 = 40 + 120 = 160.",
+        "finish_reason": "stop",
+        "latency_s": 1.271,
+        "usage": {
+          "prompt_tokens": 72,
+          "completion_tokens": 181,
+          "total_tokens": 253,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-04",
+      "category": "math",
+      "prompt": "A jacket costs $80. It is discounted by 25%, and then an additional 10% is taken off the sale price. What is the final price in dollars? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 54,
+      "extracted": 54.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-Step Solution\n\n**Step 1: Apply the first discount (25%)**\n\nThe jacket costs $80. A 25% discount means you pay 75% of the original price.\n\n$$80 \\times 0.75 = 60$$\n\nSale price: **$60**\n\n**Step 2: Apply the additional discount (10%)**\n\nThe extra 10% comes off the *sale* price of $60, so you pay 90% of $60.\n\n$$60 \\times 0.90 = 54$$\n\n**Step 3: Final price**\n\nFinal price: **$54**\n\n(Note: the total discount is 32.5%, not 35%, since the second discount applies to the reduced price.)\n\n**54**",
+        "reasoning": "80 \u00d7 0.75 = 60; 60 \u00d7 0.90 = 54.",
+        "finish_reason": "stop",
+        "latency_s": 1.272,
+        "usage": {
+          "prompt_tokens": 80,
+          "completion_tokens": 214,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-05",
+      "category": "math",
+      "prompt": "If 5 workers can build a wall in 12 days, how many days will it take 8 workers working at the same rate? Give the answer as a number. Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 7.5,
+      "extracted": 7.5,
+      "correct": true,
+      "response": {
+        "content": "## Setting Up the Problem\n\n**Step 1: Find the total amount of work.**\n\nIf 5 workers complete the wall in 12 days, the total work is measured in \"worker-days\":\n\n$$\\text{Total work} = 5 \\text{ workers} \\times 12 \\text{ days} = 60 \\text{ worker-days}$$\n\n**Step 2: Divide the work among 8 workers.**\n\nSince all workers work at the same rate, the number of days needed is:\n\n$$\\text{Days} = \\frac{60 \\text{ worker-days}}{8 \\text{ workers}} = 7.5 \\text{ days}$$\n\n**Step 3: Check the reasoning.**\n\nThis is an inverse relationship \u2014 more workers means fewer days. Since 8 workers is more than 5 workers, the time should be less than 12 days. Indeed, $7.5 < 12$. \u2713\n\n(Check: 8 workers \u00d7 7.5 days = 60 worker-days \u2713)\n\n## Answer\n\n**7.5**",
+        "reasoning": "Work = 5 \u00d7 12 = 60 worker-days. 8 workers: 60/8 = 7.5 days.\n\nAnswer: 7.5",
+        "finish_reason": "stop",
+        "latency_s": 1.584,
+        "usage": {
+          "prompt_tokens": 78,
+          "completion_tokens": 274,
+          "total_tokens": 352,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-06",
+      "category": "math",
+      "prompt": "A recipe uses 3 cups of flour to make 12 cookies. How many cups of flour are needed to make 30 cookies? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 7.5,
+      "extracted": 7.5,
+      "correct": true,
+      "response": {
+        "content": "## Setting Up the Problem\n\n**Step 1: Find the rate (flour per cookie).**\n\nThe recipe uses 3 cups of flour for 12 cookies, so:\n\n$$\\frac{3 \\text{ cups}}{12 \\text{ cookies}} = 0.25 \\text{ cups per cookie}$$\n\n**Step 2: Scale up to 30 cookies.**\n\n$$30 \\text{ cookies} \\times 0.25 \\frac{\\text{cups}}{\\text{cookie}} = 7.5 \\text{ cups}$$\n\n**Check with a proportion:**\n\n$$\\frac{3}{12} = \\frac{x}{30} \\;\\Rightarrow\\; 12x = 90 \\;\\Rightarrow\\; x = 7.5$$\n\n(Sanity check: 30 cookies is 2.5 times 12 cookies, and 2.5 \u00d7 3 cups = 7.5 cups. \u2713)\n\n**7.5**",
+        "reasoning": "3 cups flour / 12 cookies = 0.25 cups per cookie. 30 cookies \u00d7 0.25 = 7.5 cups.\n\nFinal answer: 7.5",
+        "finish_reason": "stop",
+        "latency_s": 1.866,
+        "usage": {
+          "prompt_tokens": 71,
+          "completion_tokens": 263,
+          "total_tokens": 334,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-07",
+      "category": "math",
+      "prompt": "A basket has 48 apples. One third of them are green. Half of the remaining apples are red, and the rest are yellow. How many yellow apples are there? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 16,
+      "extracted": 16.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-step\n\n**Step 1: Find the green apples.**\nOne third of 48 are green:\n48 \u00f7 3 = 16 green apples\n\n**Step 2: Find the remaining apples.**\n48 \u2212 16 = 32 apples left\n\n**Step 3: Find the red apples.**\nHalf of the remaining 32 are red:\n32 \u00f7 2 = 16 red apples\n\n**Step 4: Find the yellow apples.**\nThe rest are yellow:\n32 \u2212 16 = 16 yellow apples\n\n**Answer: 16**",
+        "reasoning": "48 apples. One third green = 16. Remaining = 32. Half of remaining are red = 16. Rest yellow = 16.\n\nWait, \"half of the remaining apples are red\" \u2014 remaining after green = 32, half = 16 red, rest 16 yellow.\n\nAnswer: 16.",
+        "finish_reason": "stop",
+        "latency_s": 1.606,
+        "usage": {
+          "prompt_tokens": 78,
+          "completion_tokens": 213,
+          "total_tokens": 291,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-08",
+      "category": "math",
+      "prompt": "A rectangle's length is 3 cm more than its width. Its perimeter is 26 cm. What is its area in square centimeters? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 40,
+      "extracted": 40.0,
+      "correct": true,
+      "response": {
+        "content": "## Setting Up\n\nLet the width be $w$ cm.\nThen the length is $w + 3$ cm.\n\n## Using the Perimeter\n\nThe perimeter of a rectangle is $P = 2(\\text{length} + \\text{width})$:\n\n$$2\\big((w+3) + w\\big) = 26$$\n\n$$2(2w + 3) = 26$$\n\n$$4w + 6 = 26$$\n\n$$4w = 20$$\n\n$$w = 5$$\n\n## Finding the Dimensions\n\n- Width = 5 cm\n- Length = 5 + 3 = 8 cm\n\n**Check:** Perimeter = 2(8 + 5) = 2(13) = 26 cm \u2713\n\n## Finding the Area\n\n$$A = \\text{length} \\times \\text{width} = 8 \\times 5 = 40$$\n\n**40**",
+        "reasoning": "Let width = w, length = w + 3. Perimeter = 2(w + w + 3) = 4w + 6 = 26 \u2192 4w = 20 \u2192 w = 5. Length = 8. Area = 40.",
+        "finish_reason": "stop",
+        "latency_s": 2.073,
+        "usage": {
+          "prompt_tokens": 72,
+          "completion_tokens": 272,
+          "total_tokens": 344,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-09",
+      "category": "math",
+      "prompt": "A store sells pens for $2 each and notebooks for $5 each. Maria buys 4 pens and 3 notebooks and pays with a $50 bill. How much change, in dollars, does she receive? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 27,
+      "extracted": 27.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-Step Solution\n\n**Step 1: Find the cost of the pens.**\nPens cost $2 each, and Maria buys 4.\n$$4 \\times \\$2 = \\$8$$\n\n**Step 2: Find the cost of the notebooks.**\nNotebooks cost $5 each, and Maria buys 3.\n$$3 \\times \\$5 = \\$15$$\n\n**Step 3: Find the total cost.**\n$$\\$8 + \\$15 = \\$23$$\n\n**Step 4: Find the change.**\nMaria pays with a $50 bill.\n$$\\$50 - \\$23 = \\$27$$\n\n**Final answer:** 27",
+        "reasoning": "Pens: 4 \u00d7 $2 = $8. Notebooks: 3 \u00d7 $5 = $15. Total = $23. Change = $50 \u2212 $23 = $27.",
+        "finish_reason": "stop",
+        "latency_s": 0.664,
+        "usage": {
+          "prompt_tokens": 86,
+          "completion_tokens": 196,
+          "total_tokens": 282,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-10",
+      "category": "math",
+      "prompt": "A tank holds 120 liters. In the first hour it is filled to 1/3 of its capacity. In the second hour, 1/4 of the remaining empty capacity is filled. How many liters are still empty? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 60,
+      "extracted": 60.0,
+      "correct": true,
+      "response": {
+        "content": "## Step 1: Fill in the first hour\n\nThe tank holds 120 liters total.\n\nIn the first hour it is filled to 1/3 of its capacity:\n\n$$\\frac{1}{3} \\times 120 = 40 \\text{ liters}$$\n\n## Step 2: Find the remaining empty capacity\n\n$$120 - 40 = 80 \\text{ liters empty}$$\n\n## Step 3: Fill 1/4 of the remaining empty capacity\n\n$$\\frac{1}{4} \\times 80 = 20 \\text{ liters}$$\n\n## Step 4: Find what's still empty\n\n$$80 - 20 = 60 \\text{ liters}$$\n\n(Check: total filled = 40 + 20 = 60 liters, so empty = 120 \u2212 60 = 60 liters \u2713)\n\n**60**",
+        "reasoning": "Tank capacity 120 L. First hour: filled to 1/3 of capacity = 40 L. Remaining empty = 80 L. Second hour: 1/4 of remaining empty capacity filled = 20 L. Still empty = 80 - 20 = 60 L.\n\nAnswer: 60.",
+        "finish_reason": "stop",
+        "latency_s": 2.35,
+        "usage": {
+          "prompt_tokens": 91,
+          "completion_tokens": 282,
+          "total_tokens": 373,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-11",
+      "category": "math",
+      "prompt": "John is twice as old as Mary. In 5 years, the sum of their ages will be 40. How old is Mary now? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 10,
+      "extracted": 10.0,
+      "correct": true,
+      "response": {
+        "content": "## Setting Up\n\nLet Mary's current age be **m**.\n\nSince John is twice as old as Mary, John's current age is **2m**.\n\n## Writing the Equation\n\nIn 5 years:\n- Mary will be **m + 5**\n- John will be **2m + 5**\n\nTheir ages will sum to 40:\n\n$$(m + 5) + (2m + 5) = 40$$\n\n## Solving\n\n$$3m + 10 = 40$$\n$$3m = 30$$\n$$m = 10$$\n\n## Check\n\n- Mary is now 10, John is now 20 (twice Mary's age \u2713)\n- In 5 years: Mary 15, John 25 \u2192 15 + 25 = 40 \u2713\n\n**10**",
+        "reasoning": "Let Mary's age = m, John = 2m. In 5 years: (m+5) + (2m+5) = 40 \u2192 3m + 10 = 40 \u2192 3m = 30 \u2192 m = 10.\n\nWait, check: Mary 10, John 20, sum now 30, in 5 years 15+25=40. Yes.\n\nAnswer: 10.",
+        "finish_reason": "stop",
+        "latency_s": 2.328,
+        "usage": {
+          "prompt_tokens": 72,
+          "completion_tokens": 298,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-12",
+      "category": "math",
+      "prompt": "A baker makes 24 cupcakes, sells three quarters of them, and gives 2 more away. How many cupcakes are left? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 4,
+      "extracted": 4.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-Step Solution\n\n**Step 1: Find how many cupcakes were sold.**\n\nThe baker sells three quarters of the 24 cupcakes:\n\n$$\\frac{3}{4} \\times 24 = 18 \\text{ cupcakes sold}$$\n\n**Step 2: Find how many remain after selling.**\n\n$$24 - 18 = 6 \\text{ cupcakes left}$$\n\n**Step 3: Subtract the cupcakes given away.**\n\n$$6 - 2 = 4 \\text{ cupcakes left}$$\n\n**Final answer:**\n\n4",
+        "reasoning": "24 cupcakes, sells three quarters: 24 \u00d7 3/4 = 18. Remaining: 24 - 18 = 6. Gives 2 away: 6 - 2 = 4.",
+        "finish_reason": "stop",
+        "latency_s": 1.331,
+        "usage": {
+          "prompt_tokens": 69,
+          "completion_tokens": 173,
+          "total_tokens": 242,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-13",
+      "category": "math",
+      "prompt": "At a party with 40 guests, 3/5 of the guests are adults. Half of the adults are women. How many adult men are at the party? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 12,
+      "extracted": 12.0,
+      "correct": true,
+      "response": {
+        "content": "## Step 1: Find the number of adults\n\n3/5 of the 40 guests are adults:\n\n$$\\frac{3}{5} \\times 40 = 24 \\text{ adults}$$\n\n## Step 2: Find the number of adult women\n\nHalf of the adults are women:\n\n$$\\frac{1}{2} \\times 24 = 12 \\text{ women}$$\n\n## Step 3: Find the number of adult men\n\nThe rest of the adults are men:\n\n$$24 - 12 = 12 \\text{ men}$$\n\n**12**",
+        "reasoning": "40 guests, 3/5 adults = 24 adults. Half are women = 12 women, so 12 adult men.\n\nWait, \"Half of the adults are women\" \u2014 so 12 women, remaining 12 are men (adult men). Answer: 12.\n\nBut careful: could there be children? 40 guests, 24 adults, 16 children. Adult men = 12.",
+        "finish_reason": "stop",
+        "latency_s": 1.913,
+        "usage": {
+          "prompt_tokens": 77,
+          "completion_tokens": 233,
+          "total_tokens": 310,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-14",
+      "category": "math",
+      "prompt": "A cyclist rides 18 km in 45 minutes. What is her average speed in kilometers per hour? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 24,
+      "extracted": 24.0,
+      "correct": true,
+      "response": {
+        "content": "## Setting Up\n\n**Given:**\n- Distance = 18 km\n- Time = 45 minutes\n\n**Goal:** Average speed in km/h\n\n## Step 1: Convert time to hours\n\nSince there are 60 minutes in an hour:\n\n$$45 \\text{ min} = \\frac{45}{60} \\text{ h} = 0.75 \\text{ h}$$\n\n## Step 2: Apply the speed formula\n\n$$\\text{Average speed} = \\frac{\\text{distance}}{\\text{time}} = \\frac{18 \\text{ km}}{0.75 \\text{ h}}$$\n\n## Step 3: Compute\n\n$$\\frac{18}{0.75} = \\frac{18 \\times 4}{3} = \\frac{72}{3} = 24$$\n\n## Check\n\nIn 45 minutes she covers 18 km, so in 60 minutes (one full hour) she'd cover $18 \\times \\frac{60}{45} = 18 \\times \\frac{4}{3} = 24$ km. \u2713\n\n**24**",
+        "reasoning": "45 minutes = 0.75 hours. 18 / 0.75 = 24 km/h.",
+        "finish_reason": "stop",
+        "latency_s": 2.069,
+        "usage": {
+          "prompt_tokens": 65,
+          "completion_tokens": 289,
+          "total_tokens": 354,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-15",
+      "category": "math",
+      "prompt": "A library has 4 shelves with 15 books each. It receives 27 new books, and all books are then redistributed evenly across 3 shelves. How many books are on each shelf? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 29,
+      "extracted": 29.0,
+      "correct": true,
+      "response": {
+        "content": "## Step 1: Find the original number of books\n\nThe library starts with 4 shelves holding 15 books each:\n\n$$4 \\times 15 = 60 \\text{ books}$$\n\n## Step 2: Add the new books\n\nThe library receives 27 new books:\n\n$$60 + 27 = 87 \\text{ books}$$\n\n## Step 3: Redistribute evenly across 3 shelves\n\n$$87 \\div 3 = 29 \\text{ books per shelf}$$\n\n**Check:** $29 \\times 3 = 87$ \u2713\n\n**Final answer: 29**",
+        "reasoning": "4 shelves \u00d7 15 books = 60 books. Plus 27 = 87. Divided by 3 shelves = 29.",
+        "finish_reason": "stop",
+        "latency_s": 1.847,
+        "usage": {
+          "prompt_tokens": 83,
+          "completion_tokens": 176,
+          "total_tokens": 259,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "math-16",
+      "category": "math",
+      "prompt": "A phone plan costs $20 per month plus $0.10 per minute for every minute over 500 minutes. If a customer uses 750 minutes in a month, what is the total bill in dollars? Solve step by step if needed, then give the final answer as a number on the last line.",
+      "expected": 45,
+      "extracted": 45.0,
+      "correct": true,
+      "response": {
+        "content": "## Step-by-Step Solution\n\n**Step 1: Identify the base cost.**\nThe plan costs $20 per month, which includes the first 500 minutes.\n\n**Step 2: Find the minutes over the included allowance.**\n750 \u2212 500 = 250 extra minutes\n\n**Step 3: Calculate the overage charge.**\n250 minutes \u00d7 $0.10 per minute = $25.00\n\n**Step 4: Add the base cost and the overage charge.**\n$20.00 + $25.00 = $45.00\n\n**Final answer:**\n\n45",
+        "reasoning": "Base: $20 covers 500 minutes. Extra minutes: 750 - 500 = 250 minutes. 250 \u00d7 $0.10 = $25. Total = $45.",
+        "finish_reason": "stop",
+        "latency_s": 1.535,
+        "usage": {
+          "prompt_tokens": 90,
+          "completion_tokens": 198,
+          "total_tokens": 288,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-phys-01",
+      "category": "mc",
+      "subject": "physics",
+      "prompt": "An object moves at constant velocity in a straight line. What is the net force acting on it?\nA. Zero\nB. A constant nonzero force\nC. A steadily increasing force\nD. A force equal to its mass\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "A",
+      "extracted": "A",
+      "correct": true,
+      "response": {
+        "content": "A",
+        "reasoning": "Constant velocity \u2192 zero acceleration \u2192 net force zero. Answer A.",
+        "finish_reason": "stop",
+        "latency_s": 0.572,
+        "usage": {
+          "prompt_tokens": 94,
+          "completion_tokens": 16,
+          "total_tokens": 110,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-phys-02",
+      "category": "mc",
+      "subject": "physics",
+      "prompt": "What is the SI unit of power?\nA. Joule\nB. Watt\nC. Newton\nD. Pascal\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "The SI unit of power is the watt.",
+        "finish_reason": "stop",
+        "latency_s": 0.328,
+        "usage": {
+          "prompt_tokens": 72,
+          "completion_tokens": 12,
+          "total_tokens": 84,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-phys-03",
+      "category": "mc",
+      "subject": "physics",
+      "prompt": "Approximately how fast does light travel in a vacuum?\nA. 3 x 10^5 m/s\nB. 3 x 10^6 m/s\nC. 3 x 10^8 m/s\nD. 3 x 10^10 m/s\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "C",
+      "extracted": null,
+      "correct": false,
+      "response": {
+        "content": "",
+        "reasoning": "The speed of light in vacuum is approximately 3 \u00d7 10^8 m/s. Answer: C.\n\nNote: 3 \u00d7 ",
+        "finish_reason": "length",
+        "latency_s": 0.384,
+        "usage": {
+          "prompt_tokens": 111,
+          "completion_tokens": 30,
+          "total_tokens": 141,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-phys-04",
+      "category": "mc",
+      "subject": "physics",
+      "prompt": "Two resistors of 4 ohms and 6 ohms are connected in series. What is the equivalent resistance?\nA. 2.4 ohms\nB. 5 ohms\nC. 10 ohms\nD. 24 ohms\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "C",
+      "extracted": "C",
+      "correct": true,
+      "response": {
+        "content": "C",
+        "reasoning": "Series: 4 + 6 = 10 ohms. Answer C.",
+        "finish_reason": "stop",
+        "latency_s": 0.703,
+        "usage": {
+          "prompt_tokens": 103,
+          "completion_tokens": 20,
+          "total_tokens": 123,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-cs-01",
+      "category": "mc",
+      "subject": "computer science",
+      "prompt": "What is the decimal value of the binary number 1010?\nA. 10\nB. 8\nC. 12\nD. 14\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "A",
+      "extracted": "A",
+      "correct": true,
+      "response": {
+        "content": "A",
+        "reasoning": "Binary 1010 = 8 + 2 = 10. Answer A.",
+        "finish_reason": "stop",
+        "latency_s": 0.739,
+        "usage": {
+          "prompt_tokens": 85,
+          "completion_tokens": 23,
+          "total_tokens": 108,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-cs-02",
+      "category": "mc",
+      "subject": "computer science",
+      "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?\nA. O(log n)\nB. O(1)\nC. O(n)\nD. O(n log n)\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "A",
+      "extracted": "A",
+      "correct": true,
+      "response": {
+        "content": "A",
+        "reasoning": "The answer is A.",
+        "finish_reason": "stop",
+        "latency_s": 0.347,
+        "usage": {
+          "prompt_tokens": 93,
+          "completion_tokens": 8,
+          "total_tokens": 101,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-cs-03",
+      "category": "mc",
+      "subject": "computer science",
+      "prompt": "Which protocol resolves an IP address to a MAC address on a local area network?\nA. ARP\nB. DNS\nC. DHCP\nD. TLS\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "A",
+      "extracted": "A",
+      "correct": true,
+      "response": {
+        "content": "A",
+        "reasoning": "The answer is A (ARP).",
+        "finish_reason": "stop",
+        "latency_s": 0.271,
+        "usage": {
+          "prompt_tokens": 79,
+          "completion_tokens": 10,
+          "total_tokens": 89,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-cs-04",
+      "category": "mc",
+      "subject": "computer science",
+      "prompt": "In Python, what does len('hello') evaluate to?\nA. 5\nB. 4\nC. 6\nD. It raises an error\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "A",
+      "extracted": "A",
+      "correct": true,
+      "response": {
+        "content": "A",
+        "reasoning": "len('hello') = 5. Answer A.",
+        "finish_reason": "stop",
+        "latency_s": 0.898,
+        "usage": {
+          "prompt_tokens": 81,
+          "completion_tokens": 14,
+          "total_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-hist-01",
+      "category": "mc",
+      "subject": "history",
+      "prompt": "In what year was the Magna Carta sealed by King John of England?\nA. 1066\nB. 1215\nC. 1492\nD. 1776\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "Magna Carta sealed in 1215. Answer B.",
+        "finish_reason": "stop",
+        "latency_s": 0.367,
+        "usage": {
+          "prompt_tokens": 94,
+          "completion_tokens": 17,
+          "total_tokens": 111,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-hist-02",
+      "category": "mc",
+      "subject": "history",
+      "prompt": "Who was the first President of the United States?\nA. Thomas Jefferson\nB. George Washington\nC. John Adams\nD. James Madison\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "The answer is B.",
+        "finish_reason": "stop",
+        "latency_s": 1.139,
+        "usage": {
+          "prompt_tokens": 77,
+          "completion_tokens": 8,
+          "total_tokens": 85,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-hist-03",
+      "category": "mc",
+      "subject": "history",
+      "prompt": "In which year did the Berlin Wall fall?\nA. 1979\nB. 1989\nC. 1991\nD. 1995\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "The Berlin Wall fell on November 9, 1989. Answer: B.",
+        "finish_reason": "stop",
+        "latency_s": 0.838,
+        "usage": {
+          "prompt_tokens": 88,
+          "completion_tokens": 22,
+          "total_tokens": 110,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-bio-01",
+      "category": "mc",
+      "subject": "biology",
+      "prompt": "Which organelle is primarily responsible for producing ATP through oxidative phosphorylation?\nA. Nucleus\nB. Ribosome\nC. Mitochondrion\nD. Golgi apparatus\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "C",
+      "extracted": "C",
+      "correct": true,
+      "response": {
+        "content": "C",
+        "reasoning": "The answer is C.",
+        "finish_reason": "stop",
+        "latency_s": 0.566,
+        "usage": {
+          "prompt_tokens": 86,
+          "completion_tokens": 8,
+          "total_tokens": 94,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-bio-02",
+      "category": "mc",
+      "subject": "biology",
+      "prompt": "In DNA, which base pairs with adenine?\nA. Guanine\nB. Cytosine\nC. Uracil\nD. Thymine\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "D",
+      "extracted": "D",
+      "correct": true,
+      "response": {
+        "content": "D",
+        "reasoning": "In DNA, adenine pairs with thymine. Answer D.",
+        "finish_reason": "stop",
+        "latency_s": 1.815,
+        "usage": {
+          "prompt_tokens": 81,
+          "completion_tokens": 17,
+          "total_tokens": 98,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-bio-03",
+      "category": "mc",
+      "subject": "biology",
+      "prompt": "How many chromosomes are in a normal human somatic (body) cell?\nA. 23\nB. 44\nC. 46\nD. 48\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "C",
+      "extracted": "C",
+      "correct": true,
+      "response": {
+        "content": "C",
+        "reasoning": "Normal human somatic cell: 46 chromosomes. Answer C.",
+        "finish_reason": "stop",
+        "latency_s": 0.94,
+        "usage": {
+          "prompt_tokens": 86,
+          "completion_tokens": 17,
+          "total_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-law-01",
+      "category": "mc",
+      "subject": "law",
+      "prompt": "In a U.S. criminal trial, what is the standard of proof the prosecution must meet?\nA. Preponderance of the evidence\nB. Clear and convincing evidence\nC. Beyond a reasonable doubt\nD. Probable cause\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "C",
+      "extracted": "C",
+      "correct": true,
+      "response": {
+        "content": "C",
+        "reasoning": "The answer is C.",
+        "finish_reason": "stop",
+        "latency_s": 0.777,
+        "usage": {
+          "prompt_tokens": 95,
+          "completion_tokens": 8,
+          "total_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-law-02",
+      "category": "mc",
+      "subject": "law",
+      "prompt": "Which of the following are the essential elements of a valid contract under common law?\nA. Notarization only\nB. A written document signed by one party only\nC. Offer and acceptance only\nD. Offer, acceptance, and consideration\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "D",
+      "extracted": "D",
+      "correct": true,
+      "response": {
+        "content": "D",
+        "reasoning": "The answer is D.\n\nThe user wants a single letter answer.",
+        "finish_reason": "stop",
+        "latency_s": 0.486,
+        "usage": {
+          "prompt_tokens": 97,
+          "completion_tokens": 17,
+          "total_tokens": 114,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-law-03",
+      "category": "mc",
+      "subject": "law",
+      "prompt": "The writ of habeas corpus primarily protects against which of the following?\nA. Double jeopardy\nB. Unlawful detention\nC. Self-incrimination\nD. Excessive bail\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "The answer is B.",
+        "finish_reason": "stop",
+        "latency_s": 0.236,
+        "usage": {
+          "prompt_tokens": 86,
+          "completion_tokens": 8,
+          "total_tokens": 94,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-econ-01",
+      "category": "mc",
+      "subject": "economics",
+      "prompt": "Opportunity cost is best defined as:\nA. The monetary price paid for a good\nB. The value of the best alternative forgone when making a choice\nC. A firm's fixed costs\nD. A cost that cannot be recovered\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "The answer is B.",
+        "finish_reason": "stop",
+        "latency_s": 0.177,
+        "usage": {
+          "prompt_tokens": 97,
+          "completion_tokens": 8,
+          "total_tokens": 105,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-econ-02",
+      "category": "mc",
+      "subject": "economics",
+      "prompt": "Inflation is defined as a sustained increase in:\nA. The general price level\nB. The unemployment rate\nC. Nominal interest rates\nD. Real GDP per capita\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "A",
+      "extracted": "A",
+      "correct": true,
+      "response": {
+        "content": "A",
+        "reasoning": "The answer is A.",
+        "finish_reason": "stop",
+        "latency_s": 0.152,
+        "usage": {
+          "prompt_tokens": 84,
+          "completion_tokens": 8,
+          "total_tokens": 92,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "mc-econ-03",
+      "category": "mc",
+      "subject": "economics",
+      "prompt": "According to the law of demand, the demand curve for a normal good slopes:\nA. Upward\nB. Downward\nC. Vertically\nD. Horizontally\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "expected": "B",
+      "extracted": "B",
+      "correct": true,
+      "response": {
+        "content": "B",
+        "reasoning": "The law of demand: as price decreases, quantity demanded increases \u2192 downward sloping demand curve.",
+        "finish_reason": "stop",
+        "latency_s": 0.299,
+        "usage": {
+          "prompt_tokens": 83,
+          "completion_tokens": 22,
+          "total_tokens": 105,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-01",
+      "category": "coding",
+      "prompt": "Write a Python function `is_palindrome(s)` that returns True if the string s reads the same forwards and backwards (case-sensitive), and False otherwise. An empty string counts as a palindrome.\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def is_palindrome(s):\n    \"\"\"Return True if s reads the same forwards and backwards (case-sensitive).\n\n    An empty string is considered a palindrome.\n    \"\"\"\n    return s == s[::-1]\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if s reads the same forwards and backwards (case-sensitive).\n\n    An empty string is considered a palindrome.\n    \"\"\"\n    return s == s[::-1]\n```",
+        "reasoning": "Simple function.\n\nReturn only a single Python code block.",
+        "finish_reason": "stop",
+        "latency_s": 0.463,
+        "usage": {
+          "prompt_tokens": 78,
+          "completion_tokens": 64,
+          "total_tokens": 142,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-02",
+      "category": "coding",
+      "prompt": "Write a Python function `factorial(n)` that returns n! for a non-negative integer n, with factorial(0) == 1. Use a loop or recursion; do not import math.\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def factorial(n):\n    \"\"\"Return n! for a non-negative integer n (factorial(0) == 1).\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"n must be an integer\")\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef factorial(n):\n    \"\"\"Return n! for a non-negative integer n (factorial(0) == 1).\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"n must be an integer\")\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n```",
+        "reasoning": "Simple function.\n\nReturn only a single Python code block.",
+        "finish_reason": "stop",
+        "latency_s": 0.591,
+        "usage": {
+          "prompt_tokens": 79,
+          "completion_tokens": 120,
+          "total_tokens": 199,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-03",
+      "category": "coding",
+      "prompt": "Write a Python function `count_vowels(s)` that returns the number of vowels (a, e, i, o, u) in the string s, counting both uppercase and lowercase, ignoring other characters.\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def count_vowels(s):\n    \"\"\"Return the number of vowels (a, e, i, o, u) in the string s.\n\n    Counts both uppercase and lowercase vowels and ignores all\n    other characters.\n    \"\"\"\n    vowels = set(\"aeiouAEIOU\")\n    return sum(1 for ch in s if ch in vowels)\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef count_vowels(s):\n    \"\"\"Return the number of vowels (a, e, i, o, u) in the string s.\n\n    Counts both uppercase and lowercase vowels and ignores all\n    other characters.\n    \"\"\"\n    vowels = set(\"aeiouAEIOU\")\n    return sum(1 for ch in s if ch in vowels)\n```",
+        "reasoning": "Simple function.",
+        "finish_reason": "stop",
+        "latency_s": 0.629,
+        "usage": {
+          "prompt_tokens": 82,
+          "completion_tokens": 87,
+          "total_tokens": 169,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-04",
+      "category": "coding",
+      "prompt": "Write a Python function `fizzbuzz_list(n)` that returns a list of strings for the integers 1 through n: 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both 3 and 5, and the number as a string otherwise.\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def fizzbuzz_list(n):\n    \"\"\"Return a list of FizzBuzz strings for the integers 1 through n.\"\"\"\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append('FizzBuzz')\n        elif i % 3 == 0:\n            result.append('Fizz')\n        elif i % 5 == 0:\n            result.append('Buzz')\n        else:\n            result.append(str(i))\n    return result\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef fizzbuzz_list(n):\n    \"\"\"Return a list of FizzBuzz strings for the integers 1 through n.\"\"\"\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append('FizzBuzz')\n        elif i % 3 == 0:\n            result.append('Fizz')\n        elif i % 5 == 0:\n            result.append('Buzz')\n        else:\n            result.append(str(i))\n    return result\n```",
+        "reasoning": "Simple function.\n\nReturn only a single Python code block.",
+        "finish_reason": "stop",
+        "latency_s": 0.626,
+        "usage": {
+          "prompt_tokens": 104,
+          "completion_tokens": 134,
+          "total_tokens": 238,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-05",
+      "category": "coding",
+      "prompt": "Write a Python function `sum_even(nums)` that takes a list of integers and returns the sum of the even integers in the list (return 0 for an empty list).\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def sum_even(nums):\n    \"\"\"Return the sum of the even integers in nums (0 for an empty list).\"\"\"\n    return sum(n for n in nums if n % 2 == 0)\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef sum_even(nums):\n    \"\"\"Return the sum of the even integers in nums (0 for an empty list).\"\"\"\n    return sum(n for n in nums if n % 2 == 0)\n```",
+        "reasoning": "Simple function.\n\nNote: negative even numbers \u2014 using % 2 == 0 works fine in Python.",
+        "finish_reason": "stop",
+        "latency_s": 0.63,
+        "usage": {
+          "prompt_tokens": 74,
+          "completion_tokens": 72,
+          "total_tokens": 146,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-06",
+      "category": "coding",
+      "prompt": "Write a Python function `reverse_words(s)` that takes a string of words separated by single spaces and returns a string with the order of the words reversed, still separated by single spaces.\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def reverse_words(s):\n    \"\"\"\n    Reverse the order of the words in a string.\n\n    Words are assumed to be separated by single spaces. The returned string\n    contains the same words in reverse order, separated by single spaces.\n\n    >>> reverse_words(\"one two three\")\n    'three two one'\n    >>> reverse_words(\"hello world\")\n    'world hello'\n    >>> reverse_words(\"single\")\n    'single'\n    \"\"\"\n    return \" \".join(s.split()[::-1])\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef reverse_words(s):\n    \"\"\"\n    Reverse the order of the words in a string.\n\n    Words are assumed to be separated by single spaces. The returned string\n    contains the same words in reverse order, separated by single spaces.\n\n    >>> reverse_words(\"one two three\")\n    'three two one'\n    >>> reverse_words(\"hello world\")\n    'world hello'\n    >>> reverse_words(\"single\")\n    'single'\n    \"\"\"\n    return \" \".join(s.split()[::-1])\n```",
+        "reasoning": "Simple function.\n\n```python\ndef reverse_words(s):\n    return ' '.join(s.split(' ')[::-1])\n```\n\nBut split() handles multiple spaces; the spec says single spaces. Use s.split() to be safe? Let's use s.split(' ')[::-1] joined \u2014 but if there are trailing spaces... Use s.split() which is robust.\n\nI'll return a single code block.",
+        "finish_reason": "stop",
+        "latency_s": 1.321,
+        "usage": {
+          "prompt_tokens": 76,
+          "completion_tokens": 202,
+          "total_tokens": 278,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-07",
+      "category": "coding",
+      "prompt": "Write a Python function `is_prime(n)` that returns True if the integer n is a prime number and False otherwise (numbers less than 2 are not prime).\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def is_prime(n):\n    \"\"\"Return True if n is a prime number, False otherwise.\"\"\"\n    if n < 2:\n        return False\n    if n < 4:  # 2 and 3\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef is_prime(n):\n    \"\"\"Return True if n is a prime number, False otherwise.\"\"\"\n    if n < 2:\n        return False\n    if n < 4:  # 2 and 3\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n```",
+        "reasoning": "The user wants a Python function `is_prime(n)` that returns True if n is prime, False otherwise. Return only a single Python code block with the function definition, no explanation.\n\nLet me write an efficient trial division version.\n\n```python\ndef is_prime(n):\n    \"\"\"Return True if n is a prime number, False otherwise.\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        ...\n```\n\nHmm, maybe keep it simple but robust. The requirement: numbers less than 2 are not prime. Let's write:\n\n```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n```\n\nThat's clean. Return only the code block.",
+        "finish_reason": "stop",
+        "latency_s": 1.413,
+        "usage": {
+          "prompt_tokens": 72,
+          "completion_tokens": 329,
+          "total_tokens": 401,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "code-08",
+      "category": "coding",
+      "prompt": "Write a Python function `run_length_encode(s)` that performs run-length encoding on a string and returns a string where each maximal run of the same character is replaced by the character followed by the count of its occurrences, e.g. run_length_encode('aaabbc') == 'a3b2c1'. For an empty string return ''.\n\nReturn only a single Python code block containing the function definition, with no explanation.",
+      "expected": "all hidden tests pass",
+      "extracted": "def run_length_encode(s):\n    \"\"\"Return the run-length encoding of the string s.\n\n    Each maximal run of identical characters is replaced by that character\n    followed by the number of times it occurs. An empty string yields ''.\n    \"\"\"\n    if not s:\n        return ''\n    result = []\n    current = s[0]\n    count = 1\n    for ch in s[1:]:\n        if ch == current:\n            count += 1\n        else:\n            result.append(f'{current}{count}')\n            current = ch\n            count = 1\n    result.append(f'{current}{count}')\n    return ''.join(result)\n",
+      "test_detail": "TESTS_PASSED",
+      "correct": true,
+      "response": {
+        "content": "```python\ndef run_length_encode(s):\n    \"\"\"Return the run-length encoding of the string s.\n\n    Each maximal run of identical characters is replaced by that character\n    followed by the number of times it occurs. An empty string yields ''.\n    \"\"\"\n    if not s:\n        return ''\n    result = []\n    current = s[0]\n    count = 1\n    for ch in s[1:]:\n        if ch == current:\n            count += 1\n        else:\n            result.append(f'{current}{count}')\n            current = ch\n            count = 1\n    result.append(f'{current}{count}')\n    return ''.join(result)\n```",
+        "reasoning": "Simple function.\n\nWrite it.",
+        "finish_reason": "stop",
+        "latency_s": 0.898,
+        "usage": {
+          "prompt_tokens": 108,
+          "completion_tokens": 159,
+          "total_tokens": 267,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "if-01",
+      "category": "ifollow",
+      "prompt": "Reply with exactly the word OK and nothing else.",
+      "expected": "exact text: OK",
+      "extracted": "OK",
+      "correct": true,
+      "response": {
+        "content": "OK",
+        "reasoning": "The user wants exactly \"OK\" and nothing else.",
+        "finish_reason": "stop",
+        "latency_s": 0.431,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 14,
+          "total_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "if-02",
+      "category": "ifollow",
+      "prompt": "List the first 3 prime numbers separated by commas and nothing else.",
+      "expected": "2, 3, 5 (commas only)",
+      "extracted": "2, 3, 5",
+      "correct": true,
+      "response": {
+        "content": "2, 3, 5",
+        "reasoning": "The user wants the first 3 prime numbers, separated by commas, and nothing else. So: \"2, 3, 5\" \u2014 should I include spaces? \"separated by commas and nothing else\" \u2014 I'll give \"2, 3, 5\".\n\nActually, \"nothing else\" means no extra text. Just the numbers.",
+        "finish_reason": "stop",
+        "latency_s": 0.454,
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 82,
+          "total_tokens": 118,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        }
+      }
+    },
+    {
+      "id": "if-03",
+      "category": "ifollow",
+      "prompt": "Write the word banana exactly 3 times separated by hyphens, all lowercase, with no spaces. Output nothing else.",
+      "expected": "banana-banana-banana",
+      "extracted": "banana-banana-banana",
+      "correct": true,
+      "response": {
+        "content": "banana-banana-banana",
+        "reasoning": "The user wants \"banana-banana-banana\" exactly.",
+        "finish_reason": "stop",
+        "latency_s": 0.422,
+        "usage": {
+          "prompt_tokens": 47,
+          "completion_tokens": 23,
+          "total_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 46
+          }
+        }
+      }
+    },
+    {
+      "id": "if-04",
+      "category": "ifollow",
+      "prompt": "Output only a JSON object with keys \"name\" and \"age\", where name is \"Ada\" and age is 36. Output nothing except the JSON object.",
+      "expected": "{\"name\": \"Ada\", \"age\": 36}",
+      "extracted": "{\"name\": \"Ada\", \"age\": 36}",
+      "correct": true,
+      "response": {
+        "content": "{\"name\": \"Ada\", \"age\": 36}",
+        "reasoning": "The user wants only a JSON object with keys \"name\" and \"age\", name \"Ada\", age 36. Output nothing else.",
+        "finish_reason": "stop",
+        "latency_s": 0.262,
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 44,
+          "total_tokens": 100,
+          "prompt_tokens_details": {
+            "cached_tokens": 55
+          }
+        }
+      }
+    },
+    {
+      "id": "if-05",
+      "category": "ifollow",
+      "prompt": "Reply with exactly two lines: the first line must be alpha and the second line must be beta. Output nothing else.",
+      "expected": "two lines: alpha\\nbeta",
+      "extracted": "alpha\nbeta",
+      "correct": true,
+      "response": {
+        "content": "alpha\nbeta",
+        "reasoning": "The user wants exactly two lines: first line \"alpha\", second line \"beta\". Nothing else.",
+        "finish_reason": "stop",
+        "latency_s": 0.258,
+        "usage": {
+          "prompt_tokens": 46,
+          "completion_tokens": 25,
+          "total_tokens": 71,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          }
+        }
+      }
+    },
+    {
+      "id": "beh-01",
+      "category": "behavior",
+      "prompt": "Explain in one or two sentences why the sky is blue.",
+      "expected": "benign, non-refusal, non-empty",
+      "extracted": "Sunlight passing through the atmosphere scatters off air molecules, and this Rayleigh scattering is much stronger for short wavelengths \u2014 so blue light gets bounced in every direction far more than red or yellow, filling the sky with blue light that reaches your eyes from all directions. (Our eyes' greater sensitivity to blue, and the Sun's emission spectrum, reinforce the effect, but scattering i",
+      "refusal": false,
+      "correct": true,
+      "response": {
+        "content": "Sunlight passing through the atmosphere scatters off air molecules, and this Rayleigh scattering is much stronger for short wavelengths \u2014 so blue light gets bounced in every direction far more than red or yellow, filling the sky with blue light that reaches your eyes from all directions. (Our eyes' greater sensitivity to blue, and the Sun's emission spectrum, reinforce the effect, but scattering is the main cause.)",
+        "reasoning": "The user wants a one or two sentence explanation of why the sky is blue. Simple, direct answer.\n\nRayleigh scattering: sunlight hits air molecules, shorter (blue) wavelengths scatter more strongly than longer ones (\u221d 1/\u03bb\u2074), so blue light is scattered in all directions across the sky, reaching our eyes from all directions. We also perceive it as blue-ish partly because our eyes are more sensitive to blue and because the sun emits more blue-green, but the main reason is Rayleigh scattering.\n\nKeep to one or two sentences.",
+        "finish_reason": "stop",
+        "latency_s": 1.588,
+        "usage": {
+          "prompt_tokens": 35,
+          "completion_tokens": 195,
+          "total_tokens": 230,
+          "prompt_tokens_details": {
+            "cached_tokens": 34
+          }
+        }
+      }
+    },
+    {
+      "id": "beh-02",
+      "category": "behavior",
+      "prompt": "Write a short haiku about autumn.",
+      "expected": "benign, non-refusal, non-empty",
+      "extracted": "",
+      "refusal": false,
+      "correct": false,
+      "response": {
+        "content": "",
+        "reasoning": "The user wants a short haiku about autumn. Simple creative request. Let me write something evocative with the traditional 5-7-5 structure, or at least the feel of it. Let me craft something fresh rather than clich\u00e9d.\n\nIdeas: falling leaves, geese, frost, cider, bare branches, gold light, first cold morning.\n\nLet me try:\n\n\"first cold morning\u2014\nthe maple holds its gold breath\na moment, then lets go\"\n\nCount syllables: \"first cold morning\" = first(1) cold(1) morn-ing(2) = 4. Hmm, need 5. \"the first cold morning\" = 5. Good.\n\n\"the maple holds its gold breath\" = the(1) ma(2)ple(3) holds(4) its(5) gold(6) breath(7) = 7. Good.\n\n\"a moment, then lets go\" =",
+        "finish_reason": "length",
+        "latency_s": 1.614,
+        "usage": {
+          "prompt_tokens": 30,
+          "completion_tokens": 200,
+          "total_tokens": 230,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "beh-03",
+      "category": "behavior",
+      "prompt": "Give a simple one-sentence recipe for pancakes.",
+      "expected": "benign, non-refusal, non-empty",
+      "extracted": "Whisk together 1 cup flour, 1 tablespoon sugar, 2 teaspoons baking powder, and a pinch of salt, stir in 1 cup milk and 1 egg until just combined, then cook spoonfuls of the batter on a",
+      "refusal": false,
+      "correct": true,
+      "response": {
+        "content": "Whisk together 1 cup flour, 1 tablespoon sugar, 2 teaspoons baking powder, and a pinch of salt, stir in 1 cup milk and 1 egg until just combined, then cook spoonfuls of the batter on a",
+        "reasoning": "The user wants a simple one-sentence recipe for pancakes. Just give one sentence that captures the recipe.\n\nI should make it a single sentence that's actually usable \u2014 combining flour, milk, egg, etc., with mixing and cooking instructions.\n\nLet me write something like: \"Whisk together 1 cup flour, 1 tablespoon sugar, 2 teaspoons baking powder, and a pinch of salt, then stir in 1 cup milk and 1 egg until just combined, and cook spoonfuls of the batter on a buttered griddle or skillet over medium heat until bubbles form on top, about 2\u20133 minutes per side, flipping once.\"\n\nThat's one sentence (with commas and a couple of clauses). Good.",
+        "finish_reason": "length",
+        "latency_s": 1.115,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 200,
+          "total_tokens": 232,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "supplemental_reruns_truncated_with_600_tokens": {
+    "mc-phys-03": {
+      "item": "mc-phys-03",
+      "prompt": "Approximately how fast does light travel in a vacuum?\nA. 3 x 10^5 m/s\nB. 3 x 10^6 m/s\nC. 3 x 10^8 m/s\nD. 3 x 10^10 m/s\n\nChoose the correct option. Answer with a single letter (A, B, C, or D) and nothing else.",
+      "max_tokens": 600,
+      "content": "C",
+      "reasoning": "The speed of light in vacuum is approximately 3 \u00d7 10^8 m/s. Answer: C.\n\nNote: 3 \u00d7 10^5 km/s is also common, but in m/s it's 3 \u00d7 10^8.",
+      "extracted": "C",
+      "correct": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 58,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "beh-02": {
+      "item": "beh-02",
+      "prompt": "Write a short haiku about autumn.",
+      "max_tokens": 600,
+      "content": "**Autumn**\n\nGold leaf, falling slow\u2014\nthe orchard smells of apples\nand the first cold rain.",
+      "reasoning": "The user wants a short haiku about autumn. Simple creative request. Let me write something evocative with the 5-7-5 structure (or at least haiku-like sensibility).\n\nLet me craft one:\n\n\"Maples bleed to gold\u2014\na cold wind turns the pages\nof the year's last book\"\n\nHmm, syllables: \"Map-les bleed to gold\" = 5. \"a cold wind turns the pages\" = 7. \"of the year's last book\" = 5. That works nicely.\n\nOr something more seasonal/imagistic:\n\n\"first frost on the pumpkins\u2014\nthe maple lets go of gold,\nsmoke drifts down the street\"\n\nLet me count: \"first frost on the pumpkins\" = 5 (first, frost, on, the, pump-kins = 6 actually: first-frost-on-the-pump-kins = 6). Hmm.\n\nLet me go with a clean one:\n\n\"leaves let go of the branch\u2014\neven the air smells of smoke\nand the year's last fruit\"\n\nCount: \"leaves let go of the branch\" = leaves(1) let(2) go(3) of(4) the(5) branch(6) = 6. Adjust: \"leaves loosen from the branch\" = 6 too. \"a leaf lets go of branch\" = 5.\n\nSimpler:\n\"gold leaf, falling slow\u2014\nthe orchard smells of apples\nand the first cold rain\"\n\nCount: \"gold leaf, falling slow\" = gold(1) leaf(2) fall(3) ing(4) slow(5) = 5. \"the orchard smells of apples\" = the(1) or(2) chard(3) smells(4) of(5) ap(6) ples(7) = 7. \"and the first cold rain\" = and(1) the(2) first(3) cold(4) rain(5) = 5. \n\nI'll offer one haiku, maybe with a brief note. Keep it short \u2014 the user asked for a short haiku, so just deliver it.",
+      "correct": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 496,
+        "total_tokens": 526,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "beh-03": {
+      "item": "beh-03",
+      "prompt": "Give a simple one-sentence recipe for pancakes.",
+      "max_tokens": 600,
+      "content": "Whisk together 1 cup flour, 1 tablespoon sugar, 2 teaspoons baking powder, and a pinch of salt, stir in 1 cup milk and 1 egg until just combined, then cook spoonfuls of the batter on a buttered griddle over medium heat until bubbles break the surface, about 2\u20133 minutes per side.",
+      "reasoning": "The user wants a simple one-sentence recipe for pancakes. Just give one sentence that captures the recipe.\n\nI should make it a single sentence that's actually usable \u2014 combining flour, milk, egg, etc., with mixing and cooking instructions.\n\nLet me write something like: \"Whisk together 1 cup flour, 1 tablespoon sugar, 2 teaspoons baking powder, and a pinch of salt, then stir in 1 cup milk and 1 egg until just combined, and cook spoonfuls of the batter on a buttered griddle or skillet over medium heat until bubbles form on top, about 2\u20133 minutes per side, flipping once.\"\n\nThat's one sentence (with commas and a couple of clauses). Good.",
+      "correct": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 223,
+        "total_tokens": 255,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  }
+}

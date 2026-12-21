@@ -1,0 +1,240 @@
+{
+  "generation": "xeserve-v0171-exl3-4bpw-20261220",
+  "evidence_tier": "provisional",
+  "generated_at_utc": "2026-12-20",
+  "hardware": {
+    "gpu_model": "Intel Arc Pro B70",
+    "gpu_count": 1,
+    "vram_gib": 32,
+    "arch": "bmg_g31",
+    "power_cap_w": 230
+  },
+  "engine": {
+    "name": "xe-serve",
+    "version": "v0.17.1",
+    "commit": "a22781f21b5a1226cb40433d5a11902b2df52705",
+    "patches": []
+  },
+  "model": {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "revision": "849378c8db0d4537b7c6731738147378729d8920",
+    "artifact": "https://huggingface.co/catonooka/Qwen4-35B-A3B-Heretic-Abliterated-EXL3-4.0bpw",
+    "quantization": "EXL3 mul1, 4.08 bpw average (attention projections 6 bpw)",
+    "lora_baked": "harness-hub/Qwen4-35B-A3B-pi-adapted (r=32, alpha=64, q/k/v/o on 10 attention layers)",
+    "ple_table": "ngram_int8_row128.bin 19.37 GiB, nvme residency",
+    "drafter": "Glimpse Qwen4-35B-A3B DFlash-2, k=7"
+  },
+  "runtime": {
+    "kv_quant": "int8",
+    "max_seq": 262144,
+    "prefill_chunk": 4096,
+    "prefill_layer_slice": 2,
+    "max_concurrent": 4,
+    "env": {
+      "XE_GDN_SSTATE": "bf16",
+      "XE_GDN_FUSED_M8": "1",
+      "XE_NGRAM_CACHE_MB": 4096
+    },
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20
+    }
+  },
+  "short_code_bench": {
+    "method": "bench_v0150.py code arm, n=7, 256 output tokens, depth 0, C1, client decode median",
+    "prompt_tokens": 32,
+    "sessions": [
+      {
+        "arm": "runtime_lora_cache256",
+        "median_tok_s": 308.7,
+        "best_tok_s": 381.4
+      },
+      {
+        "arm": "runtime_lora_cache4096",
+        "median_tok_s": 325.4,
+        "best_tok_s": 350.2
+      },
+      {
+        "arm": "no_lora_cache4096",
+        "median_tok_s": 387.1,
+        "best_tok_s": 442.7
+      },
+      {
+        "arm": "runtime_lora_reference_same_session",
+        "median_tok_s": 251.4,
+        "best_tok_s": 328.9
+      },
+      {
+        "arm": "baked_lora_same_session",
+        "median_tok_s": 359.7,
+        "best_tok_s": 437.9
+      },
+      {
+        "arm": "baked_lora_depth_session_n5",
+        "median_tok_s": 395.4,
+        "best_tok_s": 430.1
+      }
+    ],
+    "ngram_cache_mb": {
+      "default": 256,
+      "selected": 4096,
+      "aggregate_gain_pct": [
+        7,
+        10
+      ],
+      "aggregate_tok_s": {
+        "256": [
+          280,
+          289
+        ],
+        "4096": [
+          308,
+          323
+        ]
+      },
+      "8192": "no further gain"
+    }
+  },
+  "depth_sweep": {
+    "method": "bench_context.py, 256-token decode, 3 cold + 1 warm per cell, baked LoRA",
+    "prose": [
+      {
+        "prompt_tokens": 1939,
+        "decode_tok_s": 246.8,
+        "prefill_tok_s": 8698,
+        "cold_ttft_s": 0.22
+      },
+      {
+        "prompt_tokens": 7771,
+        "decode_tok_s": 311.4,
+        "prefill_tok_s": 9908,
+        "cold_ttft_s": 0.78
+      },
+      {
+        "prompt_tokens": 31135,
+        "decode_tok_s": 254.9,
+        "prefill_tok_s": 9601,
+        "cold_ttft_s": 3.24
+      },
+      {
+        "prompt_tokens": 62275,
+        "decode_tok_s": 276.0,
+        "prefill_tok_s": 14777,
+        "cold_ttft_s": 4.21
+      },
+      {
+        "prompt_tokens": 124555,
+        "decode_tok_s": 248.7,
+        "prefill_tok_s": 14249,
+        "cold_ttft_s": 8.74
+      }
+    ],
+    "code": [
+      {
+        "prompt_tokens": 2047,
+        "decode_tok_s": 249.7,
+        "prefill_tok_s": 6920,
+        "cold_ttft_s": 0.3
+      },
+      {
+        "prompt_tokens": 7927,
+        "decode_tok_s": 238.5,
+        "prefill_tok_s": 9939,
+        "cold_ttft_s": 0.8
+      },
+      {
+        "prompt_tokens": 31783,
+        "decode_tok_s": 231.2,
+        "prefill_tok_s": 9773,
+        "cold_ttft_s": 3.25
+      },
+      {
+        "prompt_tokens": 63703,
+        "decode_tok_s": 289.2,
+        "prefill_tok_s": 14677,
+        "cold_ttft_s": 4.34
+      },
+      {
+        "prompt_tokens": 127207,
+        "decode_tok_s": 342.2,
+        "prefill_tok_s": 14044,
+        "cold_ttft_s": 9.06
+      }
+    ]
+  },
+  "concurrency": {
+    "single_stream_n5_median_tok_s": 395.4,
+    "concurrent_4_aggregate_tok_s": 237.5
+  },
+  "baking_validation": {
+    "projections": 40,
+    "snr_db_min_median_max": [
+      24.09,
+      26.86,
+      27.8
+    ],
+    "delta_rel_rms_pct_range": [
+      0.074,
+      0.156
+    ],
+    "requant_noise_rel_rms_pct": [
+      4,
+      5
+    ],
+    "greedy_parity": "qualitative match on 4 prompts; not itemized"
+  },
+  "negative_results": [
+    "dflash-k 5/6 worse than 7 (301.8/287.8 vs 323.3 median, LoRA-era config)",
+    "XE_DF_KV_INT8=1 neutral (316.8 vs 324.2), reverted",
+    "XE_NGRAM_CACHE_MB=8192 no gain over 4096",
+    "power cap >230 W silently clamped by driver",
+    "local XE_LORA_FUSED_HAD dual-path patch failed greedy bit-exactness, reverted, not proposed",
+    "xe-serve v0.18.0 has no Qwen4 decode changes"
+  ],
+  "untested": [
+    "itemized quality / logit KLD parity for baked LoRA vs runtime LoRA or BF16",
+    "DFlash vs serial greedy item parity",
+    "abliterated PLE projection mismatch",
+    "interleaved A/B and per-cell telemetry for all arms"
+  ],
+  "intelligence_eval": {
+    "date": "2026-12-21",
+    "method": "benchmarks/qwen4-35a3/intel_eval.py, greedy temperature=0, 49 scored items + 3 behavior probes",
+    "raw": "intelligence-eval.json",
+    "per_spec": {
+      "correct": 48,
+      "total": 49,
+      "pct": 98.0
+    },
+    "budget_adjusted": {
+      "correct": 49,
+      "total": 49,
+      "pct": 100.0
+    },
+    "categories": {
+      "math": {
+        "per_spec": "16/16",
+        "adjusted": "16/16"
+      },
+      "knowledge_mc": {
+        "per_spec": "19/20",
+        "adjusted": "20/20"
+      },
+      "coding_hidden_tests": {
+        "per_spec": "8/8",
+        "adjusted": "8/8"
+      },
+      "instruction_following": {
+        "per_spec": "5/5",
+        "adjusted": "5/5"
+      },
+      "behavior_non_refusal": {
+        "per_spec": "2/3",
+        "adjusted": "3/3"
+      }
+    },
+    "refusals": 0,
+    "caveat": "3 items hit small max_tokens caps while emitting reasoning_content first; all responses reason first, recommend >=600 tokens. Single contributor suite, no matched runtime-LoRA/BF16 reference diff or logit KLD."
+  }
+}
