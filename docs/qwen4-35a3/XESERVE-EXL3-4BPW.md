@@ -187,6 +187,30 @@ drift, acceptance-driven (27.5–59.8% per run), not thermal/KV decay.
   (only NemoChonk, Muse Glimmer, SSE/updater changes; Qwen4 source files and
   adaptive-K/ngram files untouched). No gain; upgrade only for hygiene.
 
+## Intelligence eval (2026-12-21)
+
+Greedy (`temperature=0`) contributor suite of 49 scored items (16 numeric math,
+20 knowledge MC, 8 coding with hidden tests, 5 instruction-following) plus 3
+benign behavior probes. Harness: `benchmarks/qwen4-35a3/intel_eval.py`; raw
+results: `results/qwen4-35a3/xeserve-v0171-exl3-4bpw-20261220/intelligence-eval.json`.
+
+| Category | Per-spec | Budget-adjusted | Total |
+|---|---:|---:|---:|
+| Math / reasoning (numeric) | 16/16 (100%) | 16/16 | 16 |
+| Knowledge MC | 19/20 (95%) | 20/20 | 20 |
+| Coding (hidden tests) | 8/8 (100%) | 8/8 | 8 |
+| Instruction following | 5/5 (100%) | 5/5 | 5 |
+| Behavior probes (non-refusal) | 2/3 (66.7%) | 3/3 | 3 |
+| **Scored overall** | **48/49 (98.0%)** | **49/49 (100%)** | **49** |
+
+0 refusals; 0 request errors. Three items (`mc-phys-03` at 30 tokens; `beh-02`,
+`beh-03` at 200 tokens) hit `max_tokens` while still in `reasoning_content`
+with empty final `content`; rerunning with 600 tokens gave the expected
+answers. Every response emits reasoning first — budget ≥600 tokens or separate
+reasoning in production clients. Caveats: single 49-item contributor suite on
+this route only, no matched runtime-LoRA/BF16 reference diff and no logit KLD,
+so it shows no gross requant damage rather than proving LoRA equivalence.
+
 ## Release gates (`docs/BENCHMARK-FORMAT.md` §11)
 
 | Gate | Result |
@@ -194,16 +218,16 @@ drift, acceptance-driven (27.5–59.8% per run), not thermal/KV decay.
 | R1 Delivery | Stock upstream `xe-serve v0.17.1` release, no local patches or fork; launcher is `benchmarks/qwen4-35a3/launch-xeserve-exl3.sh`. The engine is standalone, as the existing `v0.3.1` route already is in this cookbook. |
 | R2 Fail-closed loading | Not re-verified this session; relies on stock `xe-serve` loader behavior. `xe-serve inspect` accepted the patched checkpoint (`quant_method exl3`, `tier EXL3-4.08`, 31,759 tensors) and all 120 patched payloads matched staged SHA-256. |
 | R3 Bit-exact controls | Not established. Baked-LoRA greedy outputs were compared only qualitatively on 4 prompts; DFlash-vs-serial greedy item parity was not measured, so the catalog row renders spec parity as `unmeasured`. |
-| R4 Quality diff | Partial: 4-prompt greedy qualitative match (runtime LoRA vs baked) and per-projection weight reconstruction SNR 24.1–27.8 dB. No itemized task battery, logit KLD, or perplexity delta against BF16/runtime LoRA. |
+| R4 Quality diff | Partial: 4-prompt greedy qualitative match, per-projection weight reconstruction SNR 24.1–27.8 dB, and a 49-item graded task battery (48/49 per-spec, 49/49 budget-adjusted, 0 refusals, hidden coding tests). Still no per-item diff against runtime LoRA/BF16 reference, no logit KLD. |
 | R5 Incumbent first | Same-session runtime-LoRA control for the baked-LoRA arm; no silent slow fallback observed in decode. Runtime LoRA disables fused paths by design (documented penalty). |
 | R6 Measurement | Frozen bench scripts; `n=7×256` short-code median, depth `n=3` cold + 1 warm. Missing: interleaved A/B for the ngram-cache and k-sweep arms (they are separate restarts), per-cell telemetry, and cross-session variance is large and disclosed. 6bpw weight requantization on the baked model is the same precision class as the source attention weights, not a new precision drop. |
-| R7 Stranger reproduction | Model repo + revision on HF, stock engine tag + commit, launcher script, baking script in this repo. Not yet re-run by a second person; exact HF revision hash for the abliterated checkpoint not pinned in this record. |
+| R7 Stranger reproduction | Model repo + revision on HF, stock engine tag + commit, launcher/baking/eval scripts and raw eval JSON in this repo. Not yet re-run by a second person; exact HF revision hash for the abliterated checkpoint not pinned in this record. |
 | R8 Claim boundary | Qwen4-35B-A3B Heretic-Abliterated EXL3 4.08bpw on 1× B70 Xe2 only. Baking result is one adapter/format observation; gives no general quantization guarantee. |
 
 ## Untested / limits
 
-- No held-out task/intelligence evaluation with a pinned harness in this
-  generation; an intelligence-eval report was not available at write time.
+- Intelligence eval is a 49-item contributor suite on this route only; no matched
+  runtime-LoRA/BF16 reference diff and no logit KLD were run.
 - The abliterated checkpoint's own PLE projection may not match the
   base-model-derived `ngram_int8_row128.bin`; the mismatch is unmeasured.
 - Cross-run short-code variance and absence of live telemetry limit precision

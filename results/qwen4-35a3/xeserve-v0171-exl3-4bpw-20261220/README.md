@@ -53,6 +53,29 @@ Decode holds 231–342 tok/s to 128K; normalized steps/s flat 46.7–57.6
 (acceptance-driven). Warm TTFT at 128K is ~16 s vs ~9 s cold. Concurrency 4
 aggregate was 237.5 tok/s vs 395.4 single-stream.
 
+## Intelligence eval (2026-12-21)
+
+Greedy (`temperature=0`) self-contained graded suite (49 scored items + 3
+behavior probes; harness `benchmarks/qwen4-35a3/intel_eval.py`, raw
+`intelligence-eval.json`): **per-spec 48/49 = 98.0%**, **budget-adjusted
+49/49 = 100.0%**, **0 refusals**.
+
+| Category | Per-spec | Adjusted | Total |
+|---|---:|---:|---:|
+| Math / reasoning (numeric) | 16/16 (100%) | 16/16 | 16 |
+| Knowledge MC | 19/20 (95%) | 20/20 | 20 |
+| Coding (hidden tests) | 8/8 (100%) | 8/8 | 8 |
+| Instruction following | 5/5 (100%) | 5/5 | 5 |
+| Behavior probes (non-refusal) | 2/3 (66.7%) | 3/3 | 3 |
+
+Three replies (`mc-phys-03` at 30 tokens; `beh-02`, `beh-03` at 200 tokens) hit
+`max_tokens` while still in `reasoning_content` with empty final `content`;
+re-running them with 600 tokens returned the expected answers. Every response
+emits reasoning first, so production clients should budget >= ~600 tokens or
+separate reasoning. This is a 49-item contributor suite on this route only (no
+matched runtime-LoRA/BF16 reference diff, no logit KLD); it shows no gross
+requant damage but does not establish equivalence.
+
 ## Quality caveat
 
 Baking: 40 projections, `W_target = W_old + 2·B@A`, re-encoded at 6bpw.
@@ -69,10 +92,10 @@ KLD, or task battery was run. Do not claim equivalence to runtime LoRA.
 | R1 Delivery | Stock upstream xe-serve v0.17.1, no patches; launcher in repo. |
 | R2 Fail-closed loading | Not re-tested; stock loader; `xe-serve inspect` passed and 120 patched tensors matched staged SHA-256. |
 | R3 Bit-exact | Not established; DFlash parity unmeasured, baked greedy only qualitative 4/4 same class. |
-| R4 Quality diff | Partial (SNR + qualitative greedy); no itemized task battery or logit drift. |
+| R4 Quality diff | Partial: weight SNR + 49-item graded battery (48/49 per-spec, 49/49 adjusted, 0 refusals) + qualitative greedy; no reference-route diff or logit KLD. |
 | R5 Incumbent first | Same-session runtime-LoRA control for baked arm. |
 | R6 Measurement | Frozen scripts, medians/n disclosed; no interleaved A/B for cache/k arms and no per-cell telemetry. |
-| R7 Stranger reproduction | Public model/engine/scripts; not independently re-run; checkpoint revision hash not pinned. |
+| R7 Stranger reproduction | Public model/engine/scripts (launcher, baker, eval harness, raw JSON); not independently re-run; checkpoint revision hash not pinned. |
 | R8 Claim boundary | Qwen4-35B-A3B abliterated EXL3 4.08bpw on 1× B70 Xe2 only. |
 
 ## Tested negatives / out of scope
@@ -80,5 +103,5 @@ KLD, or task battery was run. Do not claim equivalence to runtime LoRA.
 DFlash k=5/k=6 worse than k=7; `XE_DF_KV_INT8=1` neutral; 8192 MiB cache no
 gain; >230 W cap clamped; local dual-path kernel patch failed greedy
 bit-exactness and was reverted (not proposed); v0.18.0 no Qwen4 gain.
-Abliterated PLE mismatch unmeasured; no held-out intelligence evaluation was
-available for this generation.
+Abliterated PLE mismatch unmeasured; intelligence eval is a 49-item contributor
+suite with no matched reference-route diff.
