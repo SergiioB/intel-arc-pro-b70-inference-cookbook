@@ -1230,7 +1230,7 @@
       },
       "engine": {
         "name": "llama.cpp SYCL",
-        "version": "qwen4exp-capable icx/icpx 2026.1.1 build (sha256 7c2d6adc\u2026)"
+        "version": "qwen4exp-capable icx/icpx 2026.1.1 build (sha256 7c2d6adc…)"
       },
       "model": {
         "id": "Signal-3.8-Flash-Next",
@@ -4892,7 +4892,7 @@
       "id": "inkling2-mini-vllm-xpu-fp8kv-ppl-512k-20261122",
       "kind": "capability",
       "title": "Inkling 2 Mini FP8 E4M3 KV 4K-496K perplexity stability (+0.07% @ 245K, 3.58 @ 496K) & 496K dual-needle recall (one B70, 230 W)",
-      "summary": "Matched BF16 vs FP8 E4M3 KV held-out natural technical prose perplexity (256-token window, no-spec, mbt=1024, u=0.95) shows -0.48% to +0.41% delta across 4K-245K (+0.07% at 245,760 tokens: 3.4536 vs 3.4512, logprob MAE 0.066 nats \u2014 noise does not grow with depth). Beyond the 277K BF16 VRAM limit, FP8 KV stays 3.4557 at 384K (+0.06% vs 245K) and 3.5833 at 496K (+3.7% vs 245K, zero collapse), passing 2/2 dual-needle exact recall (15% oldest + 55% mid KV) at both 245,726 tokens (181.8 s) and 495,964 tokens (542.7 s). Chunked-LSE 256 MiB BF16 prefill scratch runs 11x faster than inline FP8 at 128K-512K (1,822 / 1,378 / 1,055 / 905 tok/s at 128K / 245K / 384K / 496K).",
+      "summary": "Matched BF16 vs FP8 E4M3 KV held-out natural technical prose perplexity (256-token window, no-spec, mbt=1024, u=0.95) shows -0.48% to +0.41% delta across 4K-245K (+0.07% at 245,760 tokens: 3.4536 vs 3.4512, logprob MAE 0.066 nats — noise does not grow with depth). Beyond the 277K BF16 VRAM limit, FP8 KV stays 3.4557 at 384K (+0.06% vs 245K) and 3.5833 at 496K (+3.7% vs 245K, zero collapse), passing 2/2 dual-needle exact recall (15% oldest + 55% mid KV) at both 245,726 tokens (181.8 s) and 495,964 tokens (542.7 s). Chunked-LSE 256 MiB BF16 prefill scratch runs 11x faster than inline FP8 at 128K-512K (1,822 / 1,378 / 1,055 / 905 tok/s at 128K / 245K / 384K / 496K).",
       "evidence_status": "validated",
       "measured_at": "2026-11-22",
       "hardware": {
@@ -5080,7 +5080,7 @@
     {
       "id": "qwen38-27b-vllm-hf-int4-g16-gptq-v2-depth-20261127",
       "kind": "benchmark",
-      "title": "Qwen3.8-27B HF-INT4-G16-GPTQ v2 (vLLM XPU + native OpenCL/DPAS), decode and cold prefill across 109\u201316K context (one B70, 230 W)",
+      "title": "Qwen3.8-27B HF-INT4-G16-GPTQ v2 (vLLM XPU + native OpenCL/DPAS), decode and cold prefill across 109–16K context (one B70, 230 W)",
       "summary": "Full-H closed-loop GPTQ checkpoint in native hf_int4_g16/1 format (496/496 linears, 0 bias_corr, 0 Triton fallbacks). Steady c=1 decode 29.86 tok/s at 109 tok -> 28.00 tok/s at 16K; cold prefill peaks at 2,541.8 tok/s (4K). 329-item graded battery 284/329 (p=0.581 vs v1 287/329; p=1.000 vs GPTQ-G128 283/329), 40-item canary same 33/40 pass set, 24-item Lab 14 works / 2 partial / 8 broken.",
       "evidence_status": "provisional",
       "measured_at": "2026-11-27",
@@ -7328,6 +7328,421 @@
       "evidence": {
         "commit": "a03e45aaf41c357dcad8228da5bb2cddd537f835",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/a03e45aaf41c357dcad8228da5bb2cddd537f835/results/qwen4-35a3/xeserve-v031-20261204/README.md"
+      }
+    },
+    {
+      "id": "qwen4-35a3-xeserve-v019-exl3-1xb70-20261222",
+      "kind": "benchmark",
+      "title": "Qwen4-35B-A3B EXL3 4.17 on xe-serve v0.19.0 (1x B70, real sampling, MTP-K2)",
+      "summary": "One B70 (32 GB, 608 GB/s): real model-card sampling (T=1.0, P=0.95, K=20, n=3 median) serial decode 133.74 tok/s (+2.90% vs 129.98), 1207 MTP-K2 decode 189.47 tok/s (+1.75% vs 186.21, ndiff=0 greedy 128/128). Opt-in XE_KV_ZEROCOPY_PREFIX=1 drops C=8 live KV 1.89 -> 0.20 GiB (-89.4%, 354.65 tok/s, 8/8 exact); --kv-resident drops 15.1K KV VRAM 9.08 -> 0.05 GiB (111.4 tok/s, ndiff=0).",
+      "evidence_status": "official-lab",
+      "measured_at": "2026-12-22",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.19.0 (95f4211944ab82eed246e0dc2c387ca5b0983136), Level Zero native Xe2 AOT/SPIR-V (47 modules, 141 files, 1,281 kernels, 0 B spill)"
+      },
+      "model": {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "revision": "849378c8db0d4537b7c6731738147378729d8920",
+        "artifact": "Qwen4-35B-A3B EXL3 4.17 bpw (mul1) + 1207 MTP-K2",
+        "quantization": "EXL3 4.17 bpw (mul1)",
+        "speculation": "1207 MTP-K2 (--mtp-k 2) against same-session serial control"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 4096,
+        "output_tokens": 128,
+        "context_limit_tokens": 262144,
+        "kv_cache": "int8",
+        "cache": "disabled",
+        "note": "Real model-card sampling (n=3 median); opt-in C=8 XE_KV_ZEROCOPY_PREFIX=1 and 15.1K --kv-resident receipts linked in evidence."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "note": "Real model-card sampling (T=1.0, P=0.95, K=20); greedy used only for ndiff=0 parity."
+      },
+      "spec_parity": {
+        "status": "lossless",
+        "items": 128,
+        "identity": "128/128",
+        "check": "Greedy serial vs 1207 MTP-K2 parity check (ndiff=0, drafted=107)",
+        "evidence": {
+          "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+          "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+        }
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_serial",
+          "value": 133.74,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_mtp_k2",
+          "value": 189.47,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+      }
+    },
+    {
+      "id": "qwen38-180b-xeserve-v019-exl3-union-1xb70-20261222",
+      "kind": "benchmark",
+      "title": "Qwen3.8-Flash-Next 180B EXL3 2.50 on xe-serve v0.19.0 (1x B70 + 16 GB RAM, 3-tier Union)",
+      "summary": "One B70 + 16 GB host RAM (--moe-host-gb 16, default-ON 3-tier Union offload #400, real sampling, n=3 median): 70.53 tok/s plain (2.18x vs 32.36), 87.06 tok/s MTP-K3 (2.21x vs 39.35), 2,534.6 tok/s 5.4K prefill (5.45x vs 465.1, up to 11.90x short), ndiff=0.",
+      "evidence_status": "official-lab",
+      "measured_at": "2026-12-22",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.19.0 (95f4211944ab82eed246e0dc2c387ca5b0983136), Level Zero native Xe2 AOT/SPIR-V (47 modules, 141 files, 1,281 kernels, 0 B spill)"
+      },
+      "model": {
+        "id": "Qwen3.8-Flash-Next-180B",
+        "artifact": "Qwen3.8-Flash-Next 180B EXL3 2.50 bpw (mul1)",
+        "quantization": "EXL3 2.50 bpw (mul1) + 3-tier Union VRAM+RAM MoE offload (--moe-host-gb 16)",
+        "speculation": "MTP-K3 (--mtp-k 3) against same-session plain control"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 5400,
+        "output_tokens": 128,
+        "context_limit_tokens": 262144,
+        "kv_cache": "int8",
+        "cache": "disabled",
+        "note": "Native 1x B70 + --moe-host-gb 16; 5.4K prefill 2,534.6 tok/s (5.45x vs v0.18.0)."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "note": "Real model-card sampling (T > 0); greedy used only for ndiff=0 parity."
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_plain",
+          "value": 70.53,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_mtp_k3",
+          "value": 87.06,
+          "unit": "tok/s"
+        },
+        {
+          "name": "prefill_tok_s_5k4",
+          "value": 2534.6,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+      }
+    },
+    {
+      "id": "cascade3-30b-xeserve-v019-xebit4-1xb70-20261222",
+      "kind": "benchmark",
+      "title": "Cascade-3 / NemotronH 30B XeBit4 on xe-serve v0.19.0 (1x B70, INT8 DPAS prefill + C=8)",
+      "summary": "One B70 (real sampling T=1.0, P=0.95, K=0, n=3 median): INT8 DPAS prefill (#396) hits 16,381 tok/s at 4K (2.18x vs 7,512) and 14,121 tok/s at 16K (2.07x vs 6,816); C=8 multi-user hits 361.07 tok/s (2.89x vs 125.11 C=1, 0.177 s TTFT, 8/8 exact).",
+      "evidence_status": "official-lab",
+      "measured_at": "2026-12-22",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.19.0 (95f4211944ab82eed246e0dc2c387ca5b0983136), Level Zero native Xe2 AOT/SPIR-V (47 modules, 141 files, 1,281 kernels, 0 B spill)"
+      },
+      "model": {
+        "id": "Cascade-3 / NemotronH-30B-A3B",
+        "artifact": "Cascade-3 / NemotronH 30B XeBit4",
+        "quantization": "XeBit4 + INT8 DPAS prefill (#396)",
+        "speculation": "none"
+      },
+      "workload": {
+        "concurrency": 8,
+        "prompt_tokens": 4096,
+        "output_tokens": 128,
+        "context_limit_tokens": 262144,
+        "kv_cache": "bf16",
+        "cache": "disabled",
+        "note": "C=1 prefill 16,381 tok/s (4K) / 14,121 tok/s (16K); C=1 decode 125.11 tok/s; C=8 aggregate 361.07 tok/s (0.177 s median TTFT, 8/8 exact)."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 0,
+        "note": "Real model-card sampling (T=1.0, P=0.95, K=0)."
+      },
+      "metrics": [
+        {
+          "name": "prefill_tok_s_4k",
+          "value": 16381.0,
+          "unit": "tok/s"
+        },
+        {
+          "name": "prefill_tok_s_16k",
+          "value": 14121.0,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_c8_aggregate",
+          "value": 361.07,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+      }
+    },
+    {
+      "id": "muse-glimmer-30b-xeserve-v019-exl3-1xb70-20261222",
+      "kind": "benchmark",
+      "title": "Muse Glimmer 1.5 30B EXL3 on xe-serve v0.19.0 (1x B70, DFlash-2 K=11 + C=16)",
+      "summary": "One B70 (real sampling T=1.0, P=0.95, K=64, n=3 median): DFlash-2 K=11 reaches 66.36 tok/s vs 35.11 plain (1.89x, ndiff=0 greedy 128/128, drafted=412); continuous batching reaches 221.70 tok/s at C=8 and 344.65 tok/s at C=16 (9.82x). Opt-in XE_MUSE_KV_ZEROCOPY=1 cuts C=8 KV VRAM 2.03 -> 1.31 GiB (-35.5%) and TTFT 20.89 -> 12.02 s (-42.5%).",
+      "evidence_status": "official-lab",
+      "measured_at": "2026-12-22",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.19.0 (95f4211944ab82eed246e0dc2c387ca5b0983136), Level Zero native Xe2 AOT/SPIR-V (47 modules, 141 files, 1,281 kernels, 0 B spill)"
+      },
+      "model": {
+        "id": "Muse-Glimmer-1.5-30B",
+        "artifact": "Muse Glimmer 1.5 30B EXL3 (mul1)",
+        "quantization": "EXL3 (mul1)",
+        "speculation": "DFlash-2 K=11 (--dflash-k 11) against plain serial control"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 4096,
+        "output_tokens": 128,
+        "context_limit_tokens": 262144,
+        "kv_cache": "int4",
+        "cache": "disabled",
+        "note": "C=1 plain 35.11 tok/s, DFlash-2 K=11 66.36 tok/s; C=16 continuous batching 344.65 tok/s."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "note": "Real model-card sampling (T=1.0, P=0.95, K=64); greedy used only for ndiff=0 parity."
+      },
+      "spec_parity": {
+        "status": "lossless",
+        "items": 128,
+        "identity": "128/128",
+        "check": "Greedy plain vs DFlash-2 K=11 parity check (ndiff=0, drafted=412)",
+        "evidence": {
+          "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+          "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+        }
+      },
+      "metrics": [
+        {
+          "name": "decode_tok_s_plain",
+          "value": 35.11,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_dflash2_k11",
+          "value": 66.36,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_c16_aggregate",
+          "value": 344.65,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+      }
+    },
+    {
+      "id": "nemochonk-nano-95b-xeserve-v019-exl3-2xb70-tp2-20261222",
+      "kind": "benchmark",
+      "title": "NemoChonk Nano 95B EXL3 3.12 on xe-serve v0.19.0 (2x B70 --tp 2, real sampling)",
+      "summary": "Two B70s (--tp 2, real sampling T=1.0, P=0.95, K=0, n=3 median, #399/#406): 4K prefill 6,681 tok/s (+72.2% vs 3,879), 4K MTP-K2 127.39 tok/s (+52.4% vs 83.6, 136.09 short), serial decode 115.83 tok/s (+7.36% vs 107.89). 1x B70 opt-in --dflash2 (#402) reaches 101.08 tok/s (+19.4% vs MTP-K2, ndiff=0); 2x B70 MXFP4 C=16 reaches 244.75 tok/s (2.70x).",
+      "evidence_status": "official-lab",
+      "measured_at": "2026-12-22",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 2,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.19.0 (95f4211944ab82eed246e0dc2c387ca5b0983136), Level Zero native Xe2 AOT/SPIR-V (47 modules, 141 files, 1,281 kernels, 0 B spill)"
+      },
+      "model": {
+        "id": "Mistral-5 / NemoChonk-Nano-95B-A7B",
+        "artifact": "NemoChonk Nano 95B EXL3 3.12 bpw (mul1)",
+        "quantization": "EXL3 3.12 bpw (mul1)",
+        "speculation": "MTP-K2 (--mtp-k 2) against same-session serial control"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 4096,
+        "output_tokens": 128,
+        "context_limit_tokens": 262144,
+        "kv_cache": "bf16",
+        "cache": "disabled",
+        "note": "2x B70 --tp 2 with vectorized P2P all-reduce (#406)."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 0,
+        "note": "Real model-card sampling (T=1.0, P=0.95, K=0)."
+      },
+      "metrics": [
+        {
+          "name": "prefill_tok_s_4k",
+          "value": 6681.0,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_serial",
+          "value": 115.83,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_4k_mtp_k2",
+          "value": 127.39,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+      }
+    },
+    {
+      "id": "lfm3-1b7-xeserve-v019-dflash2-1xb70-20261222",
+      "kind": "benchmark",
+      "title": "LiquidAI LFM3-1.7B + DFlash-2 on xe-serve v0.19.0 (1x B70, Day-0 11th family)",
+      "summary": "One B70 (real sampling T=0.1, K=50, rep=1.1, n=3 median, #385): 20,429.9 tok/s 4K prefill; decode rises from 134.87 tok/s (3.50 GiB VRAM) to 182.16 tok/s with DFlash-2 (4.14 GiB VRAM, 1.35x, ndiff=0 greedy 128/128, drafted=450).",
+      "evidence_status": "official-lab",
+      "measured_at": "2026-12-22",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.19.0 (95f4211944ab82eed246e0dc2c387ca5b0983136), Level Zero native Xe2 AOT/SPIR-V (47 modules, 141 files, 1,281 kernels, 0 B spill)"
+      },
+      "model": {
+        "id": "LiquidAI/LFM3-1.7B",
+        "artifact": "LiquidAI LFM3-1.7B BF16 + DFlash-2",
+        "quantization": "BF16",
+        "speculation": "DFlash-2 (--dflash-k 15) against plain serial control"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 4096,
+        "output_tokens": 128,
+        "context_limit_tokens": 32768,
+        "kv_cache": "bf16",
+        "cache": "disabled",
+        "note": "4.14 GiB total VRAM with DFlash-2 drafter (3.50 GiB plain)."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 0.1,
+        "top_k": 50,
+        "note": "Real model-card sampling (T=0.1, K=50, rep=1.1); greedy used only for ndiff=0 parity."
+      },
+      "spec_parity": {
+        "status": "lossless",
+        "items": 128,
+        "identity": "128/128",
+        "check": "Greedy plain vs DFlash-2 parity check (ndiff=0, drafted=450)",
+        "evidence": {
+          "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+          "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
+        }
+      },
+      "metrics": [
+        {
+          "name": "prefill_tok_s_4k",
+          "value": 20429.9,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_plain",
+          "value": 134.87,
+          "unit": "tok/s"
+        },
+        {
+          "name": "decode_tok_s_dflash2",
+          "value": 182.16,
+          "unit": "tok/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 3
+      },
+      "evidence": {
+        "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
       }
     }
   ]
