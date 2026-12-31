@@ -7744,6 +7744,76 @@
         "commit": "7e80b216400ba63d7c21d2ff860f827d32a283c9",
         "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/7e80b216400ba63d7c21d2ff860f827d32a283c9/results/qwen4-35a3/xeserve-v019-20261222/README.md"
       }
+    },
+    {
+      "id": "qwen4-35a3-xeserve-v0150-glimpse-1xb70-20261215",
+      "kind": "benchmark",
+      "title": "Qwen4-35B-A3B agentic 262K route on xe-serve v0.15.0 + Glimpse v1 (1x B70)",
+      "summary": "One B70 (32 GB, 230 W), 262,144 max context, single-stream decode (client post-first SSE, T=1.0/P=0.95/K=20, n=5, salted cold prompts): prose 161.3, code median 354.0 (best 437.9), math 205.5, conc-4 aggregate 248.4 tok/s. Traffic-weighted headline +20.1% single-stream (151.7 median) and +39% per-stream at 6-way vs default flags. Stack: EXL3 4.17 (turboderp rev daa9b5fc) + INT8 PLE NVMe + Glimpse v1 drafter (--dflash-k 7) + XE_GDN_SSTATE=bf16. Speed-only claim: spec_parity unmeasured on this stack.",
+      "evidence_status": "community-reviewed",
+      "measured_at": "2026-12-15",
+      "hardware": {
+        "gpu_model": "Intel Arc Pro B70",
+        "gpu_count": 1,
+        "vram_gib_per_gpu": 32,
+        "power_cap_w": 230
+      },
+      "engine": {
+        "name": "xe-serve",
+        "version": "SergiioB/xe-serve@v0.15.0 (97d89f0dea4b4d6b2c889877bab80ab42d0632f5), kernel pack sha256 3a5bae0fa52f925b40afb34d8e6af26b38f257ddabcde42064ac0357b42819ee"
+      },
+      "model": {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "artifact": "turboderp/Qwen4-35B-A3B-exl3 @daa9b5fc, EXL3 4.17 bpw + Glimpse v1 drafter + ngram_int8_row128 PLE (NVMe)",
+        "quantization": "EXL3 4.17 bpw (h5 ng8)",
+        "speculation": "DFlash Glimpse v1 (--dflash-k 7)"
+      },
+      "workload": {
+        "concurrency": 1,
+        "prompt_tokens": 4096,
+        "output_tokens": 256,
+        "context_limit_tokens": 262144,
+        "kv_cache": "int8",
+        "cache": "disabled",
+        "note": "Salted cold prompts; conc-4 aggregate 248.4 tok/s recorded separately (not per-stream)."
+      },
+      "sampling": {
+        "mode": "model-card",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "note": "Greedy not run on this stack; parity unclaimed."
+      },
+      "evidence": {
+        "commit": "a566cd1412b70307679c5a7ffc41f094970156d8",
+        "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/a566cd1412b70307679c5a7ffc41f094970156d8/results/qwen4-35a3/xeserve-v0150-glimpse-20261215/README.md"
+      },
+      "metrics": [
+        {
+          "name": "client_post_first_output_tps_prose",
+          "value": 161.3,
+          "unit": "token/s"
+        },
+        {
+          "name": "client_post_first_output_tps_code_median",
+          "value": 354.0,
+          "unit": "token/s"
+        },
+        {
+          "name": "client_post_first_output_tps_code_best",
+          "value": 437.9,
+          "unit": "token/s"
+        },
+        {
+          "name": "client_post_first_output_tps_conc4_aggregate",
+          "value": 248.4,
+          "unit": "token/s"
+        }
+      ],
+      "statistics": {
+        "statistic": "median",
+        "samples": 5
+      }
     }
   ]
 }
